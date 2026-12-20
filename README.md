@@ -1,6 +1,8 @@
-# NEPSE Desk V5
+# NEPSE Desk V6
 
-Open public/index.html and choose **Planner**. Set a budget, reserve, horizon and risk allowance, then choose **Simulate plan**. Select any symbol for the reasons and scenario range. The planner is a fixed historical research snapshot, separate from the updated daily charts. Read [the V5 guide](forecast/V5.md) before interpreting results.
+Run `python build.py` after installing requirements.txt and Node 18+. Open public/index.html and choose **Planner → V6**. Test 100-share trades over 20 sessions. Inspect dated notices, sector comparisons and historical results. Read [the project roadmap](ROADMAP.md) for the practical limits and [the V6 study](forecast/v6model.md) for evidence. No real orders are placed.
+
+For the previous planner choose **V5 · Other periods**. Set a budget, reserve, horizon and risk allowance, then choose **Simulate plan**. Select any symbol for the reasons and scenario range. The planner is a fixed historical research snapshot, separate from the updated daily charts. Read [the V5 guide](forecast/V5.md) before interpreting results.
 
 ## Analysis and Sandbox
 

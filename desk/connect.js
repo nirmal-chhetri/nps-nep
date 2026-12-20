@@ -10,7 +10,7 @@ function render(){
  $('analysis').hidden=sandbox||planning||sim;$('sandbox').hidden=!sandbox;
  for(const id of ['simTab','sTab','aTab','pTab'])$(id).removeAttribute('aria-current');
  $(sim?'simTab':planning?'pTab':sandbox?'sTab':'aTab').setAttribute('aria-current','page');
- if(sim)Simulation.show();else if(planning)Planner();else if(sandbox)paperView();else showAnalysis()
+ if(sim)Simulation.show();else if(planning)Six.show();else if(sandbox)paperView();else showAnalysis()
 }
 function route(){
  const next=location.hash==='#simulate'?'simulate':location.hash==='#planner'?'planner':location.hash==='#sandbox'?'sandbox':'analysis';
@@ -60,6 +60,7 @@ function ingest(events){
  }
  const before=account('forward');
  if(s!==before)commit(s,true);
+ if(view==='planner'&&changed)Six.check();
  if(view==='simulate'&&changed)Simulation.check();
  if(view==='analysis'&&changed){showPrice();forecastCard(data(ticker))}
  if(view==='sandbox'&&mode==='forward'&&(changed||s!==before)){
@@ -82,6 +83,7 @@ async function session(){
   if(info.end>T.end||info.rev&&info.rev!==T.rev){
    newer=true;
    if(mode==='forward')$('bot').checked=false;
+   if(view==='planner')Six.check();
    if(view==='analysis')forecastCard(data(ticker));
    $('notice').hidden=false;$('notice').innerHTML='Updated daily data is ready. <button id="reload" class="quiet">Load new charts and forecasts →</button>';
    $('reload').onclick=()=>location.reload();

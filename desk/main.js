@@ -1,6 +1,6 @@
 'use strict';
 const $=id=>document.getElementById(id),esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const {planner:research5,tape:T,forecast:F,net:N,replays:A,forward:V}=JSON.parse($('bundle').textContent),R=F.report;
+const {v6:research6,planner:research5,tape:T,forecast:F,net:N,replays:A,forward:V}=JSON.parse($('bundle').textContent),R=F.report;
 const nf=new Map(),fmt=(x,n=2)=>{if(!Number.isFinite(x))return '—';if(!nf.has(n))nf.set(n,new Intl.NumberFormat('en-US',{minimumFractionDigits:n,maximumFractionDigits:n}));return nf.get(n).format(Math.round(x*1e9)/1e9)};
 const short=x=>!Number.isFinite(x)?'—':Math.abs(x)>=1e9?fmt(x/1e9,1)+'B':Math.abs(x)>=1e6?fmt(x/1e6,1)+'M':Math.abs(x)>=1000?fmt(x/1000,1)+'K':fmt(x,0);
 const rs=x=>Number.isFinite(x)?'Rs '+fmt(x):'—',pct=(p,n=1)=>Number.isFinite(p)?fmt(100*p,n)+'%':'—',signed=(x,n=2,unit='')=>Number.isFinite(x)?(x>0?'+':'')+fmt(x,n)+unit:'—';

@@ -1,0 +1,16 @@
+'use strict';
+const assert=require('node:assert/strict'),assess=require('./six.js'),P=require('./paper.js');
+const tape={firms:{ABC:{rows:Array.from({length:20},()=>[0,120,130,110,120,10000])},XYZ:{rows:[]}}};
+const v={predictions:{ABC:{net:.03,prob:.6}},context:{firms:{ABC:{events:[]}}}};
+const row=(cash=100000,reserve=20000)=>assess(tape,v,cash,reserve,.05).rows[0];
+assert.equal(row().status,'Watch');
+assert.equal(row(30000,20000).status,'Skip');
+assert.match(row(40000,20000).reason,/loss allowance/);
+assert.throws(()=>row(10,11));
+const w=P.create({cash:100000}),a=row(),basis=P.estimate(w,'buy',100,120).gross/100;
+assert(P.estimate(w,'sell',100,a.breakEven,basis).net>=a.cost);
+assert(P.estimate(w,'sell',100,a.breakEven-.01,basis).net<a.cost);
+v.context.firms.ABC.adjustment=true;assert.equal(row().status,'Skip');
+v.context=null;assert.equal(row().status,'Skip');
+assert.equal(assess(tape,v,100000,0,.05).rows[1].status,'No estimate');
+console.log('V6 budget and notice checks passed');

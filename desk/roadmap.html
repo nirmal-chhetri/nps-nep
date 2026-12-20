@@ -1,0 +1,50 @@
+<h2 id="nepse-desk--how-far-can-this-go">NEPSE Desk · How far can this go?</h2>
+<p><strong>The practical ceiling is a NEPSE research and portfolio system that follows each decision from evidence to execution and review.</strong> Its most useful output on some days will be a reason to keep cash. No study gives a defensible maximum accuracy, annual profit or account size. A model can call many small moves correctly and still lose on a few large moves. A figure that matters is what remains after costs, compared with simpler decisions at the same risk.</p>
+<h2 id="what-one-day-could-look-like">What one day could look like</h2>
+<p>Before the market opens, the system checks fresh quotes, company filings, exchange notices, sector moves and the cash actually available for settlement. It explains which shares to investigate, what would invalidate the idea, how large the purchase could be, the estimated break-even price and how much could be lost. If the opening price jumps, it recalculates before any decision. After the trade it separates market movement, selection, execution costs and timing. With no new evidence it can keep the portfolio unchanged.</p>
+<h2 id="v6-today">V6 today</h2>
+<p>The 20-session planner tests one company at a time with 100 hypothetical shares, a cash reserve and a loss allowance measured against a 10% price drop. A positive estimate with at least 50% modeled probability of profit can enter the practice watchlist if affordable, at most 1% of recent median volume, with matching context and no flagged trading or adjustment notice. The allowance is a scenario, never a guaranteed stop. The forecast concerns a next-open purchase and a sale 20 sessions later. The closing price is a cost proxy. Do not sum rows as a portfolio. V5 remains available for other sizes, existing holdings and horizons.</p>
+<p>The historical comparison uses regularized price and volume models, separately estimated probability and return, and annual refitting. Company notices and sector financial scores are dated context. We lack enough original, timestamped revisions to evaluate them as model features without hindsight. The V6 ranking has no demonstrated profitable edge. The downloadable kit contains the evaluation and source audit in forecast/v6model.md and forecast/v6context.md.</p>
+<h2 id="development-priorities">Development priorities</h2>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Stage</th>
+<th>Capability</th>
+<th>Evidence required to move ahead</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 · Verify</td>
+<td>Freeze each daily prediction before the next open. Compare 20-session net results with momentum, all eligible shares, cash and eventually a low-turnover basket.</td>
+<td>Count missed dates and rejected trades. Preserve original issue times, prices and revisions. Require independent time records for an audited result.</td>
+</tr>
+<tr class="even">
+<td>2 · Improve data</td>
+<td>Use licensed quotes and depth, a historical listing directory, corporate actions and timestamped Nepali and English disclosures.</td>
+<td>Reconcile against official records. Test that later revisions never change earlier inputs. Measure delays, spreads and fill rates.</td>
+</tr>
+<tr class="odd">
+<td>3 · Test information</td>
+<td>Compare price only, then add financial releases, news and macro information one source at a time. Train by market regime and test on later dates.</td>
+<td>Preselect a primary metric and evaluation window. Measure probability calibration, net excess return, drawdown and the effects of multiple experiments. Retain the simpler method when the difference is uncertain.</td>
+</tr>
+<tr class="even">
+<td>4 · Manage a portfolio</td>
+<td>Size positions jointly across holdings, sectors and correlated risks. Model dividends, available settlement cash, tax lots, price limits, partial fills and exit liquidity.</td>
+<td>Simulate the entire account with the same budget and constraints as its benchmarks. Test 0.5% or worse slippage, trading halts, drawdowns, and missed exits.</td>
+</tr>
+<tr class="odd">
+<td>5 · Assist execution</td>
+<td>Send alerts and draft orders for review. Consider authorized broker integration only if available and permitted under applicable NEPSE, SEBON, broker and data terms.</td>
+<td>Independent review, account reconciliation, position and daily loss limits, stale-price and duplicate-order blocks, an emergency stop and explicit trade authority. V6 has no order connection.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="what-would-earn-trust">What would earn trust?</h2>
+<p>Before live consideration, lock the experiment and set a minimum economically useful gain, risk limit and sample size. Require a positive lower 95% confidence bound for excess net return under stressed costs against strong, comparable benchmarks, plus acceptable drawdowns across rising and falling markets. Validate on genuinely new observations. Overlapping 20-session trades share much of the same market risk. Thousands of symbols and simulated paths cannot substitute for time.</p>
+<p>Scale depends on liquidity. For example, a stock with 20,000 shares of median daily volume allows 200 shares under an illustrative 1% participation cap. At NPR 400 that is NPR 80,000 before costs. Larger orders can move the price, especially when many investors want to exit together. Measure the impact from authorized order and fill records before estimating capacity.</p>
+<h2 id="running-and-auditing">Running and auditing</h2>
+<p>Run <code>python build.py</code> from the repository root after installing requirements.txt and Node 18+. Run <code>python serve.py --port 3000</code> for the local dashboard. The hosted refresh runs when the page is in use. No continuous monitoring service is implied. Use <code>python build.py --issue</code> for a dated build. A regular offline rebuild reads existing records. Keep a persistent copy of forecast/forward6 and the daily source snapshots outside any temporary deployment.</p>
+<p>The first issued V6 ranking per close is retained locally, including the model digest. Refresh attempts to update disclosure context. A source mismatch pauses watchlist eligibility. The model weights remain frozen. The next recorded session's 10:30 Nepal cutoff determines on-time status. Score at the open 21 sessions after the signal, with the same path checks and costs as the model. For each date, compare the top tenth, recent winners and all eligible shares on available outcomes. The ledger evaluates rankings independently of budget and disclosure filters. The report can change with later price corrections or loss of older bars. The local journal is not independently certified. A new model digest starts a separate comparison.</p>

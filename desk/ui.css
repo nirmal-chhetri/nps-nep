@@ -43,3 +43,16 @@ h1,h2,h3,p{margin:0}h1{font-size:27px;letter-spacing:-.85px;line-height:1.21;mar
 #simPage .statLine{flex-wrap:wrap}
 @media(max-width:930px){nav{gap:12px}nav a{font-size:13px}}
 @media(max-width:720px){.top{display:flex;flex-wrap:wrap;padding-top:8px;gap:3px}nav{order:3;width:100%;height:42px;justify-content:space-between;gap:0}nav a{font-size:12px}#simForm{gap:10px}#simForm .primary{width:100%}#simBudget{width:138px}#simDays{width:96px}#simForm .toggle{width:100%;justify-content:space-between}#simForm .toggle button{flex:1;padding:7px}#simPage h2{font-size:17px}}
+#sixForm{display:grid;grid-template-columns:1.55fr 1fr 1fr 1fr auto;gap:16px;align-items:end}
+#sixForm h1{font-size:24px;line-height:1.15;letter-spacing:-.7px;margin:4px 0}
+#sixForm button{height:43px}#sixForm label{min-width:0}
+#sixStatus:empty{display:none}#sixStatus{color:var(--gold);margin:12px 0 0}
+#sixAnswer{border-left:4px solid var(--teal)}
+#sixPanel .row{flex-wrap:wrap;gap:12px}#sixPanel h3{margin:18px 0 10px}
+#sixPanel .scroll{margin:12px 0}#sixRows td{padding:11px 8px;font-size:13px}
+#sixRows .tickerLink{font-weight:650}#sixEvidence p,#sixAnswer p{margin:12px 0 0}
+#sixPanel .balance{font-size:22px}#versionChoice{flex-wrap:wrap}
+@media(max-width:1020px){#sixForm{grid-template-columns:repeat(2,minmax(0,1fr))}#sixForm>div{grid-column:1/-1}.planTop{flex-wrap:wrap;gap:10px}}
+@media(max-width:620px){#sixSearch{width:100%}#sixPanel .controls{width:100%;flex-wrap:wrap}#sixForm{gap:10px}#sixForm button{font-size:12px;padding:4px}#versionChoice button{font-size:12px;padding:7px}#sixForm h1{font-size:21px}#sixPanel .balance{font-size:16px}#sixRows td:first-child,#sixRows th:first-child{position:sticky;left:0;background:white}}
+#futurePlan h2{margin:16px 0 8px}#futurePlan p{margin:10px 0;max-width:90ch}
+#futurePlan table{min-width:690px;white-space:normal}#futurePlan td{min-width:145px;white-space:normal;text-align:left;vertical-align:top}#futurePlan th{text-align:left}

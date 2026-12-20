@@ -43,6 +43,8 @@ def update():
                     return
             if data['audit']['matched']<.90*data['audit']['quoted']:
                 raise ValueError('Insufficient overlap with the delayed source')
+            context=forecast.with_name('v6context.json')
+            old_context=context.read_bytes()
             old=snap.read_bytes()
             old_model=forecast.read_bytes()
             old_net=netmodel.read_bytes()
@@ -50,8 +52,14 @@ def update():
                 market.save(data)
                 subprocess.run([sys.executable,str(forecast.parent/'train.py'),'--input',str(snap),'--output',str(forecast)],check=True,timeout=240)
                 subprocess.run([sys.executable,str(forecast.parent/'net.py'),'--input',str(snap),'--output',str(netmodel)],check=True,timeout=360)
+                try:
+                    subprocess.run([sys.executable,str(forecast.parent/'v6context.py')],check=True,timeout=90)
+                except (OSError,subprocess.SubprocessError):
+                    # A context outage must not block daily price-only forecasts.
+                    context.write_bytes(old_context)
                 build(issue=True)
             except Exception:
+                context.write_bytes(old_context)
                 snap.write_bytes(old)
                 forecast.write_bytes(old_model)
                 if netmodel.read_bytes()!=old_net:netmodel.write_bytes(old_net)

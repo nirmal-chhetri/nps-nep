@@ -1,7 +1,7 @@
 """Offline build. Publish only the specified inputs and rendered HTML."""
 from pathlib import Path
 import json,zipfile,os,hashlib,sys,subprocess,shutil,math
-from forecast import ledger,score
+from forecast import ledger,score,forward6
 root=Path(__file__).resolve().parent
 public=root/'public'
 def read(name):
@@ -37,7 +37,7 @@ def research_inputs(issue=False):
     v5={name:json.loads(read('forecast/'+name+'.json')) for name in ['long','fund','macro','rank','reference']}
     v5['tape']=v5.pop('reference')
     if not all(v5[k]['asof']==v5['tape']['end'] for k in ['long','fund','macro','rank']):raise ValueError('Planner dates disagree')
-    return dict(planner=v5,tape=data,forecast=f,net=net,replays=comparison,forward=trend)
+    return dict(v6=forward6.bundle(data,issue),planner=v5,tape=data,forecast=f,net=net,replays=comparison,forward=trend)
 
 def build(issue=False):
     bundle={name:json.loads(read('public/'+name+'.json')) for name in ['audit','studies','study','replay']}
@@ -46,9 +46,9 @@ def build(issue=False):
     research=read('template.html').replace('@@PROFIT@@',read('profit_fragment.html')).replace('@@CSS@@',read('lab.css')).replace('@@JS@@',read('lab.js')).replace('@@JSON@@',encode(bundle))
     research=research.replace('<div class="bar"><div class="seg" id="windows"', '<a href="index.html" class="textlink" style="display:inline-block;margin-bottom:15px">← Open NEPSE Desk</a><div class="bar"><div class="seg" id="windows"')
     payload=research_inputs(issue)
-    modules=['engine','technical','paper','strategy','policy','plot','main','netview','sandbox','portfolio','planner','future','simulation','connect']
+    modules=['engine','technical','paper','strategy','policy','plot','main','netview','sandbox','portfolio','planner','future','simulation','six','connect']
     js='\n'.join(read('desk/'+f+'.js') for f in modules)
-    home=read('desk/home.html').replace('@@PLAN@@',read('desk/planner.html')).replace('@@CSS@@',read('desk/ui.css')).replace('@@JS@@',js).replace('@@PAYLOAD@@',encode(payload))
+    home=read('desk/home.html').replace('@@PLAN@@',read('desk/planner.html')).replace('@@ROADMAP@@',read('desk/roadmap.html')).replace('@@CSS@@',read('desk/ui.css')).replace('@@JS@@',js).replace('@@PAYLOAD@@',encode(payload))
     extras=['desk/'+f for f in ['licenses/Baral.txt','licenses/Yonepse.txt','ui.css','home.html','market.py','market.json','evidence.md','feed.md','recheck.md','chart_checks.md','check_charts.py','verified.json','test_engine.js','test_technical.js','test_paper.js','test_strategy.js','paper.md','technical.md']+[f+'.js' for f in modules]]
     extras+=['forecast/'+f for f in ['README.md','protocol.md','extension.md','first_check.json','verify_check.py','out.json','train.py','test_train.py']]
     extras+=['forecast/'+f for f in ['net.py','net.md','net.json','test_net.py','ledger.py','ledger.md','test_ledger.py','score.py','test_score.py']]
@@ -59,6 +59,9 @@ def build(issue=False):
     extras+=['forecast/test_'+k+'.py' for k in ('long','fund','macro')]
     extras+=['empirical/'+f for f in ['README.md','protocol.md','amendment.md','baral.md','baral_loader.py','experiment.py','results.json','test_experiment.py','verification.json','strict.py','strict.json']]
     extras+=['profitability.md','profit_fragment.html','profit_protocol.md','profit_audit.py','profit_cycles.csv','profit_offsets.csv','profit_results.json','verify_paths.js','path_results.json']
+    extras+=['desk/test_six.js','ROADMAP.md','desk/roadmap.html']
+    extras+=['forecast/'+f for f in ['forward6.py','test_forward6.py','v6model.py','v6model.json','v6model.md','test_v6model.py','v6context.py','v6context.md','v6context.json','test_v6context.py']]
+    extras+=[str(p.relative_to(root)) for p in sorted(forward6.ROOT.glob('????-??-??.json'))]
     files=['archive_audit.py','study.py','test_study.py','audit_nepse.py','sources.json','examples.json','protocol.md','build.py','serve.py','test_server.py','lab.css','lab.js','template.html','README.md','requirements.txt','public/study.json','public/replay.json','public/audit.json','public/studies.json','public/replication.txt']+extras
     with zipfile.ZipFile(root/'kit.part','w',compression=zipfile.ZIP_DEFLATED) as z:
         z.writestr('nepse-research/desk/comparison.json',encode(payload['replays']))
