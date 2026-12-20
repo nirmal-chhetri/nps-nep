@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>NEPSE Desk · Company research</title>
+<style>@@CSS@@</style>
+</head>
+<body>
+<header><div class="wrap top">
+<a href="#charts" class="brand"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><path fill="#69e0bc" d="M2 28V17l7-7v18zm10 0V12l7 6v10zm10 0V14l7-8v22z"/><path d="m2 10 7-7 10 9 9-10" stroke="white" stroke-width="2" fill="none"/></svg><b>NEPSE</b> Desk</a>
+<nav><a href="#charts">Chart</a><a href="#discover">Discover</a><a href="#plan">Practice</a><a href="#evidence">Past tests</a><a href="#data">Data</a></nav>
+<a href="research.html" class="lab">Research Lab →</a>
+</div></header>
+<div class="market"><div class="wrap row"><div id="marketInfo"></div><div class="source"><i></i><a id="feedState" href="#data">Delayed quotes</a><button id="refresh">↻ Refresh</button></div></div></div>
+<main class="wrap">
+<noscript>This local research tool requires JavaScript.</noscript>
+<div id="alert" hidden role="status"></div>
+<div class="warning" id="dailyNotice" hidden role="status"></div>
+<section id="charts">
+<div class="row intro"><div><div class="crumb" id="sector"></div><h1 id="company"></h1></div>
+<div id="lookupBox"><input type="search" id="find" autocomplete="off" placeholder="Search symbol or company" aria-label="Search symbol or company"><div id="matches" hidden></div></div></div>
+<article id="verdict" aria-label="Quick answer" aria-live="polite"></article>
+<div class="columns">
+<div>
+<article class="chartCard">
+<div class="row"><div id="price"></div><div class="tabs" id="periods"><button data-n="20">1M</button><button data-n="60">3M</button><button data-n="120">6M</button><button data-n="250">1Y</button></div></div>
+<div id="quoteLine"></div>
+<div class="row toolbar"><div class="checks"><label><input id="avg" type="checkbox" checked> MA 20 / 50</label><label><input type="checkbox" id="bb"> Bands</label><label><input type="checkbox" id="levels"> Levels</label></div><select id="lower" aria-label="Lower indicator"><option value="rsi">RSI 14</option><option value="macd">MACD</option></select></div>
+<div class="quote" id="ohlc"></div>
+<div id="viz" tabindex="0" aria-label="Historical candlesticks, volume and indicator. Use left and right arrows to inspect sessions."></div>
+<div class="row caption"><span>Raw daily prices · NPR</span><span id="barNote"></span></div>
+</article>
+<article><div class="row"><h2>Levels and momentum</h2><button class="link" id="csv">Export daily bars ↓</button></div><div id="measures" class="measures"></div>
+<p class="small">Levels use the previous 20 valid sessions, excluding the selected close. Price moves can reflect corporate actions. A break in the price reference or a missing session resets trend indicators.</p></article>
+<article><h2>What followed similar closes?</h2><div id="analogs"></div></article>
+</div>
+<aside><article><div class="row"><h2>Chart read</h2><span id="badge"></span></div><div id="interpret"></div><a id="testSelected" href="#plan" class="button full">Test a paper position →</a></article>
+<article><h2>Company filing</h2><div id="filing"></div></article>
+</aside>
+</div></section>
+<section id="discover" hidden>
+<div class="intro"><div class="crumb">Ordinary shares · completed sessions</div><h1>Discover companies</h1><p>Choose a company to see its quick answer. These are matches for practice only.</p></div>
+<article><div class="row"><h2 id="scanTitle"></h2><button class="link" id="scanCsv">Export matches ↓</button></div>
+<div class="form"><label>Universe<select id="universe"><option value="ok">Momentum screen</option><option value="active">Latest close</option><option value="new">Short trading history</option><option value="all">All covered shares</option></select></label>
+<label>Sector<select id="filterSector"><option value="">All sectors</option></select></label>
+<label>Sort by<select id="sorting"><option value="mom">20-session return</option><option value="perf">Versus NEPSE</option><option value="adv">Average turnover</option><option value="ratio">Volume ratio</option><option value="rsi">RSI</option><option value="symbol">Symbol A to Z</option></select></label>
+<label>Search<input id="contains" type="search" placeholder="Symbol or company"></label></div>
+<div id="scan"></div><div class="row"><span id="pageText" class="small"></span><div class="tabs"><button id="back">← Previous</button><button id="forward">Next →</button></div></div></article>
+<article><h2>How companies qualify</h2><p>The screen requires 50 linked closes, a close and a 20-day average above the 50-day average, a positive 20-session return and at least NPR 1 million in average daily turnover over 20 sessions. The backtest used the five highest momentum matches. Short history means fewer than 60 recorded bars in the chart window. It does not verify a recent IPO.</p><a href="#evidence">Compare with cash and eligible shares →</a></article>
+</section>
+<section id="plan" hidden>
+<div class="intro"><div class="crumb">Practice only · No orders</div><h1>Try a budget</h1><p>Enter a pretend budget. Your numbers stay on this page and reset when you reload.</p></div>
+<div class="warning"><b>Use Rs 0 of real money.</b> This way of picking shares lost money in two of three past tests after costs.</div>
+<article><div class="row"><h2>Try a practice plan</h2><button class="link" id="reset">Reset assumptions</button></div>
+<div class="form" id="prefs">
+<label>Pretend budget · Rs<input id="budget" type="number" min="1" max="10000000000" placeholder="Enter an amount"></label>
+<label>Keep in cash · Rs<input id="reserve" min="0" type="number" value="0"></label>
+<label>Loss you’re testing · %<input id="risk" min="0" max="100" step=".01" type="number" value="1"></label>
+<label>Maximum per company · %<input id="cap" min=".1" max="100" step=".1" type="number" value="20"></label>
+<label>Which shares?<select id="pool"><option value="screen">Shares that passed the test</option><option value="chosen">Selected chart only</option></select></label>
+<label>Allowed sector<select id="sectorPlan"><option value="">All sectors</option></select></label>
+<label>Slippage per side · %<input id="slip" type="number" min="0" max="10" step=".01" value=".20"></label>
+<label>Review after · trading days<input id="horizon" type="number" min="1" max="250" step="1" value="10"></label><label>Assumed gain tax<select id="tax"><option value="10">10% · ≤365 days</option><option value="7.5">7.5% · &gt;365 days</option><option value="0">0% · sensitivity</option></select></label>
+</div><div id="paper" aria-live="polite"></div><button class="link" id="exportPlan" hidden>Save paper plan ↓</button>
+<p class="small">Only screen matches qualify. This illustration uses up to five companies, one per sector, in ten-share increments. Each position uses at most 1% of typical daily turnover. Each receives one equal share of the modeled loss allowance. The percentages apply after reserves. No leverage or forced investment. Default settings are examples.</p>
+</article>
+<article><div class="row"><h2>Review an existing holding</h2><span class="tag">Scenario only</span></div>
+<div class="form" id="holding"><label>Company<select id="owned"></select></label><label>Shares held<input id="qty" min="1" max="100000000" type="number" placeholder="Quantity"></label><label>Cost basis per share · NPR<input id="basis" min=".01" step=".01" type="number" placeholder="WACC"></label><label>Sale price · NPR<input id="sale" min=".01" step=".01" type="number" placeholder="Use chart close"></label>
+<label>Needed cash · NPR<input id="need" type="number" min="0" placeholder="Optional"></label><label>Loss review level · NPR<input id="stop" type="number" min=".01" step=".01" placeholder="Per share"></label><label>Profit review level · NPR<input id="target" type="number" min=".01" step=".01" placeholder="Per share"></label></div>
+<div id="liquidate" aria-live="polite"></div>
+<p class="small">The estimate uses the tax and slippage inputs above. Your actual cost basis, charges, holding-period treatment and settlement may differ. Verify the contract note with your broker.</p>
+</article>
+<div class="duo"><article><h2>When to review an exit</h2><p>Paper positions use the daily close as a reference, with loss review at two ATR below and profit review at four ATR above. Reassess at the selected trading horizon or on a disclosure, suspension, reference break or material change to your thesis. These levels have not been backtested. Gaps and price limits can cause a much larger loss.</p></article>
+<article><h2>When cash is available</h2><p>Confirm the holding is deliverable and complete the broker’s transfer procedure. CDSC normally settles at T+2 business days. Check the broker’s payout ledger and request a payout through their verified channel. Treat only cleared bank funds as available. Holidays, failed transfers and broker processing can delay access.</p><a href="#data">Check sources and fee assumptions →</a></article></div>
+</section>
+<section id="evidence" hidden>
+<div class="intro"><div class="crumb">Empirical research · exploratory</div><h1>Did the rule make money?</h1><p>We tried the same way of picking shares in three different periods. Change the costs to see what happens.</p></div>
+<article><div class="row"><h2>Five-stock momentum test</h2><label class="small">Buying and selling costs <select id="cost"><option value="0">0%</option><option value="0.5">0.5%</option><option selected value="1">1%</option><option value="1.5">1.5%</option></select></label></div><div id="proof"></div></article>
+<div class="duo"><article><h2>Trade timing</h2><p>Rank after the close. Buy at the following archive close, hold for ten archive sessions, then rebalance. Five equal slots, idle slots in cash. The eligible comparator equally weights all shares that pass the continuity and turnover filters. Cash earns zero.</p><p>This compares mechanical rules under a flat cost assumption. It excludes the planner’s sizing, sector limits, price triggers and individual tax calculation.</p></article>
+<article><h2>What can go wrong?</h2><p>Unresolved held positions receive zero gross change in the headline simulation. This can hide losses. Closing prices may not be executable. Results omit dividends and can reflect later membership, stale classifications and missing archive dates. Drawdown uses portfolio values at holding-period boundaries, so intraperiod losses can be deeper.</p><a href="research.html">Explore the original study and 11 papers ↗</a></article></div>
+</section>
+<section id="data" hidden>
+<div class="intro"><div class="crumb">Sources and limitations</div><h1>How fresh are the data?</h1><p id="fresh"></p></div>
+<article><div class="row"><h2>Market connections</h2><button id="checkQuote">Check hourly feed</button></div><p id="qcheck"></p>
+<p>Published YONEPSE quotes refresh roughly hourly during trading. Provider timestamps lack an explicit zone. This page interprets them as Nepal time. An individual share may trade infrequently. Daily bars, technicals and financial reports remain separate from these quotes.</p>
+<label class="check"><input type="checkbox" id="poll" checked> Check delayed quotes and daily availability every 15 minutes while this tab is visible</label>
+<div class="separator"></div>
+<h3>Optional authorized streaming connection</h3><p>Connect a server-sent events relay you control. The relay must send NEPSE ticks with a symbol, price and explicit time zone. Enter only a public HTTPS endpoint without credentials. The connection is read-only.</p>
+<div class="row connector"><input id="stream" placeholder="https://your-provider.example/quotes" aria-label="Authorized streaming endpoint"><button id="connect">Connect</button><button id="disconnect" disabled>Disconnect</button></div>
+<p id="streamState">Disconnected · no exchange stream verified.</p></article>
+<article><h2>Sources and methodology</h2><div id="footnotes"></div></article>
+</section>
+<footer class="row"><span>NEPSE Desk &nbsp; / &nbsp; Personal research · No order execution</span><a href="research-kit.zip" id="kit" download>Download research kit ↓</a></footer>
+</main>
+<script id="bundle" type="application/json">@@PAYLOAD@@</script>
+<script>@@JS@@</script>
+</body></html>

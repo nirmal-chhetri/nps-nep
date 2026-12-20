@@ -1,0 +1,14 @@
+{
+  "repeat_output_matches": true,
+  "offline_tests_passed": 11,
+  "sha256": {
+    "README.md": "89c51d988ecb6034818542437678a3662621911d3527f8cfb5b87127388f5403",
+    "amendment.md": "d7f594ffd066ae390baaa2a5fb5842720e93a7aed0debb226d0c2e1610384ce4",
+    "baral.md": "154666e47ee0d99f0d03d34921b6d4d5ce67c26abf395da124c073087702f01a",
+    "baral_loader.py": "b4992d919378a6996ed56a2dc2f01f2ce62f65da1e73c27a72f491a8c1f33316",
+    "experiment.py": "f434594b57ef4546768e9a8bb71acc5fa2e8171f5956fc33574b70f0cc0fee5c",
+    "protocol.md": "aa31f9fe4f75390e26be4680c4946b79d83586e6a0566e346ff88790658e0cc3",
+    "results.json": "ff512c9aa33ec6a25e6730f307a87994e3ca02aac643eeb074e1cb69c8acf094",
+    "test_experiment.py": "db2be5de4bfed87b9f0399e1ae79ada9df1263eedfb4f364ae66e9bc535b4b56"
+  }
+}

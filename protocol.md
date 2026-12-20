@@ -1,0 +1,35 @@
+# NEPSE research protocol • historical pilot 01
+
+Recorded before model fitting, following exploratory checks of archive quality. This is a retrospective protocol, without prospective registration.
+
+## Question
+
+Conditional on comparable closes on consecutive archive dates, do a company's own observations improve next-direction probabilities beyond a market and sector model in the historical Regmi archive? The archive has a fixed, later security directory. It cannot support a historical estimate for the full exchange.
+
+## Data
+
+The primary source is Dinkar Regmi v7. Use its By_Date files from 2016 through 30 June 2022, never the parallel By_Stock copy. Map historical names exactly to the supplied directory. Remove known funds, corporate debt and preferred stock. Keep unknowns out of the study. Use every distinct date in the selected archive as a proxy for a session, even when some shares do not trade. The directory is a proxy for ordinary shares. It may introduce survivorship bias and retrospective classifications.
+
+Collapse exact duplicates and remove all conflicting keys. Require positive closing and reference prices, shares and transactions, close within daily low and high, agreement of reported difference to half a paisa, and absolute change at most 10.1% as a data-quality screen. Use consecutive calendar indices, an unbroken reference price equal to the prior recorded close and a fresh valid pair for today's observation. Require at least 12 valid returns in the last 20 archive dates. No interpolation. Retain a status even when the following observation is absent or unusable. Score only when the next close is comparable to today's price. This conditional sample can overrepresent liquid shares. Nothing here identifies an unverified change in reference price as a specific type of corporate action.
+
+## Design
+
+Assume end-of-day information available after each close, an assumption archives alone cannot verify. Begin in 2016. Development forecasts cover 2019–2020. The designated later comparison covers 2021 through June 2022. Refit quarterly on expanding history. For the first forecast of each quarter, include only labels resolved by its origin. All names for a target date share the same split. Apply no tuning, model selection or calibration on the later sample.
+
+Compare expanding outcome frequencies with one pseudo-count per class fixed each quarter, a pooled market/sector logistic regression and the same regression with individual information. Shared variables are equal-weight average return, dispersion, fraction up and fraction unchanged for the current market and sector. Include log group size. Market summaries include each constituent equally. The full model adds current return, absolute return, unchanged indicator, trailing mean, dispersion, unchanged rate, number of valid observations and log trading activity. Use standardized features and L2 regularization with C = 1, equal total training weight per date. Estimate three probabilities in the order down, unchanged and up.
+
+## Inference
+
+Average squared probability loss summed across the three classes (range 0–2), first across names within a day and then across dates. Separately measure binary Brier loss on nonflat outcomes with p(up) divided by p(up)+p(down). Compare shared minus full on matched rows. Check the frequency comparator too. Use 4,000 circular bootstrap replicates of whole dates in blocks of 10, with 5 and 20 as sensitivity checks. Report central 95% percentile intervals. The paired historical test supports incremental direction only if improvement over both controls is positive at the lower bound on both outcomes. Directional conclusions also require temporal stability. Resampling assumes approximate local stability and cannot correct for structural breaks, missing sessions, changing membership or backfills.
+
+The later window is used once for this specification. The sample itself is retrospective. No finding is evidence of present-day suitability, a guaranteed outcome or future returns. No public market data in this project have been verified as a current, timestamped, complete exchange feed. Do not use the research report for current purchase decisions.
+
+## Additional historical check
+
+After reviewing the main retrospective results, specify one further exploratory test. Freeze all three procedures after 30 June 2022. Use the separate Sapkota v1 archive for warmup from 11 August 2025 and evaluation on available dates from 23 September 2025 to 17 April 2026. Exclude the later reported limit-rule change. Match to the old equity directory by exact ticker only. Do not fit on any later labels or carry price history across the gap. Keep eligibility and scoring identical. The time gap, changed constituents, possible ticker reuse, stale sectors, missing dates and backfill timestamps make this a stress test, not independent confirmation or a model update.
+
+## Exploratory within-date comparison and historical replay
+
+This extension was specified after the original comparisons were known. The question is whether a model can distinguish a rising share from a falling one on the same day. For each date with both outcomes, calculate the area under the receiver operating characteristic curve (AUC) across scored, nonflat shares. Use the conditional score p(up) / (p(up) + p(down)). Each up/down pair earns one point if the rising share had the higher score, half for a tie and zero otherwise. The denominator is the number of up/down pairs. Give each qualifying date equal weight. The frequency model ties every pair and scores 0.5. Report the fraction of dates retained, the means and paired differences with the same 10-date block procedure. All comparisons are descriptive. We have examined several outcomes and periods, with no multiplicity adjustment. AUC ignores magnitude, trading costs and whether the shares could be traded.
+
+The historical replay is a separate demonstration using the primary 2021–22 test window only. Include all eligible observations, even when no comparable outcome followed. Use the original company model. All filters use origin-date information or user-specified assumptions. The actual outcome is revealed separately. Round displayed probabilities to 0.01 percentage point. Use full precision for the predicted class and statistical tests. Display only derived historical results. A hypothetical ten-share basket uses the origin close times ten rounded up to the nearest NPR 500, then adds a configurable percentage allowance and rounds up to the next rupee. This is a conservative approximation of past affordability at that close. It is neither an executable quote nor an estimate of actual fees. Each row is considered separately against the stated per-company budget. The volatility filter uses the population standard deviation of at least 12 daily returns over the previous 20 archive dates including the origin date, rounded to 0.01 percentage point. No selections on the replay page change any reported research result. Historical affordability and volatility alone cannot determine suitability.

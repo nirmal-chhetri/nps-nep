@@ -1,0 +1,894 @@
+{
+  "dates": {
+    "archive_start": "2026-01-01",
+    "archive_end": "2026-12-16",
+    "first_decision": "2026-04-21",
+    "first_entry": "2026-04-22",
+    "last_decision": "2026-11-27",
+    "last_exit": "2026-12-14"
+  },
+  "cycles": 15,
+  "screen": {
+    "planned": 67,
+    "slots": 75,
+    "entered": 67,
+    "resolved": 66,
+    "unresolved": 1,
+    "near_limit_exits": 0,
+    "missing": {
+      "held_reference": 1
+    },
+    "invested_cycles": 15,
+    "exposure": 0.8933333333333333,
+    "unresolved_weight": 0.013333333333333334,
+    "by_cost": {
+      "0": {
+        "mean": -0.012957759722782644,
+        "cumulative": -0.18682499333734615,
+        "max_drawdown": -0.2320188534113331,
+        "worst": -0.11144734022235034,
+        "positive_fraction": 0.3333333333333333,
+        "negative_fraction": 0.6666666666666666
+      },
+      "0.5": {
+        "mean": -0.017424426389449306,
+        "cumulative": -0.24048107970260846,
+        "max_drawdown": -0.26836610068754607,
+        "worst": -0.11644734022235034,
+        "positive_fraction": 0.3333333333333333,
+        "negative_fraction": 0.6666666666666666
+      },
+      "1": {
+        "mean": -0.021891093056115973,
+        "cumulative": -0.29083358348954225,
+        "max_drawdown": -0.30315724017358847,
+        "worst": -0.12144734022235033,
+        "positive_fraction": 0.2,
+        "negative_fraction": 0.8
+      },
+      "1.5": {
+        "mean": -0.026357759722782644,
+        "cumulative": -0.33807124170646297,
+        "max_drawdown": -0.33807124170646297,
+        "worst": -0.12644734022235032,
+        "positive_fraction": 0.13333333333333333,
+        "negative_fraction": 0.8666666666666667
+      }
+    }
+  },
+  "eligible": {
+    "planned": 3140,
+    "slots": 3140,
+    "entered": 3133,
+    "resolved": 3007,
+    "unresolved": 126,
+    "near_limit_exits": 3,
+    "missing": {
+      "held_invalid": 85,
+      "held_reference": 37,
+      "held_absent": 4,
+      "entry_reference": 7
+    },
+    "invested_cycles": 15,
+    "exposure": 0.9980696551392269,
+    "unresolved_weight": 0.036378466313193435,
+    "by_cost": {
+      "0": {
+        "mean": -0.010300340035778479,
+        "cumulative": -0.14871075844715953,
+        "max_drawdown": -0.14871075844715953,
+        "worst": -0.061565245442139226,
+        "positive_fraction": 0.4,
+        "negative_fraction": 0.6
+      },
+      "0.5": {
+        "mean": -0.01529068831147461,
+        "cumulative": -0.21091894157134772,
+        "max_drawdown": -0.21091894157134772,
+        "worst": -0.06656524544213922,
+        "positive_fraction": 0.26666666666666666,
+        "negative_fraction": 0.7333333333333333
+      },
+      "1": {
+        "mean": -0.020281036587170745,
+        "cumulative": -0.2688636133932104,
+        "max_drawdown": -0.2688636133932104,
+        "worst": -0.07156524544213923,
+        "positive_fraction": 0.26666666666666666,
+        "negative_fraction": 0.7333333333333333
+      },
+      "1.5": {
+        "mean": -0.025271384862866886,
+        "cumulative": -0.32281743657195483,
+        "max_drawdown": -0.32281743657195483,
+        "worst": -0.07656524544213922,
+        "positive_fraction": 0.2,
+        "negative_fraction": 0.8
+      }
+    }
+  },
+  "cash": {
+    "planned": 0,
+    "slots": 0,
+    "entered": 0,
+    "resolved": 0,
+    "unresolved": 0,
+    "near_limit_exits": 0,
+    "missing": {},
+    "invested_cycles": 0,
+    "exposure": 0.0,
+    "unresolved_weight": 0.0,
+    "by_cost": {
+      "0": {
+        "mean": 0.0,
+        "cumulative": 0.0,
+        "max_drawdown": 0.0,
+        "worst": 0.0,
+        "positive_fraction": 0.0,
+        "negative_fraction": 0.0
+      },
+      "0.5": {
+        "mean": 0.0,
+        "cumulative": 0.0,
+        "max_drawdown": 0.0,
+        "worst": 0.0,
+        "positive_fraction": 0.0,
+        "negative_fraction": 0.0
+      },
+      "1": {
+        "mean": 0.0,
+        "cumulative": 0.0,
+        "max_drawdown": 0.0,
+        "worst": 0.0,
+        "positive_fraction": 0.0,
+        "negative_fraction": 0.0
+      },
+      "1.5": {
+        "mean": 0.0,
+        "cumulative": 0.0,
+        "max_drawdown": 0.0,
+        "worst": 0.0,
+        "positive_fraction": 0.0,
+        "negative_fraction": 0.0
+      }
+    }
+  },
+  "comparison": {
+    "0": {
+      "eligible": {
+        "delta": -0.0026574196870041656,
+        "interval": [
+          -0.01898849219810399,
+          0.014357023597612619
+        ],
+        "win_fraction": 0.5333333333333333
+      },
+      "cash": {
+        "delta": -0.012957759722782644,
+        "interval": [
+          -0.034825628281395994,
+          0.008818524136349353
+        ],
+        "win_fraction": 0.3333333333333333
+      }
+    },
+    "0.5": {
+      "eligible": {
+        "delta": -0.002133738077974697,
+        "interval": [
+          -0.018572477056600915,
+          0.014756090165310466
+        ],
+        "win_fraction": 0.5333333333333333
+      },
+      "cash": {
+        "delta": -0.017424426389449306,
+        "interval": [
+          -0.03933092792957108,
+          0.004166234019076825
+        ],
+        "win_fraction": 0.3333333333333333
+      }
+    },
+    "1": {
+      "eligible": {
+        "delta": -0.0016100564689452306,
+        "interval": [
+          -0.018132111015339566,
+          0.015150950970347276
+        ],
+        "win_fraction": 0.5333333333333333
+      },
+      "cash": {
+        "delta": -0.021891093056115973,
+        "interval": [
+          -0.044033150712616514,
+          -0.00039961423373071806
+        ],
+        "win_fraction": 0.2
+      }
+    },
+    "1.5": {
+      "eligible": {
+        "delta": -0.0010863748599157614,
+        "interval": [
+          -0.01765237182254578,
+          0.01570309392059686
+        ],
+        "win_fraction": 0.5333333333333333
+      },
+      "cash": {
+        "delta": -0.026357759722782644,
+        "interval": [
+          -0.048767221341891744,
+          -0.005049035404122816
+        ],
+        "win_fraction": 0.13333333333333333
+      }
+    }
+  },
+  "sensitivity": {
+    "both_minus10": {
+      "screen": {
+        "mean": -0.02322442638944931,
+        "cumulative": -0.3050026070015126,
+        "max_drawdown": -0.3170800391362225,
+        "worst": -0.12144734022235033,
+        "positive_fraction": 0.13333333333333333,
+        "negative_fraction": 0.8666666666666667
+      },
+      "eligible": {
+        "mean": -0.023918883218490096,
+        "cumulative": -0.30948785905261955,
+        "max_drawdown": -0.30948785905261955,
+        "worst": -0.07238491757328676,
+        "positive_fraction": 0.26666666666666666,
+        "negative_fraction": 0.7333333333333333
+      },
+      "difference": {
+        "delta": 0.0006944568290407802,
+        "interval": [
+          -0.01888866022617639,
+          0.020123734484783908
+        ],
+        "win_fraction": 0.5333333333333333
+      },
+      "skipped": {
+        "screen": 0,
+        "eligible": 0
+      }
+    },
+    "both_minus30": {
+      "screen": {
+        "mean": -0.025891093056115973,
+        "cumulative": -0.3333406540254532,
+        "max_drawdown": -0.3449256370614907,
+        "worst": -0.12144734022235033,
+        "positive_fraction": 0.13333333333333333,
+        "negative_fraction": 0.8666666666666667
+      },
+      "eligible": {
+        "mean": -0.031194576481128777,
+        "cumulative": -0.3871652979982022,
+        "max_drawdown": -0.3871652979982022,
+        "worst": -0.14560463505545035,
+        "positive_fraction": 0.2,
+        "negative_fraction": 0.8
+      },
+      "difference": {
+        "delta": 0.0053034834250128005,
+        "interval": [
+          -0.021930714531967287,
+          0.032082848602969276
+        ],
+        "win_fraction": 0.6
+      },
+      "skipped": {
+        "screen": 0,
+        "eligible": 0
+      }
+    },
+    "screen_only_minus30": {
+      "screen": {
+        "mean": -0.025891093056115973,
+        "cumulative": -0.3333406540254532,
+        "max_drawdown": -0.3449256370614907,
+        "worst": -0.12144734022235033,
+        "positive_fraction": 0.13333333333333333,
+        "negative_fraction": 0.8666666666666667
+      },
+      "eligible": {
+        "mean": -0.020281036587170745,
+        "cumulative": -0.2688636133932104,
+        "max_drawdown": -0.2688636133932104,
+        "worst": -0.07156524544213923,
+        "positive_fraction": 0.26666666666666666,
+        "negative_fraction": 0.7333333333333333
+      },
+      "difference": {
+        "delta": -0.005610056468945231,
+        "interval": [
+          -0.026863341815992425,
+          0.013897057958831428
+        ],
+        "win_fraction": 0.5333333333333333
+      },
+      "skipped": {
+        "screen": 0,
+        "eligible": 0
+      }
+    },
+    "skip_near_limit": {
+      "screen": {
+        "mean": -0.021891093056115973,
+        "cumulative": -0.29083358348954225,
+        "max_drawdown": -0.30315724017358847,
+        "worst": -0.12144734022235033,
+        "positive_fraction": 0.2,
+        "negative_fraction": 0.8
+      },
+      "eligible": {
+        "mean": -0.020008325369149385,
+        "cumulative": -0.2658103390046689,
+        "max_drawdown": -0.2658103390046689,
+        "worst": -0.0706219532770233,
+        "positive_fraction": 0.26666666666666666,
+        "negative_fraction": 0.7333333333333333
+      },
+      "difference": {
+        "delta": -0.0018827676869665904,
+        "interval": [
+          -0.01857060849759044,
+          0.015088528890701655
+        ],
+        "win_fraction": 0.5333333333333333
+      },
+      "skipped": {
+        "screen": 0,
+        "eligible": 8
+      }
+    }
+  },
+  "by_decision_year": {
+    "2026": {
+      "cycles": 15,
+      "screen": {
+        "mean": -0.021891093056115973,
+        "cumulative": -0.29083358348954225,
+        "max_drawdown": -0.30315724017358847,
+        "worst": -0.12144734022235033,
+        "positive_fraction": 0.2,
+        "negative_fraction": 0.8
+      },
+      "eligible": {
+        "mean": -0.020281036587170745,
+        "cumulative": -0.2688636133932104,
+        "max_drawdown": -0.2688636133932104,
+        "worst": -0.07156524544213923,
+        "positive_fraction": 0.26666666666666666,
+        "negative_fraction": 0.7333333333333333
+      },
+      "cash": {
+        "mean": 0.0,
+        "cumulative": 0.0,
+        "max_drawdown": 0.0,
+        "worst": 0.0,
+        "positive_fraction": 0.0,
+        "negative_fraction": 0.0
+      }
+    }
+  },
+  "periods": [
+    {
+      "decision": "2026-04-21",
+      "entry": "2026-04-22",
+      "exit": "2026-05-07",
+      "calendar_days": 15,
+      "signals": 3,
+      "screen": {
+        "planned": 3,
+        "slots": 5,
+        "entered": 3,
+        "resolved": 3,
+        "unresolved": 0,
+        "exposure": 0.6,
+        "unresolved_weight": 0.0,
+        "gross": -0.010914287565738779,
+        "near_limit_exits": 0,
+        "failures": {}
+      },
+      "eligible": {
+        "planned": 234,
+        "slots": 234,
+        "entered": 234,
+        "resolved": 148,
+        "unresolved": 86,
+        "exposure": 1.0,
+        "unresolved_weight": 0.36752136752136755,
+        "gross": -0.025348224799040083,
+        "near_limit_exits": 1,
+        "failures": {
+          "held_invalid": 85,
+          "held_reference": 1
+        }
+      }
+    },
+    {
+      "decision": "2026-05-06",
+      "entry": "2026-05-07",
+      "exit": "2026-05-21",
+      "calendar_days": 14,
+      "signals": 5,
+      "screen": {
+        "planned": 5,
+        "slots": 5,
+        "entered": 5,
+        "resolved": 5,
+        "unresolved": 0,
+        "exposure": 1.0,
+        "unresolved_weight": 0.0,
+        "gross": -0.003757115544116374,
+        "near_limit_exits": 0,
+        "failures": {}
+      },
+      "eligible": {
+        "planned": 147,
+        "slots": 147,
+        "entered": 147,
+        "resolved": 147,
+        "unresolved": 0,
+        "exposure": 1.0,
+        "unresolved_weight": 0.0,
+        "gross": 0.016521457970278725,
+        "near_limit_exits": 1,
+        "failures": {}
+      }
+    },
+    {
+      "decision": "2026-05-20",
+      "entry": "2026-05-21",
+      "exit": "2026-06-08",
+      "calendar_days": 18,
+      "signals": 1,
+      "screen": {
+        "planned": 1,
+        "slots": 5,
+        "entered": 1,
+        "resolved": 1,
+        "unresolved": 0,
+        "exposure": 0.2,
+        "unresolved_weight": 0.0,
+        "gross": 0.0018221976808393326,
+        "near_limit_exits": 0,
+        "failures": {}
+      },
+      "eligible": {
+        "planned": 150,
+        "slots": 150,
+        "entered": 150,
+        "resolved": 149,
+        "unresolved": 1,
+        "exposure": 1.0,
+        "unresolved_weight": 0.006666666666666667,
+        "gross": 0.00040122673434847436,
+        "near_limit_exits": 0,
+        "failures": {
+          "held_reference": 1
+        }
+      }
+    },
+    {
+      "decision": "2026-06-05",
+      "entry": "2026-06-08",
+      "exit": "2026-06-22",
+      "calendar_days": 14,
+      "signals": 12,
+      "screen": {
+        "planned": 5,
+        "slots": 5,
+        "entered": 5,
+        "resolved": 5,
+        "unresolved": 0,
+        "exposure": 1.0,
+        "unresolved_weight": 0.0,
+        "gross": -0.03550227966372719,
+        "near_limit_exits": 0,
+        "failures": {}
+      },
+      "eligible": {
+        "planned": 153,
+        "slots": 153,
+        "entered": 153,
+        "resolved": 153,
+        "unresolved": 0,
+        "exposure": 1.0,
+        "unresolved_weight": 0.0,
+        "gross": -0.01697370992507485,
+        "near_limit_exits": 0,
+        "failures": {}
+      }
+    },
+    {
+      "decision": "2026-06-19",
+      "entry": "2026-06-22",
+      "exit": "2026-07-06",
+      "calendar_days": 14,
+      "signals": 15,
+      "screen": {
+        "planned": 5,
+        "slots": 5,
+        "entered": 5,
+        "resolved": 5,
+        "unresolved": 0,
+        "exposure": 1.0,
+        "unresolved_weight": 0.0,
+        "gross": -0.034165855069835896,
+        "near_limit_exits": 0,
+        "failures": {}
+      },
+      "eligible": {
+        "planned": 154,
+        "slots": 154,
+        "entered": 154,
+        "resolved": 153,
+        "unresolved": 1,
+        "exposure": 1.0,
+        "unresolved_weight": 0.006493506493506494,
+        "gross": -0.03879834861119964,
+        "near_limit_exits": 1,
+        "failures": {
+          "held_absent": 1
+        }
+      }
+    },
+    {
+      "decision": "2026-07-03",
+      "entry": "2026-07-06",
+      "exit": "2026-07-20",
+      "calendar_days": 14,
+      "signals": 3,
+      "screen": {
+        "planned": 3,
+        "slots": 5,
+        "entered": 3,
+        "resolved": 3,
+        "unresolved": 0,
+        "exposure": 0.6,
+        "unresolved_weight": 0.0,
+        "gross": 0.005602837774213954,
+        "near_limit_exits": 0,
+        "failures": {}
+      },
+      "eligible": {
+        "planned": 157,
+        "slots": 157,
+        "entered": 157,
+        "resolved": 155,
+        "unresolved": 2,
+        "exposure": 1.0,
+        "unresolved_weight": 0.012738853503184714,
+        "gross": 0.03308798084723088,
+        "near_limit_exits": 0,
+        "failures": {
+          "held_reference": 2
+        }
+      }
+    },
+    {
+      "decision": "2026-07-17",
+      "entry": "2026-07-20",
+      "exit": "2026-08-03",
+      "calendar_days": 14,
+      "signals": 8,
+      "screen": {
+        "planned": 5,
+        "slots": 5,
+        "entered": 5,
+        "resolved": 5,
+        "unresolved": 0,
+        "exposure": 1.0,
+        "unresolved_weight": 0.0,
+        "gross": -0.010671752805317958,
+        "near_limit_exits": 0,
+        "failures": {}
+      },
+      "eligible": {
+        "planned": 247,
+        "slots": 247,
+        "entered": 244,
+        "resolved": 244,
+        "unresolved": 0,
+        "exposure": 0.9878542510121457,
+        "unresolved_weight": 0.0,
+        "gross": -0.02345650015297386,
+        "near_limit_exits": 0,
+        "failures": {
+          "entry_reference": 3
+        }
+      }
+    },
+    {
+      "decision": "2026-07-31",
+      "entry": "2026-08-03",
+      "exit": "2026-08-17",
+      "calendar_days": 14,
+      "signals": 22,
+      "screen": {
+        "planned": 5,
+        "slots": 5,
+        "entered": 5,
+        "resolved": 5,
+        "unresolved": 0,
+        "exposure": 1.0,
+        "unresolved_weight": 0.0,
+        "gross": -0.05282537984489786,
+        "near_limit_exits": 0,
+        "failures": {}
+      },
+      "eligible": {
+        "planned": 240,
+        "slots": 240,
+        "entered": 240,
+        "resolved": 239,
+        "unresolved": 1,
+        "exposure": 1.0,
+        "unresolved_weight": 0.004166666666666667,
+        "gross": -0.01842063720309507,
+        "near_limit_exits": 0,
+        "failures": {
+          "held_absent": 1
+        }
+      }
+    },
+    {
+      "decision": "2026-08-14",
+      "entry": "2026-08-17",
+      "exit": "2026-09-01",
+      "calendar_days": 15,
+      "signals": 37,
+      "screen": {
+        "planned": 5,
+        "slots": 5,
+        "entered": 5,
+        "resolved": 5,
+        "unresolved": 0,
+        "exposure": 1.0,
+        "unresolved_weight": 0.0,
+        "gross": -0.11144734022235034,
+        "near_limit_exits": 0,
+        "failures": {}
+      },
+      "eligible": {
+        "planned": 244,
+        "slots": 244,
+        "entered": 244,
+        "resolved": 242,
+        "unresolved": 2,
+        "exposure": 1.0,
+        "unresolved_weight": 0.00819672131147541,
+        "gross": -0.061565245442139226,
+        "near_limit_exits": 0,
+        "failures": {
+          "held_reference": 2
+        }
+      }
+    },
+    {
+      "decision": "2026-08-31",
+      "entry": "2026-09-01",
+      "exit": "2026-09-17",
+      "calendar_days": 16,
+      "signals": 10,
+      "screen": {
+        "planned": 5,
+        "slots": 5,
+        "entered": 5,
+        "resolved": 4,
+        "unresolved": 1,
+        "exposure": 1.0,
+        "unresolved_weight": 0.2,
+        "gross": 0.01100958391569593,
+        "near_limit_exits": 0,
+        "failures": {
+          "held_reference": 1
+        }
+      },
+      "eligible": {
+        "planned": 239,
+        "slots": 239,
+        "entered": 239,
+        "resolved": 237,
+        "unresolved": 2,
+        "exposure": 1.0,
+        "unresolved_weight": 0.008368200836820083,
+        "gross": 0.04402114716882706,
+        "near_limit_exits": 0,
+        "failures": {
+          "held_reference": 2
+        }
+      }
+    },
+    {
+      "decision": "2026-09-16",
+      "entry": "2026-09-17",
+      "exit": "2026-10-05",
+      "calendar_days": 18,
+      "signals": 33,
+      "screen": {
+        "planned": 5,
+        "slots": 5,
+        "entered": 5,
+        "resolved": 5,
+        "unresolved": 0,
+        "exposure": 1.0,
+        "unresolved_weight": 0.0,
+        "gross": -0.01344434272568451,
+        "near_limit_exits": 0,
+        "failures": {}
+      },
+      "eligible": {
+        "planned": 241,
+        "slots": 241,
+        "entered": 240,
+        "resolved": 229,
+        "unresolved": 11,
+        "exposure": 0.995850622406639,
+        "unresolved_weight": 0.04564315352697095,
+        "gross": -0.03350681978383137,
+        "near_limit_exits": 0,
+        "failures": {
+          "held_reference": 11,
+          "entry_reference": 1
+        }
+      }
+    },
+    {
+      "decision": "2026-10-02",
+      "entry": "2026-10-05",
+      "exit": "2026-10-26",
+      "calendar_days": 21,
+      "signals": 47,
+      "screen": {
+        "planned": 5,
+        "slots": 5,
+        "entered": 5,
+        "resolved": 5,
+        "unresolved": 0,
+        "exposure": 1.0,
+        "unresolved_weight": 0.0,
+        "gross": 0.07019536536009893,
+        "near_limit_exits": 0,
+        "failures": {}
+      },
+      "eligible": {
+        "planned": 239,
+        "slots": 239,
+        "entered": 237,
+        "resolved": 235,
+        "unresolved": 2,
+        "exposure": 0.9916317991631799,
+        "unresolved_weight": 0.008368200836820083,
+        "gross": 0.011060774839417222,
+        "near_limit_exits": 0,
+        "failures": {
+          "entry_reference": 2,
+          "held_absent": 2
+        }
+      }
+    },
+    {
+      "decision": "2026-10-16",
+      "entry": "2026-10-26",
+      "exit": "2026-11-13",
+      "calendar_days": 18,
+      "signals": 72,
+      "screen": {
+        "planned": 5,
+        "slots": 5,
+        "entered": 5,
+        "resolved": 5,
+        "unresolved": 0,
+        "exposure": 1.0,
+        "unresolved_weight": 0.0,
+        "gross": 0.015600480552507002,
+        "near_limit_exits": 0,
+        "failures": {}
+      },
+      "eligible": {
+        "planned": 230,
+        "slots": 230,
+        "entered": 230,
+        "resolved": 227,
+        "unresolved": 3,
+        "exposure": 1.0,
+        "unresolved_weight": 0.013043478260869565,
+        "gross": 0.004489617035451854,
+        "near_limit_exits": 0,
+        "failures": {
+          "held_reference": 3
+        }
+      }
+    },
+    {
+      "decision": "2026-11-06",
+      "entry": "2026-11-13",
+      "exit": "2026-11-30",
+      "calendar_days": 17,
+      "signals": 90,
+      "screen": {
+        "planned": 5,
+        "slots": 5,
+        "entered": 5,
+        "resolved": 5,
+        "unresolved": 0,
+        "exposure": 1.0,
+        "unresolved_weight": 0.0,
+        "gross": -0.0029247506962975845,
+        "near_limit_exits": 0,
+        "failures": {}
+      },
+      "eligible": {
+        "planned": 232,
+        "slots": 232,
+        "entered": 232,
+        "resolved": 227,
+        "unresolved": 5,
+        "exposure": 1.0,
+        "unresolved_weight": 0.021551724137931036,
+        "gross": -0.028385943731703663,
+        "near_limit_exits": 0,
+        "failures": {
+          "held_reference": 5
+        }
+      }
+    },
+    {
+      "decision": "2026-11-27",
+      "entry": "2026-11-30",
+      "exit": "2026-12-14",
+      "calendar_days": 14,
+      "signals": 66,
+      "screen": {
+        "planned": 5,
+        "slots": 5,
+        "entered": 5,
+        "resolved": 5,
+        "unresolved": 0,
+        "exposure": 1.0,
+        "unresolved_weight": 0.0,
+        "gross": -0.022943756987128316,
+        "near_limit_exits": 0,
+        "failures": {}
+      },
+      "eligible": {
+        "planned": 233,
+        "slots": 233,
+        "entered": 232,
+        "resolved": 222,
+        "unresolved": 10,
+        "exposure": 0.9957081545064378,
+        "unresolved_weight": 0.04291845493562232,
+        "gross": -0.017631875483173635,
+        "near_limit_exits": 0,
+        "failures": {
+          "held_reference": 10,
+          "entry_reference": 1
+        }
+      }
+    }
+  ],
+  "audit": {
+    "raw": 59491,
+    "dates": 220,
+    "off_clock_rows": 0,
+    "directory_excluded": 191,
+    "symbols": 285,
+    "duplicates": 0,
+    "conflicting_rows": 0,
+    "valid": 59370,
+    "invalid": 121,
+    "continuity": "Reported change versus raw close change, tolerance 0.02 percentage point",
+    "opening_price_rejections": 121,
+    "variant": "Post hoc. Require a positive open within the reported low-high range as in the chart."
+  }
+}

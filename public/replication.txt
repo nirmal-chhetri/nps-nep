@@ -1,0 +1,57 @@
+SHA-256 verified  malla_pdf  14814ab5c3419fe722894879823c6118093d1bcf2dd77baa4c06625e4e99c065
+SHA-256 verified  dahal_html  23c6cd22fd2e90aa865918c29343dffe336d4e0a6d3aaa2af778405f548bc4be
+SHA-256 verified  src  0a6c46244deb664db187e1d35f2b2ecfa8e3e5cfd1f69133f8295d8641343104
+SHA-256 verified  lag20  1929f98d9a477ae82e0e92858842200455c91d20280c10826204bc3ea0691508
+SHA-256 verified  pred  6a7b8cd402c9b303819090b88bcd1050fb4e2167e1d1196c4fc386579e68c488
+SHA-256 verified  metrics  984153929f378d08003d9e76149e27e948eb3c0be96de518a2473f2e88d13b92
+
+Malla et al. (2026), arXiv:2601.08896v1, expanding window with 20 lags
+https://arxiv.org/abs/2601.08896v1
+https://github.com/sahajrajmalla/nepse-xgboost-forecasting/tree/ea1c4add9d15ced071ee112f7f0d8f27eb2972ab
+Processed rows 6,373  1997-08-21 to 2025-11-10
+Test rows 1,275  2020-02-25 to 2025-11-10
+Section 5 describes the test as approximately mid-2022 to November 2025.
+The processed file loses initial lags. Its start is not the raw series start.
+
+Direction definitions, with zero treated as a separate sign
+Section 4.4  actual vs predicted return signs   851/1,275 = 66.7451%
+Same definition, first test row omitted   850/1,274 = 66.7190%
+Source line 106  actual return vs change in predicted return   830/1,274 = 65.1491%
+Classifications differing on common rows   438/1,274
+Direct minus source, same rows   +1.5699 percentage points
+Direct on all rows minus printed Table 1   +1.5951 percentage points
+Actual and predicted levels vs same previous actual close   851/1,275 = 66.7451%
+Source line 106  actual level vs change in predicted level   614/1,274 = 48.1947%
+All actual levels are positive. The source price score just counts rising predicted levels.
+Table 3 prints 65.15% for levels. The repository price score is 48.19%.
+
+Repository metric checks, rounded to the stored precision
+Log_Return   RMSE 0.013450   MAE 0.009814   R² 0.2063   repository direction 65.15%
+Price   RMSE 30.648544   MAE 22.302552   R² 0.9950   repository direction 48.19%
+
+Timing check on the test rows, absolute tolerance 1e-12
+mean_10   ending on target 1,275/1,275   ending before target 0/1,275
+vol_5   ending on target 1,275/1,275   ending before target 0/1,275
+vol_20   ending on target 1,275/1,275   ending before target 0/1,275
+std_20   ending on target 1,275/1,275   ending before target 0/1,275
+Max |10 × mean_10 − sum(lag_1 through lag_9) − target|   5.98e-17
+The inputs contain the realized target. Rescoring cannot establish advance accuracy.
+
+Dahal, Gupta & Pokhrel (2024), Econometrics 12(2), 16, Table 8, TextBlob
+https://doi.org/10.3390/econometrics12020016
+Sections 5.2–5.3 give Jan 2019 to Dec 2023 and 908 train / 227 test cases.
+A sentence following Eq. 7 instead says end of 2024. Exact test dates are unclear.
+Eq. 7 defines positive as a higher index close, negative as all other cases.
+Assume a single unweighted 227-case test and rounding to four decimal places.
+LR   Table 8 sensitivity 0.2857   specificity 0.9535   accuracy 0.6652   AUC 0.6682
+     Unique integer solution   TP 28, FN 70, TN 123, FP 6
+     Accuracy 151/227 = 66.5198%   balanced accuracy = 61.9601%
+RF   Table 8 sensitivity 0.3469   specificity 0.9147   accuracy 0.6696   AUC 0.6772
+     Unique integer solution   TP 34, FN 64, TN 118, FP 11
+     Accuracy 152/227 = 66.9604%   balanced accuracy = 63.0834%
+Implied test cases   98 rises   129 non-rises
+Descriptive majority share   129/227 = 56.8282%
+Balanced accuracy averages the two class recalls with equal weight.
+The rows differ by one correct case. The paired errors are unknown.
+Inferred counts do not recover dates, ranking scores, AUC or calibration.
+Both studies concern the aggregate NEPSE index. No individual share is evaluated.

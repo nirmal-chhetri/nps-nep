@@ -1,0 +1,20 @@
+<section id="planPage" hidden>
+<div class="row planTop"><div><div class="eyebrow">V5 · Paper investing</div><h1>Portfolio planner</h1></div><span id="planDate" class="muted"></span></div>
+<article class="planForm">
+<form id="planForm">
+<label>Available cash · NPR<input id="capital" type="number" min="100" step="1" max="100000000" value="100000" required></label>
+<label>Cash reserve · NPR<input id="reserve" type="number" min="0" step="1" value="20000" required></label>
+<label>Holding period<select id="horizon"><option value="5">1 week · 5 sessions</option><option value="20">1 month · 20 sessions</option><option value="60" selected>3 months · 60 sessions</option><option value="120">6 months · 120 sessions</option><option value="240">1 year · 240 sessions</option></select></label>
+<label>Downside budget<select id="riskLimit"><option value=".03">Cautious · 3%</option><option selected value=".05">Moderate · 5%</option><option value=".1">Higher · 10%</option></select></label>
+<button class="primary">Simulate plan →</button>
+</form>
+<details id="owned"><summary>Existing holdings &amp; cost settings</summary><div class="row"><label>One line per holding · Symbol, shares, average cost<textarea id="positionsInput" placeholder="ADBL, 20, 345"></textarea></label><label>Slippage per trade<select id="slippage"><option value=".002">0.2% · Default</option><option value=".005">0.5% · Stress</option><option value=".01">1% · Stress</option></select></label></div><p>These holdings are separate from your available cash. The model reviews them individually and skips new purchases in the same sectors. Inputs stay in this tab.</p></details>
+<p role="status" id="planError"></p></article>
+<div id="planOutput">
+<article id="allocation" aria-live="polite"></article>
+<article id="ranking"><div class="row"><h2>Compare shares</h2><div class="controls"><input id="findPlan" type="search" placeholder="Search symbol or name" aria-label="Search results"><select id="orderPlan" aria-label="Sort results"><option value="net">Highest net %</option><option value="prob">Profit chance</option><option value="gain">Profit in NPR</option><option value="up">Chance of rising</option><option value="quality">Sector quality &amp; value</option><option value="rank">20-day ML rank</option></select></div></div>
+<p id="compareNote"></p><div id="planTable"></div><div class="row"><span id="planCount" class="muted"></span><div class="controls"><button class="quiet" id="savePlan">Save CSV ↓</button><button id="morePlan" class="sub">Show more</button></div></div>
+</article>
+<details class="sheet"><summary>Expert analysis &amp; validation</summary><div id="planScience"></div></details></div>
+</section>
+<dialog id="detailPlan"><div class="row"><h2 id="detailName"></h2><button data-close class="cross" aria-label="Close">×</button></div><div id="detailValues"></div><button id="toChart" class="primary full">Inspect daily chart →</button></dialog>

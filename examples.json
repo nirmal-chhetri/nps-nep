@@ -1,0 +1,56 @@
+{
+  "period": [
+    "2025-08-11",
+    "2025-09-21"
+  ],
+  "Rohan": 2183,
+  "Bibek": 2283,
+  "shared": 2183,
+  "only_Rohan": 0,
+  "only_Bibek": 100,
+  "missing_Rohan_by_date": {
+    "2025-09-21": 96,
+    "2025-09-18": 3,
+    "2025-08-21": 1
+  },
+  "close_conflicts": [
+    {
+      "id": [
+        "GBIME",
+        "2025-09-21"
+      ],
+      "Rohan_close_volume": [
+        229.0,
+        27308.0
+      ],
+      "Bibek_close_volume": [
+        243.33,
+        233979.0
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "source": "https://www.sharesansar.com/eventdetail/price-adjusted-universal-power-company-ltd-upcl-2025-09-23",
+      "source_sha256": "2a870a88ee3e83783e0616fcec09ba7f376f1ed6057dfd933613af6c8c2242e0",
+      "id": "UPCL",
+      "prior_date": "2025-09-23",
+      "next_date": "2025-09-24",
+      "prior_close": 414.5,
+      "bonus_percent": 9,
+      "next_prev_close": 380.28,
+      "next_close": 387.5
+    },
+    {
+      "source": "https://www.sharesansar.com/eventdetail/price-adjusted-arun-valley-hydropower-development-co-ltd-ahpc-2026-01-01",
+      "source_sha256": "0e4f84aa58d04bc7fca28d59e09120f2ad309066d0b18086ba7bd0de9b3ba6c1",
+      "id": "AHPC",
+      "prior_date": "2026-01-01",
+      "next_date": "2026-01-04",
+      "prior_close": 273.9,
+      "bonus_percent": 5,
+      "next_prev_close": 260.86,
+      "next_close": 259.0
+    }
+  ]
+}

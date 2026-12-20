@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Crect rx='8' width='32' height='32' fill='%23066852'/%3E%3Cpath stroke='white' stroke-width='3' fill='none' d='M5 23L14 10L19 17L24 9L28 23'/%3E%3C/svg%3E"><meta name="referrer" content="no-referrer"><title>NEPSE Desk V5 · Charts and sandbox</title>
+<style>@@CSS@@</style></head>
+<body>
+<header><div class="wrap top">
+<a class="brand" href="#analysis" aria-label="NEPSE Desk home"><svg width="33" height="33" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#066852"/><path d="M7 24 15 12l5 7 5-8 5 13" stroke="#bcf2ca" fill="none" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round"/><path d="M15 24l4-6 4 6" stroke="white" fill="none" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round"/></svg><strong>NEPSE</strong> Desk</a>
+<nav aria-label="Main"><a href="#analysis" id="aTab">Analysis</a><a href="#simulate" id="simTab">Simulate</a><a href="#planner" id="pTab">Planner</a><a href="#sandbox" id="sTab">Sandbox</a></nav>
+<button id="feedButton" class="quiet"><i class="dot"></i><span id="feedLabel">Delayed prices</span><span class="chev">⌄</span></button></div></header>
+<main class="wrap">
+<noscript>Enable JavaScript to use NEPSE Desk.</noscript>
+<div id="notice" role="status" hidden></div>
+@@PLAN@@
+<div class="row tickerHead"><div class="tickerGroup">
+<button id="picker" aria-label="Choose company" aria-haspopup="dialog"><span id="ticker">ADBL</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div><div id="company"></div><div id="sector" class="muted"></div></div></div>
+<button id="search" aria-haspopup="dialog"><svg viewBox="0 0 18 18" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7.5" cy="7.5" r="5.5"/><path d="m12 12 4 4"/></svg>Search companies <kbd>/</kbd></button>
+</div>
+<section id="simPage" hidden>
+<article>
+<form id="simForm">
+<div><h2>Simulate from today</h2><div class="muted">Count only trading days after today in Nepal.</div></div>
+<label>Practice budget (NPR)<input id="simBudget" type="number" min="1" max="100000000" value="100000" required></label>
+<label>Trading days<input id="simDays" type="number" min="1" max="250" value="20" required></label>
+<div class="toggle" id="simPresets"><button type="button">5</button><button type="button">20</button><button type="button">60</button><button type="button">120</button><button type="button">250</button></div>
+<button class="primary">Run simulation</button>
+</form></article>
+<div id="simStatus" role="status"></div>
+<div id="simOutput" hidden>
+<div class="grid">
+<article><div class="row"><h2 id="simTitle"></h2><button class="quiet" id="simCsv">Export CSV ↓</button></div>
+<div class="muted" id="simQuote"></div>
+<div id="fan"></div>
+<input type="range" min="0" id="simSlider" aria-label="Inspect projected trading day">
+<div id="simRead"></div><div class="note" id="simEvidence"></div></article>
+<article id="simSummary"></article></div>
+<article><div class="row"><h2 id="simEnd"></h2><button id="simSave" class="sub">Track this forecast</button></div><div id="simRows"></div><div id="simMethod"></div></article>
+</div>
+<article id="simLog" hidden></article>
+</section>
+<section id="analysis">
+<div class="grid" id="analysisGrid">
+<article id="chartPane">
+<div class="row priceHead"><div><div id="price"></div><div class="muted" id="asof"></div></div>
+<div class="controls"><div class="toggle" id="ranges" aria-label="Recorded sessions"><button data-range="20">1M</button><button data-range="60">3M</button><button data-range="120">6M</button><button data-range="250">1Y</button></div>
+<div class="toggle" id="kind"><button data-kind="line" aria-label="Line chart"><svg viewBox="0 0 20 20"><path d="M2 15 8 8l4 4 6-8"/></svg></button><button data-kind="candle" aria-label="Candlestick chart"><svg viewBox="0 0 20 20"><path d="M5.5 3v5m0 7v3M14 1v4m0 7v5"/><rect x="3" y="8" width="5" height="7" rx="1"/><rect x="11.5" y="5" width="5" height="7" rx="1"/></svg></button></div></div></div>
+<div class="row" id="layers" hidden>
+<div class="controls"><label><input type="checkbox" id="avg" checked>MA 20 / 50</label><label><input type="checkbox" id="bands">Bands</label><label><input type="checkbox" id="vwap">VWAP</label><label><input type="checkbox" id="levels">Levels</label><label><input type="checkbox" id="compare">NEPSE</label></div>
+<select id="study" aria-label="Lower indicator"><option value="rsi">RSI 14</option><option value="macd">MACD</option><option value="adx">ADX and DI</option><option value="stoch">Stochastic</option><option value="obv">On-balance volume</option><option value="corr">Correlation</option><option value="none">Price and volume</option></select></div>
+<div id="reader" class="reader"></div>
+<div id="graph" tabindex="0" role="img" aria-label="Price and volume. Move over the chart or press left and right arrows to inspect a session."></div>
+<div class="row graphEnd"><div id="legend"></div><button id="advanced" aria-pressed="false">Expert view <span class="switch"></span></button></div>
+</article>
+<article id="prediction" aria-live="polite">
+<div class="row forecastTop"><div class="eyebrow">Practice outlook</div><span id="foreDate"></span></div>
+<div class="toggle" id="outlooks" aria-label="Forecast type"><button data-days="0">Next close</button><button data-days="3">3 days</button><button data-days="5">5 days</button><button data-days="10">10 days</button></div>
+<div class="eyebrow" id="timeframe">Next trading day</div>
+<h1 id="viewTitle"></h1><div id="chance"></div>
+<div id="answer"></div>
+<button class="primary full" id="simulateNow">Simulate from today →</button><button class="sub full" id="try">Try in sandbox <span>→</span></button>
+</article>
+</div>
+<div id="expert" hidden></div>
+<details class="sheet" id="models"><summary><span>How well did the model work?</span><span class="summaryHint" id="scoreHint"></span></summary><div id="moneyTest"></div><div id="forecastTests"></div><div id="evaluation"></div></details>
+</section>
+<section id="sandbox" hidden>
+<div class="row sandbar"><div id="modes" class="toggle"><button data-mode="replay">Market replay</button><button data-mode="forward">Follow quotes</button></div><span id="noMoney">Practice money only</span><button class="quiet" id="newGame">Reset account</button></div>
+<div id="storageAlert" class="note" hidden></div>
+<article class="account"><div id="totals"></div><div id="curve"></div></article>
+<div class="grid">
+<article class="practice">
+<div class="row"><div><div id="paperDate" class="eyebrow"></div><h2 id="paperPrice"></h2></div><div class="controls" id="advanceBox"><button class="sub" id="play">Play</button><button class="primary" id="step">Next day →</button><button id="finishGame" class="quiet">Run to end</button></div><button id="fetch" class="sub" hidden>Check quotes</button></div>
+<div id="paperGraph" aria-label="Share history up to the simulated time"></div>
+<div id="planControls" class="row"><label for="rule">Practice rule</label><select id="rule">
+<option value="net3">After costs · 3 days</option><option value="net5" selected>After costs · 5 days</option><option value="net10">After costs · 10 days</option><option value="rank">Top 10% · 5 days</option><option value="turn">Next close · Direction</option>
+</select></div><div id="modelNote"></div>
+<div class="row" id="botOptions"><label class="botcheck"><input id="bot" type="checkbox"> Let the model trade</label><label class="row" id="cutLabel">Minimum chance <select id="threshold"><option>50%</option><option selected>55%</option><option>60%</option><option>65%</option><option>70%</option></select></label></div>
+<p class="muted" id="botText"></p>
+</article>
+<article id="ticket"><div class="row"><h2>Practice order</h2><span class="symbol"></span></div>
+<div id="sides" class="toggle"><button data-side="buy">Buy</button><button data-side="sell">Sell</button></div>
+<div class="row" id="qtyLabel"><label for="qty">Shares</label><button class="quiet" id="budgetBtn" aria-expanded="false">Size by budget</button></div>
+<div id="budgetBox" hidden><label for="budget">Limit for one practice buy (Rs)</label><div class="row"><input type="number" min="1" max="100000000" step="1" id="budget" placeholder="Enter amount"><button id="applyBudget" class="sub">Calculate</button></div><p id="sizeResult" class="muted"></p></div><div class="stepper"><button id="minus" aria-label="Ten fewer">−</button><input id="qty" type="number" inputmode="numeric" min="10" max="10000000" step="10" value="10"><button id="plus" aria-label="Ten more">+</button></div>
+<div id="estimate"></div><button id="order" class="primary full">Queue practice buy</button>
+<p class="muted" id="fillRule"></p><div id="orderMsg" role="status"></div>
+</article></div>
+<article class="ledger"><div class="row"><div class="toggle" id="ledgers"><button data-ledger="positions">Holdings</button><button data-ledger="orders">Orders</button><button data-ledger="fills">Trades</button></div><button id="export" class="quiet">Save trades ↓</button></div><div id="pending"></div><div id="history"></div></article>
+<details class="sheet"><summary>How does the sandbox work?</summary><div id="rules"></div></details>
+</section>
+<footer class="row"><span id="stamp"></span><div class="controls"><button class="quiet" id="sources">Sources &amp; timing</button><a href="research.html#profits">Profit study</a><a href="research-kit.zip" id="kit" download>Download kit ↓</a></div></footer>
+</main>
+<dialog id="choose"><div class="row"><h2>Choose a company</h2><button data-close aria-label="Close" class="cross">×</button></div>
+<input type="search" id="query" autocomplete="off" autofocus placeholder="Name or symbol" aria-label="Name or symbol">
+<div class="row"><select id="scope" aria-label="Sector"><option value="">All sectors</option></select><select id="sort" aria-label="Order companies by"><option value="name">Symbol A–Z</option><option value="net">5-day return ↓</option><option value="up">Up chance ↓</option><option value="down">Down chance ↓</option></select></div><div id="number" class="muted"></div><div id="companies"></div></dialog>
+<dialog id="resetBox"><div class="row"><h2>Start fresh</h2><button data-close class="cross" aria-label="Close">×</button></div>
+<p id="resetText"></p><label>Starting balance in pretend rupees<input type="number" id="initial" min="100" max="100000000" step="1" value="100000"></label><label id="startField">First closing date<select id="first"></select></label><p id="resetWarning"></p><button class="primary full" id="reset">Reset this account</button></dialog>
+<dialog id="timing"><div class="row"><h2>Sources &amp; timing</h2><button data-close aria-label="Close" class="cross">×</button></div>
+<div id="sourceBody"></div><button class="sub" id="refresh">Check for updates</button><p id="status" role="status"></p>
+<details><summary>Connect a market data relay</summary><p>Optional. Use an authorized HTTPS event stream. Keep keys and account details out of the URL. Relay timestamps are checked, but the source is unverified.</p><input type="url" aria-label="Relay URL" placeholder="https://provider.example/ticks" id="relay"><div class="row"><button id="connect" class="sub">Connect</button><button id="disconnect" disabled>Disconnect</button></div><p id="relayState">No relay connected.</p></details>
+</dialog>
+<script id="bundle" type="application/json">@@PAYLOAD@@</script>
+<script>@@JS@@</script>
+</body></html>

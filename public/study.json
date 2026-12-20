@@ -1,0 +1,3578 @@
+{
+  "audit": {
+    "raw": 257211,
+    "dates": 1490,
+    "unmapped": 22182,
+    "mapped": 216548,
+    "excluded_type": 18481,
+    "exact_duplicates": 158,
+    "conflicts": 0,
+    "bad_rows": 1113,
+    "valid_rows": 215277,
+    "symbols": 234,
+    "eligible": 200741
+  },
+  "folds": [
+    {
+      "quarter": "2019Q1",
+      "origin": "2018-12-31",
+      "matured": "2018-12-31",
+      "first": "2019-01-01",
+      "last": "2019-03-31",
+      "training": 71304,
+      "issued": 7922,
+      "scored": 7693
+    },
+    {
+      "quarter": "2019Q2",
+      "origin": "2019-03-31",
+      "matured": "2019-03-31",
+      "first": "2019-04-01",
+      "last": "2019-06-30",
+      "training": 78997,
+      "issued": 8610,
+      "scored": 8448
+    },
+    {
+      "quarter": "2019Q3",
+      "origin": "2019-06-30",
+      "matured": "2019-06-30",
+      "first": "2019-07-01",
+      "last": "2019-09-30",
+      "training": 87445,
+      "issued": 9544,
+      "scored": 9347
+    },
+    {
+      "quarter": "2019Q4",
+      "origin": "2019-09-30",
+      "matured": "2019-09-30",
+      "first": "2019-10-01",
+      "last": "2019-12-31",
+      "training": 96792,
+      "issued": 7735,
+      "scored": 7479
+    },
+    {
+      "quarter": "2020Q1",
+      "origin": "2019-12-31",
+      "matured": "2019-12-31",
+      "first": "2020-01-01",
+      "last": "2020-03-22",
+      "training": 104271,
+      "issued": 8723,
+      "scored": 8616
+    },
+    {
+      "quarter": "2020Q2",
+      "origin": "2020-03-22",
+      "matured": "2020-03-22",
+      "first": "2020-05-12",
+      "last": "2020-06-30",
+      "training": 112887,
+      "issued": 311,
+      "scored": 233
+    },
+    {
+      "quarter": "2020Q3",
+      "origin": "2020-06-30",
+      "matured": "2020-06-30",
+      "first": "2020-07-01",
+      "last": "2020-09-30",
+      "training": 113120,
+      "issued": 9971,
+      "scored": 9873
+    },
+    {
+      "quarter": "2020Q4",
+      "origin": "2020-09-30",
+      "matured": "2020-09-30",
+      "first": "2020-10-01",
+      "last": "2020-12-31",
+      "training": 122993,
+      "issued": 10059,
+      "scored": 9956
+    },
+    {
+      "quarter": "2021Q1",
+      "origin": "2020-12-31",
+      "matured": "2020-12-31",
+      "first": "2021-01-03",
+      "last": "2021-03-31",
+      "training": 132949,
+      "issued": 10301,
+      "scored": 10215
+    },
+    {
+      "quarter": "2021Q2",
+      "origin": "2021-03-31",
+      "matured": "2021-03-31",
+      "first": "2021-04-01",
+      "last": "2021-06-30",
+      "training": 143164,
+      "issued": 10732,
+      "scored": 10508
+    },
+    {
+      "quarter": "2021Q3",
+      "origin": "2021-06-30",
+      "matured": "2021-06-30",
+      "first": "2021-07-01",
+      "last": "2021-09-30",
+      "training": 153672,
+      "issued": 10675,
+      "scored": 10423
+    },
+    {
+      "quarter": "2021Q4",
+      "origin": "2021-09-30",
+      "matured": "2021-09-30",
+      "first": "2021-10-03",
+      "last": "2021-12-29",
+      "training": 164095,
+      "issued": 10340,
+      "scored": 10255
+    },
+    {
+      "quarter": "2022Q1",
+      "origin": "2021-12-29",
+      "matured": "2021-12-29",
+      "first": "2022-01-02",
+      "last": "2022-03-31",
+      "training": 174350,
+      "issued": 11324,
+      "scored": 11258
+    },
+    {
+      "quarter": "2022Q2",
+      "origin": "2022-03-31",
+      "matured": "2022-03-31",
+      "first": "2022-04-03",
+      "last": "2022-06-30",
+      "training": 185608,
+      "issued": 11083,
+      "scored": 10670
+    }
+  ],
+  "development": {
+    "issued": 62875,
+    "n": 61645,
+    "dates": 429,
+    "symbols": 193,
+    "start": "2019-01-01",
+    "end": "2020-12-31",
+    "classes": [
+      28316,
+      7079,
+      26250
+    ],
+    "status": {
+      "scored": 61645,
+      "absent": 983,
+      "reference": 206,
+      "invalid": 41
+    },
+    "scores": {
+      "frequency_tri": 0.5977062363904945,
+      "frequency_move": 0.2500206929011186,
+      "frequency_acc": 0.46038367298153254,
+      "shared_tri": 0.5950210492764865,
+      "shared_move": 0.25071777002597817,
+      "shared_acc": 0.4771250362431301,
+      "company_tri": 0.5887696021738388,
+      "company_move": 0.24826764538430846,
+      "company_acc": 0.48581121477284794
+    },
+    "ranking": {
+      "dates": 426,
+      "means": {
+        "frequency": 0.5,
+        "shared": 0.5214346131746618,
+        "company": 0.5887539205884471
+      },
+      "comparisons": {
+        "frequency": {
+          "delta": 0.08875392058844711,
+          "interval": [
+            0.07984648069140844,
+            0.09738119616685396
+          ]
+        },
+        "shared": {
+          "delta": 0.06731930741378536,
+          "interval": [
+            0.05267871320200431,
+            0.08242123141013742
+          ]
+        }
+      }
+    },
+    "intervals": {
+      "frequency_tri": {
+        "delta": 0.008936634216655826,
+        "blocks": {
+          "5": [
+            0.004259601731121401,
+            0.013651839494388468
+          ],
+          "10": [
+            0.004699499084914473,
+            0.013610935850826192
+          ],
+          "20": [
+            0.004594794743757309,
+            0.013383241612205539
+          ]
+        }
+      },
+      "frequency_move": {
+        "delta": 0.0017530475168101884,
+        "blocks": {
+          "5": [
+            -0.001129730553167402,
+            0.004686272010148448
+          ],
+          "10": [
+            -0.0009253250391318863,
+            0.004609735108453594
+          ],
+          "20": [
+            -0.0011536602810665057,
+            0.0046055454429444415
+          ]
+        }
+      },
+      "shared_tri": {
+        "delta": 0.006251447102647536,
+        "blocks": {
+          "5": [
+            0.004554031165056598,
+            0.007871739743234423
+          ],
+          "10": [
+            0.0042521146663689145,
+            0.00810985675182879
+          ],
+          "20": [
+            0.0040985429106719165,
+            0.00820523109015801
+          ]
+        }
+      },
+      "shared_move": {
+        "delta": 0.0024501246416694855,
+        "blocks": {
+          "5": [
+            0.0014906351809565654,
+            0.0033665561758819277
+          ],
+          "10": [
+            0.0013265989542349398,
+            0.003492601217311758
+          ],
+          "20": [
+            0.001217116315320908,
+            0.003555646284656735
+          ]
+        }
+      }
+    },
+    "calibration": {
+      "0": [
+        {
+          "b": 1,
+          "n": 30,
+          "mean": 0.17405107657373042,
+          "actual": 0.3
+        },
+        {
+          "b": 2,
+          "n": 490,
+          "mean": 0.27179806008456103,
+          "actual": 0.3346938775510204
+        },
+        {
+          "b": 3,
+          "n": 7881,
+          "mean": 0.3683981648892763,
+          "actual": 0.3797741403375206
+        },
+        {
+          "b": 4,
+          "n": 26650,
+          "mean": 0.4525718811340249,
+          "actual": 0.4280300187617261
+        },
+        {
+          "b": 5,
+          "n": 20923,
+          "mean": 0.5436639206542413,
+          "actual": 0.5093437843521483
+        },
+        {
+          "b": 6,
+          "n": 5404,
+          "mean": 0.6326469410823472,
+          "actual": 0.542561065877128
+        },
+        {
+          "b": 7,
+          "n": 265,
+          "mean": 0.7222118023993869,
+          "actual": 0.5773584905660377
+        },
+        {
+          "b": 8,
+          "n": 2,
+          "mean": 0.8081430899077828,
+          "actual": 0.5
+        }
+      ],
+      "1": [
+        {
+          "b": 0,
+          "n": 33090,
+          "mean": 0.06949446055722565,
+          "actual": 0.06944696282864914
+        },
+        {
+          "b": 1,
+          "n": 24755,
+          "mean": 0.13522497153601784,
+          "actual": 0.15802868107453039
+        },
+        {
+          "b": 2,
+          "n": 3397,
+          "mean": 0.23344531284743922,
+          "actual": 0.22725934648219018
+        },
+        {
+          "b": 3,
+          "n": 364,
+          "mean": 0.3331404294504679,
+          "actual": 0.22252747252747251
+        },
+        {
+          "b": 4,
+          "n": 38,
+          "mean": 0.439254647227086,
+          "actual": 0.42105263157894735
+        },
+        {
+          "b": 5,
+          "n": 1,
+          "mean": 0.5058766999924,
+          "actual": 0.0
+        }
+      ],
+      "2": [
+        {
+          "b": 1,
+          "n": 26,
+          "mean": 0.1902441460500032,
+          "actual": 0.34615384615384615
+        },
+        {
+          "b": 2,
+          "n": 5383,
+          "mean": 0.2739033406663468,
+          "actual": 0.33977336057960245
+        },
+        {
+          "b": 3,
+          "n": 25195,
+          "mean": 0.35457541170260876,
+          "actual": 0.38233776542964876
+        },
+        {
+          "b": 4,
+          "n": 23403,
+          "mean": 0.4451050611727318,
+          "actual": 0.464598555740717
+        },
+        {
+          "b": 5,
+          "n": 6914,
+          "mean": 0.5329045378435581,
+          "actual": 0.5095458490020249
+        },
+        {
+          "b": 6,
+          "n": 670,
+          "mean": 0.631191737157952,
+          "actual": 0.5253731343283582
+        },
+        {
+          "b": 7,
+          "n": 51,
+          "mean": 0.7305945403966055,
+          "actual": 0.5686274509803921
+        },
+        {
+          "b": 8,
+          "n": 3,
+          "mean": 0.8046168401543815,
+          "actual": 0.6666666666666666
+        }
+      ]
+    }
+  },
+  "test": {
+    "issued": 64455,
+    "n": 63329,
+    "dates": 356,
+    "symbols": 208,
+    "start": "2021-01-03",
+    "end": "2022-06-30",
+    "classes": [
+      34247,
+      2191,
+      26891
+    ],
+    "status": {
+      "scored": 63329,
+      "invalid": 661,
+      "reference": 385,
+      "absent": 80
+    },
+    "scores": {
+      "frequency_tri": 0.5322409000976243,
+      "frequency_move": 0.24737421601676354,
+      "frequency_acc": 0.5368019695024405,
+      "shared_tri": 0.5193585994347699,
+      "shared_move": 0.24228440666292553,
+      "shared_acc": 0.5660036185907974,
+      "company_tri": 0.5205361702658771,
+      "company_move": 0.24371888315906015,
+      "company_acc": 0.5522679022334205
+    },
+    "ranking": {
+      "dates": 349,
+      "means": {
+        "frequency": 0.5,
+        "shared": 0.5416982153856368,
+        "company": 0.5466588117450367
+      },
+      "comparisons": {
+        "frequency": {
+          "delta": 0.04665881174503674,
+          "interval": [
+            0.0340733754537573,
+            0.059234081695391134
+          ]
+        },
+        "shared": {
+          "delta": 0.004960596359399935,
+          "interval": [
+            -0.010876350798001895,
+            0.02067147027908646
+          ]
+        }
+      }
+    },
+    "intervals": {
+      "frequency_tri": {
+        "delta": 0.01170472983174644,
+        "blocks": {
+          "5": [
+            0.0040657577810582525,
+            0.019587602097970554
+          ],
+          "10": [
+            0.004100445908122616,
+            0.019769054162056706
+          ],
+          "20": [
+            0.003319871385751741,
+            0.02074808989103433
+          ]
+        }
+      },
+      "frequency_move": {
+        "delta": 0.003655332857703167,
+        "blocks": {
+          "5": [
+            -0.00041590630141533823,
+            0.00786132662658832
+          ],
+          "10": [
+            -0.00040587574923579687,
+            0.007914181333611684
+          ],
+          "20": [
+            -0.0008323420788111898,
+            0.00840764631623499
+          ]
+        }
+      },
+      "shared_tri": {
+        "delta": -0.0011775708311079142,
+        "blocks": {
+          "5": [
+            -0.0029768160339995195,
+            0.0006026636348844012
+          ],
+          "10": [
+            -0.0030855944378224624,
+            0.0007446272663702931
+          ],
+          "20": [
+            -0.0032182681603680477,
+            0.0008428882124209173
+          ]
+        }
+      },
+      "shared_move": {
+        "delta": -0.001434476496134602,
+        "blocks": {
+          "5": [
+            -0.0023875693811667522,
+            -0.0005127461718181321
+          ],
+          "10": [
+            -0.0024379815048524546,
+            -0.00042210152768458063
+          ],
+          "20": [
+            -0.002508201405925152,
+            -0.00035877455819565963
+          ]
+        }
+      }
+    },
+    "calibration": {
+      "0": [
+        {
+          "b": 1,
+          "n": 5,
+          "mean": 0.16832803835844357,
+          "actual": 1.0
+        },
+        {
+          "b": 2,
+          "n": 162,
+          "mean": 0.276995566808886,
+          "actual": 0.35185185185185186
+        },
+        {
+          "b": 3,
+          "n": 2339,
+          "mean": 0.37238174533529367,
+          "actual": 0.4027362120564344
+        },
+        {
+          "b": 4,
+          "n": 21047,
+          "mean": 0.4581063919741187,
+          "actual": 0.4713260797263268
+        },
+        {
+          "b": 5,
+          "n": 26793,
+          "mean": 0.5489570400536795,
+          "actual": 0.5704475049453216
+        },
+        {
+          "b": 6,
+          "n": 12546,
+          "mean": 0.633304226801138,
+          "actual": 0.6226685796269728
+        },
+        {
+          "b": 7,
+          "n": 429,
+          "mean": 0.7230366593534596,
+          "actual": 0.5291375291375291
+        },
+        {
+          "b": 8,
+          "n": 8,
+          "mean": 0.8065392017948653,
+          "actual": 0.0
+        }
+      ],
+      "1": [
+        {
+          "b": 0,
+          "n": 60700,
+          "mean": 0.0536673281545142,
+          "actual": 0.031416803953871496
+        },
+        {
+          "b": 1,
+          "n": 2579,
+          "mean": 0.12098286396579537,
+          "actual": 0.10430399379604498
+        },
+        {
+          "b": 2,
+          "n": 43,
+          "mean": 0.22258918949595996,
+          "actual": 0.3023255813953488
+        },
+        {
+          "b": 3,
+          "n": 7,
+          "mean": 0.32563189147832805,
+          "actual": 0.2857142857142857
+        }
+      ],
+      "2": [
+        {
+          "b": 1,
+          "n": 14,
+          "mean": 0.1890387308319605,
+          "actual": 1.0
+        },
+        {
+          "b": 2,
+          "n": 3985,
+          "mean": 0.2797607150396388,
+          "actual": 0.34981179422835634
+        },
+        {
+          "b": 3,
+          "n": 24739,
+          "mean": 0.3531719112178238,
+          "actual": 0.36298961154452486
+        },
+        {
+          "b": 4,
+          "n": 25075,
+          "mean": 0.44989958547798653,
+          "actual": 0.4620139581256231
+        },
+        {
+          "b": 5,
+          "n": 8965,
+          "mean": 0.5275575906683813,
+          "actual": 0.5156720580033464
+        },
+        {
+          "b": 6,
+          "n": 525,
+          "mean": 0.6365203306535231,
+          "actual": 0.5447619047619048
+        },
+        {
+          "b": 7,
+          "n": 24,
+          "mean": 0.7327971859697281,
+          "actual": 0.375
+        },
+        {
+          "b": 8,
+          "n": 2,
+          "mean": 0.8058003037938275,
+          "actual": 0.0
+        }
+      ]
+    }
+  },
+  "quarterly": {
+    "2019Q1": {
+      "issued": 7922,
+      "n": 7693,
+      "dates": 61,
+      "symbols": 147,
+      "start": "2019-01-01",
+      "end": "2019-03-31",
+      "classes": [
+        3662,
+        1106,
+        2925
+      ],
+      "status": {
+        "scored": 7693,
+        "absent": 192,
+        "reference": 34,
+        "invalid": 3
+      },
+      "scores": {
+        "frequency_tri": 0.6142511810866066,
+        "frequency_move": 0.24704162372594476,
+        "frequency_acc": 0.4752212644371925,
+        "shared_tri": 0.6237867235561534,
+        "shared_move": 0.25674298194377576,
+        "shared_acc": 0.4724659399590411,
+        "company_tri": 0.6152592832087426,
+        "company_move": 0.253655494927596,
+        "company_acc": 0.47069643828793867
+      }
+    },
+    "2019Q2": {
+      "issued": 8610,
+      "n": 8448,
+      "dates": 61,
+      "symbols": 162,
+      "start": "2019-04-01",
+      "end": "2019-06-30",
+      "classes": [
+        4051,
+        1047,
+        3350
+      ],
+      "status": {
+        "scored": 8448,
+        "absent": 143,
+        "reference": 17,
+        "invalid": 2
+      },
+      "scores": {
+        "frequency_tri": 0.5995531092570351,
+        "frequency_move": 0.24778071978665892,
+        "frequency_acc": 0.4790967412389571,
+        "shared_tri": 0.5980607368746883,
+        "shared_move": 0.24875835277625785,
+        "shared_acc": 0.47304015959358503,
+        "company_tri": 0.586740148593108,
+        "company_move": 0.2430248873598169,
+        "company_acc": 0.5007337512866346
+      }
+    },
+    "2019Q3": {
+      "issued": 9544,
+      "n": 9347,
+      "dates": 66,
+      "symbols": 163,
+      "start": "2019-07-01",
+      "end": "2019-09-30",
+      "classes": [
+        4592,
+        1343,
+        3412
+      ],
+      "status": {
+        "scored": 9347,
+        "absent": 176,
+        "reference": 19,
+        "invalid": 2
+      },
+      "scores": {
+        "frequency_tri": 0.6102876430949926,
+        "frequency_move": 0.24549559171681293,
+        "frequency_acc": 0.48988079042898336,
+        "shared_tri": 0.6087428965560826,
+        "shared_move": 0.24792133591634083,
+        "shared_acc": 0.47570552066343413,
+        "company_tri": 0.6006013359964244,
+        "company_move": 0.24431644529008906,
+        "company_acc": 0.483621492573085
+      }
+    },
+    "2019Q4": {
+      "issued": 7735,
+      "n": 7479,
+      "dates": 57,
+      "symbols": 158,
+      "start": "2019-10-01",
+      "end": "2019-12-31",
+      "classes": [
+        3182,
+        1139,
+        3158
+      ],
+      "status": {
+        "scored": 7479,
+        "absent": 199,
+        "reference": 57
+      },
+      "scores": {
+        "frequency_tri": 0.6265288730507009,
+        "frequency_move": 0.25169216195025224,
+        "frequency_acc": 0.4275989838014875,
+        "shared_tri": 0.6270968628439859,
+        "shared_move": 0.2556203247054102,
+        "shared_acc": 0.41950777490708374,
+        "company_tri": 0.6192677820932474,
+        "company_move": 0.25271199187448734,
+        "company_acc": 0.44051180214428587
+      }
+    },
+    "2020Q1": {
+      "issued": 8723,
+      "n": 8616,
+      "dates": 56,
+      "symbols": 165,
+      "start": "2020-01-01",
+      "end": "2020-03-22",
+      "classes": [
+        3821,
+        729,
+        4066
+      ],
+      "status": {
+        "scored": 8616,
+        "absent": 84,
+        "reference": 23
+      },
+      "scores": {
+        "frequency_tri": 0.5798452793006552,
+        "frequency_move": 0.2537951856852843,
+        "frequency_acc": 0.44381946456489857,
+        "shared_tri": 0.5733822993994895,
+        "shared_move": 0.25076531313628175,
+        "shared_acc": 0.49592460643097075,
+        "company_tri": 0.5660984614974277,
+        "company_move": 0.24742098179145872,
+        "company_acc": 0.5084706833566011
+      }
+    },
+    "2020Q2": {
+      "issued": 311,
+      "n": 233,
+      "dates": 4,
+      "symbols": 92,
+      "start": "2020-05-12",
+      "end": "2020-06-30",
+      "classes": [
+        147,
+        8,
+        78
+      ],
+      "status": {
+        "scored": 233,
+        "absent": 73,
+        "reference": 4,
+        "invalid": 1
+      },
+      "scores": {
+        "frequency_tri": 0.5167013178280588,
+        "frequency_move": 0.23747713606257081,
+        "frequency_acc": 0.649844028520499,
+        "shared_tri": 0.40844460663475723,
+        "shared_move": 0.18133941359866723,
+        "shared_acc": 0.8733288770053476,
+        "company_tri": 0.41980685229421105,
+        "company_move": 0.1876038666669205,
+        "company_acc": 0.7721702317290553
+      }
+    },
+    "2020Q3": {
+      "issued": 9971,
+      "n": 9873,
+      "dates": 64,
+      "symbols": 173,
+      "start": "2020-07-01",
+      "end": "2020-09-30",
+      "classes": [
+        4245,
+        927,
+        4701
+      ],
+      "status": {
+        "scored": 9873,
+        "absent": 93,
+        "reference": 3,
+        "invalid": 2
+      },
+      "scores": {
+        "frequency_tri": 0.5864139325913587,
+        "frequency_move": 0.2542901930155023,
+        "frequency_acc": 0.4282881791731408,
+        "shared_tri": 0.583190017407454,
+        "shared_move": 0.2534918727733936,
+        "shared_acc": 0.4615743783533499,
+        "company_tri": 0.5818102575956517,
+        "company_move": 0.25386403673407537,
+        "company_acc": 0.4708187805108744
+      }
+    },
+    "2020Q4": {
+      "issued": 10059,
+      "n": 9956,
+      "dates": 60,
+      "symbols": 177,
+      "start": "2020-10-01",
+      "end": "2020-12-31",
+      "classes": [
+        4616,
+        780,
+        4560
+      ],
+      "status": {
+        "scored": 9956,
+        "reference": 49,
+        "invalid": 31,
+        "absent": 23
+      },
+      "scores": {
+        "frequency_tri": 0.5719025149067444,
+        "frequency_move": 0.251475678670312,
+        "frequency_acc": 0.4620368920172877,
+        "shared_tri": 0.5623739065255854,
+        "shared_move": 0.2466246699501999,
+        "shared_acc": 0.5149401209888658,
+        "company_tri": 0.5617607416405053,
+        "company_move": 0.24710931377290532,
+        "company_acc": 0.5072022865645498
+      }
+    },
+    "2021Q1": {
+      "issued": 10301,
+      "n": 10215,
+      "dates": 60,
+      "symbols": 178,
+      "start": "2021-01-03",
+      "end": "2021-03-31",
+      "classes": [
+        4734,
+        588,
+        4893
+      ],
+      "status": {
+        "scored": 10215,
+        "reference": 50,
+        "absent": 22,
+        "invalid": 14
+      },
+      "scores": {
+        "frequency_tri": 0.5578356530073393,
+        "frequency_move": 0.2520411614077009,
+        "frequency_acc": 0.46405941629359576,
+        "shared_tri": 0.5543427583781307,
+        "shared_move": 0.2510656274707625,
+        "shared_acc": 0.4954439021790255,
+        "company_tri": 0.5581220624202562,
+        "company_move": 0.25428174523607044,
+        "company_acc": 0.48709355562794837
+      }
+    },
+    "2021Q2": {
+      "issued": 10732,
+      "n": 10508,
+      "dates": 62,
+      "symbols": 186,
+      "start": "2021-04-01",
+      "end": "2021-06-30",
+      "classes": [
+        5311,
+        473,
+        4724
+      ],
+      "status": {
+        "scored": 10508,
+        "invalid": 200,
+        "reference": 16,
+        "absent": 8
+      },
+      "scores": {
+        "frequency_tri": 0.5431718007226075,
+        "frequency_move": 0.24935912062640334,
+        "frequency_acc": 0.50605390574579,
+        "shared_tri": 0.5451152875349571,
+        "shared_move": 0.25208798903777857,
+        "shared_acc": 0.5194072759075871,
+        "company_tri": 0.5469049370191631,
+        "company_move": 0.2540644440935854,
+        "company_acc": 0.5093426680429872
+      }
+    },
+    "2021Q3": {
+      "issued": 10675,
+      "n": 10423,
+      "dates": 61,
+      "symbols": 187,
+      "start": "2021-07-01",
+      "end": "2021-09-30",
+      "classes": [
+        5787,
+        253,
+        4383
+      ],
+      "status": {
+        "scored": 10423,
+        "invalid": 234,
+        "reference": 10,
+        "absent": 8
+      },
+      "scores": {
+        "frequency_tri": 0.5241818756737809,
+        "frequency_move": 0.2468358176764425,
+        "frequency_acc": 0.5510497770096141,
+        "shared_tri": 0.5032277797253281,
+        "shared_move": 0.23784979385369717,
+        "shared_acc": 0.604213192736893,
+        "company_tri": 0.5055423544358792,
+        "company_move": 0.24024791583203733,
+        "company_acc": 0.5664304905180017
+      }
+    },
+    "2021Q4": {
+      "issued": 10340,
+      "n": 10255,
+      "dates": 56,
+      "symbols": 191,
+      "start": "2021-10-03",
+      "end": "2021-12-29",
+      "classes": [
+        5530,
+        241,
+        4484
+      ],
+      "status": {
+        "scored": 10255,
+        "reference": 65,
+        "invalid": 12,
+        "absent": 8
+      },
+      "scores": {
+        "frequency_tri": 0.5243368121783685,
+        "frequency_move": 0.24764294908305076,
+        "frequency_acc": 0.5391923636473719,
+        "shared_tri": 0.5119043691812871,
+        "shared_move": 0.2432251311666787,
+        "shared_acc": 0.5986968458392824,
+        "company_tri": 0.5103309052036874,
+        "company_move": 0.24303694253651928,
+        "company_acc": 0.5740628413593447
+      }
+    },
+    "2022Q1": {
+      "issued": 11324,
+      "n": 11258,
+      "dates": 60,
+      "symbols": 193,
+      "start": "2022-01-02",
+      "end": "2022-03-31",
+      "classes": [
+        6114,
+        333,
+        4811
+      ],
+      "status": {
+        "scored": 11258,
+        "reference": 50,
+        "absent": 13,
+        "invalid": 3
+      },
+      "scores": {
+        "frequency_tri": 0.5275909331867084,
+        "frequency_move": 0.2470894819320154,
+        "frequency_acc": 0.5416250392215767,
+        "shared_tri": 0.5146720543486736,
+        "shared_move": 0.24185357873285315,
+        "shared_acc": 0.5627601003533341,
+        "company_tri": 0.5150415702003618,
+        "company_move": 0.24261286220437056,
+        "company_acc": 0.5617543257616352
+      }
+    },
+    "2022Q2": {
+      "issued": 11083,
+      "n": 10670,
+      "dates": 57,
+      "symbols": 201,
+      "start": "2022-04-03",
+      "end": "2022-06-30",
+      "classes": [
+        6771,
+        303,
+        3596
+      ],
+      "status": {
+        "scored": 10670,
+        "invalid": 198,
+        "reference": 194,
+        "absent": 21
+      },
+      "scores": {
+        "frequency_tri": 0.5146939950915841,
+        "frequency_move": 0.24091450519006968,
+        "frequency_acc": 0.6241453139277224,
+        "shared_tri": 0.4840365889579869,
+        "shared_move": 0.22665256682513674,
+        "shared_acc": 0.6213643655466956,
+        "company_tri": 0.48414628509179,
+        "company_move": 0.22689576801047956,
+        "company_acc": 0.6210083483392282
+      }
+    }
+  },
+  "sectors": {
+    "Commercial Banks": {
+      "issued": 8430,
+      "n": 8285,
+      "dates": 356,
+      "symbols": 26,
+      "start": "2021-01-03",
+      "end": "2022-06-30",
+      "classes": [
+        4475,
+        462,
+        3348
+      ],
+      "status": {
+        "scored": 8285,
+        "invalid": 91,
+        "reference": 48,
+        "absent": 6
+      },
+      "scores": {
+        "frequency_tri": 0.5451492324774909,
+        "frequency_move": 0.24635879329593352,
+        "frequency_acc": 0.5392331878811771,
+        "shared_tri": 0.5302473744507167,
+        "shared_move": 0.23920338967281232,
+        "shared_acc": 0.5706004292083728,
+        "company_tri": 0.5298152222748892,
+        "company_move": 0.23917740760803102,
+        "company_acc": 0.5580290110738904
+      }
+    },
+    "Development Banks": {
+      "issued": 5548,
+      "n": 5435,
+      "dates": 355,
+      "symbols": 16,
+      "start": "2021-01-03",
+      "end": "2022-06-28",
+      "classes": [
+        2879,
+        237,
+        2319
+      ],
+      "status": {
+        "scored": 5435,
+        "invalid": 77,
+        "reference": 34,
+        "absent": 2
+      },
+      "scores": {
+        "frequency_tri": 0.53826346855484,
+        "frequency_move": 0.24743892995975236,
+        "frequency_acc": 0.5311963427808497,
+        "shared_tri": 0.5262685546973153,
+        "shared_move": 0.24275647465881117,
+        "shared_acc": 0.5479580943313338,
+        "company_tri": 0.5271519644434423,
+        "company_move": 0.24376741285604725,
+        "company_acc": 0.5421800656307698
+      }
+    },
+    "Finance": {
+      "issued": 5282,
+      "n": 5169,
+      "dates": 352,
+      "symbols": 16,
+      "start": "2021-01-03",
+      "end": "2022-06-28",
+      "classes": [
+        2695,
+        214,
+        2260
+      ],
+      "status": {
+        "scored": 5169,
+        "invalid": 78,
+        "reference": 33,
+        "absent": 2
+      },
+      "scores": {
+        "frequency_tri": 0.537546202986657,
+        "frequency_move": 0.24817813362990718,
+        "frequency_acc": 0.5226512636668886,
+        "shared_tri": 0.526334681199891,
+        "shared_move": 0.24367521095722333,
+        "shared_acc": 0.5511123306932967,
+        "company_tri": 0.5270912101883746,
+        "company_move": 0.24496466622830174,
+        "company_acc": 0.5434117728862046
+      }
+    },
+    "Hotels": {
+      "issued": 1375,
+      "n": 1359,
+      "dates": 355,
+      "symbols": 4,
+      "start": "2021-01-03",
+      "end": "2022-06-28",
+      "classes": [
+        722,
+        66,
+        571
+      ],
+      "status": {
+        "scored": 1359,
+        "invalid": 12,
+        "reference": 4
+      },
+      "scores": {
+        "frequency_tri": 0.5423035066390901,
+        "frequency_move": 0.24723949856098337,
+        "frequency_acc": 0.5305164319248826,
+        "shared_tri": 0.5391826909284512,
+        "shared_move": 0.24725086031500476,
+        "shared_acc": 0.5309859154929577,
+        "company_tri": 0.5416493667399167,
+        "company_move": 0.2501028352283392,
+        "company_acc": 0.5234741784037558
+      }
+    },
+    "Hydro Power": {
+      "issued": 14392,
+      "n": 14164,
+      "dates": 355,
+      "symbols": 49,
+      "start": "2021-01-03",
+      "end": "2022-06-28",
+      "classes": [
+        7501,
+        500,
+        6163
+      ],
+      "status": {
+        "scored": 14164,
+        "invalid": 149,
+        "reference": 67,
+        "absent": 12
+      },
+      "scores": {
+        "frequency_tri": 0.5350455452756006,
+        "frequency_move": 0.2482502022897287,
+        "frequency_acc": 0.5233657733723244,
+        "shared_tri": 0.5248292090939657,
+        "shared_move": 0.2448477755746001,
+        "shared_acc": 0.552533290992829,
+        "company_tri": 0.5269347818801691,
+        "company_move": 0.24672250355051853,
+        "company_acc": 0.5379992638916465
+      }
+    },
+    "Investment": {
+      "issued": 1634,
+      "n": 1596,
+      "dates": 355,
+      "symbols": 6,
+      "start": "2021-01-03",
+      "end": "2022-06-28",
+      "classes": [
+        921,
+        50,
+        625
+      ],
+      "status": {
+        "scored": 1596,
+        "invalid": 26,
+        "reference": 12
+      },
+      "scores": {
+        "frequency_tri": 0.5259118374984839,
+        "frequency_move": 0.24476090179312,
+        "frequency_acc": 0.5728169014084507,
+        "shared_tri": 0.5125418024582427,
+        "shared_move": 0.2384975258043457,
+        "shared_acc": 0.5803755868544599,
+        "company_tri": 0.513287742491359,
+        "company_move": 0.24086426221330723,
+        "company_acc": 0.5590610328638496
+      }
+    },
+    "Life Insurance": {
+      "issued": 3684,
+      "n": 3619,
+      "dates": 355,
+      "symbols": 12,
+      "start": "2021-01-03",
+      "end": "2022-06-28",
+      "classes": [
+        2069,
+        95,
+        1455
+      ],
+      "status": {
+        "scored": 3619,
+        "invalid": 38,
+        "reference": 21,
+        "absent": 6
+      },
+      "scores": {
+        "frequency_tri": 0.5225388072457875,
+        "frequency_move": 0.2453078762239475,
+        "frequency_acc": 0.5706232343556282,
+        "shared_tri": 0.5067952159836564,
+        "shared_move": 0.2390931218102826,
+        "shared_acc": 0.5920889986382941,
+        "company_tri": 0.5056288772432511,
+        "company_move": 0.23958426063664498,
+        "company_acc": 0.5716522366522362
+      }
+    },
+    "Manufacturing And Processing": {
+      "issued": 1297,
+      "n": 1251,
+      "dates": 355,
+      "symbols": 4,
+      "start": "2021-01-03",
+      "end": "2022-06-28",
+      "classes": [
+        686,
+        35,
+        530
+      ],
+      "status": {
+        "scored": 1251,
+        "absent": 27,
+        "invalid": 14,
+        "reference": 5
+      },
+      "scores": {
+        "frequency_tri": 0.5238296017444363,
+        "frequency_move": 0.24617934206659461,
+        "frequency_acc": 0.556338028169014,
+        "shared_tri": 0.5139825401746603,
+        "shared_move": 0.24244248189838158,
+        "shared_acc": 0.5617370892018777,
+        "company_tri": 0.5107088970999702,
+        "company_move": 0.24253395672964792,
+        "company_acc": 0.571830985915493
+      }
+    },
+    "Microfinance": {
+      "issued": 15252,
+      "n": 15003,
+      "dates": 355,
+      "symbols": 53,
+      "start": "2021-01-03",
+      "end": "2022-06-28",
+      "classes": [
+        8174,
+        346,
+        6483
+      ],
+      "status": {
+        "scored": 15003,
+        "reference": 115,
+        "invalid": 113,
+        "absent": 21
+      },
+      "scores": {
+        "frequency_tri": 0.5240999093179948,
+        "frequency_move": 0.24741198972139486,
+        "frequency_acc": 0.5410013638404537,
+        "shared_tri": 0.5079130465002296,
+        "shared_move": 0.2409616410539818,
+        "shared_acc": 0.5826554278194006,
+        "company_tri": 0.5109521236783686,
+        "company_move": 0.24320638844251002,
+        "company_acc": 0.5645064560118801
+      }
+    },
+    "Non Life Insurance": {
+      "issued": 6221,
+      "n": 6130,
+      "dates": 355,
+      "symbols": 18,
+      "start": "2021-01-03",
+      "end": "2022-06-28",
+      "classes": [
+        3352,
+        159,
+        2619
+      ],
+      "status": {
+        "scored": 6130,
+        "invalid": 50,
+        "reference": 38,
+        "absent": 3
+      },
+      "scores": {
+        "frequency_tri": 0.5250718164679712,
+        "frequency_move": 0.24696202722190266,
+        "frequency_acc": 0.5481278976017998,
+        "shared_tri": 0.5088949405630037,
+        "shared_move": 0.24048744788562174,
+        "shared_acc": 0.5818914947705338,
+        "company_tri": 0.5090588218783724,
+        "company_move": 0.24132750626426108,
+        "company_acc": 0.5610693320303924
+      }
+    },
+    "Others": {
+      "issued": 697,
+      "n": 684,
+      "dates": 352,
+      "symbols": 2,
+      "start": "2021-01-03",
+      "end": "2022-06-28",
+      "classes": [
+        395,
+        12,
+        277
+      ],
+      "status": {
+        "scored": 684,
+        "invalid": 9,
+        "reference": 4
+      },
+      "scores": {
+        "frequency_tri": 0.5168285806001754,
+        "frequency_move": 0.2455509699022559,
+        "frequency_acc": 0.5752840909090909,
+        "shared_tri": 0.506546098714539,
+        "shared_move": 0.24244816317279438,
+        "shared_acc": 0.5752840909090909,
+        "company_tri": 0.5029680529870234,
+        "company_move": 0.24304291147355092,
+        "company_acc": 0.5767045454545454
+      }
+    },
+    "Tradings": {
+      "issued": 643,
+      "n": 634,
+      "dates": 355,
+      "symbols": 2,
+      "start": "2021-01-03",
+      "end": "2022-06-28",
+      "classes": [
+        378,
+        15,
+        241
+      ],
+      "status": {
+        "scored": 634,
+        "invalid": 4,
+        "reference": 4,
+        "absent": 1
+      },
+      "scores": {
+        "frequency_tri": 0.5174860907231559,
+        "frequency_move": 0.24386260053340258,
+        "frequency_acc": 0.5901408450704225,
+        "shared_tri": 0.5037758457052132,
+        "shared_move": 0.23796592501047498,
+        "shared_acc": 0.5859154929577465,
+        "company_tri": 0.49659479410695584,
+        "company_move": 0.2362092049557621,
+        "company_acc": 0.6028169014084507
+      }
+    }
+  },
+  "coverage": [
+    {
+      "symbol": "ACLBSL",
+      "name": "Aarambha Chautari Laghubitta Bittiya Sanstha Limited",
+      "sector": "Microfinance",
+      "issued": 333,
+      "scored": 327,
+      "start": "2021-01-28",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "ADBL",
+      "name": "Agricultural Development Bank Limited",
+      "sector": "Commercial Banks",
+      "issued": 352,
+      "scored": 347,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "AHPC",
+      "name": "Arun Valley Hydropower Development Co. Ltd.",
+      "sector": "Hydro Power",
+      "issued": 346,
+      "scored": 338,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "AIL",
+      "name": "Ajod Insurance Limited",
+      "sector": "Non Life Insurance",
+      "issued": 355,
+      "scored": 352,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "AKBSL",
+      "name": "ADHIKHOLA LAGHUBITTA BITTIYA SANSTHA LIMITED",
+      "sector": "Microfinance",
+      "issued": 3,
+      "scored": 2,
+      "start": "2022-06-27",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "AKJCL",
+      "name": "Ankhu Khola Jalvidhyut Company Ltd",
+      "sector": "Hydro Power",
+      "issued": 353,
+      "scored": 349,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "AKPL",
+      "name": "Arun Kabeli Power Ltd.",
+      "sector": "Hydro Power",
+      "issued": 350,
+      "scored": 344,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "ALBSL",
+      "name": "Asha Laghubitta Bittiya Sanstha Ltd",
+      "sector": "Microfinance",
+      "issued": 352,
+      "scored": 347,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "ALICL",
+      "name": "Asian Life Insurance Co. Limited",
+      "sector": "Life Insurance",
+      "issued": 348,
+      "scored": 341,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "API",
+      "name": "Api Power Company Ltd.",
+      "sector": "Hydro Power",
+      "issued": 342,
+      "scored": 331,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "BARUN",
+      "name": "Barun Hydropower Co. Ltd.",
+      "sector": "Hydro Power",
+      "issued": 350,
+      "scored": 346,
+      "start": "2021-01-04",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "BBC",
+      "name": "Bishal Bazar Company Limited",
+      "sector": "Tradings",
+      "issued": 290,
+      "scored": 286,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "BFC",
+      "name": "Best Finance Company Ltd.",
+      "sector": "Finance",
+      "issued": 350,
+      "scored": 345,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "BHL",
+      "name": "Balephi Hydropower Limited",
+      "sector": "Hydro Power",
+      "issued": 12,
+      "scored": 11,
+      "start": "2022-06-16",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "BNHC",
+      "name": "Buddha Bhumi Nepal Hydropower Company Limited",
+      "sector": "Hydro Power",
+      "issued": 90,
+      "scored": 88,
+      "start": "2022-02-10",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "BNT",
+      "name": "Bottlers Nepal (Terai) Limited",
+      "sector": "Manufacturing And Processing",
+      "issued": 347,
+      "scored": 340,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "BOKL",
+      "name": "Bank of Kathmandu Ltd.",
+      "sector": "Commercial Banks",
+      "issued": 343,
+      "scored": 339,
+      "start": "2021-01-03",
+      "end": "2022-06-16"
+    },
+    {
+      "symbol": "BPCL",
+      "name": "Butwal Power Company Limited",
+      "sector": "Hydro Power",
+      "issued": 353,
+      "scored": 348,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "CBBL",
+      "name": "Chhimek Laghubitta Bittiya Sanstha Limited",
+      "sector": "Microfinance",
+      "issued": 356,
+      "scored": 353,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "CBL",
+      "name": "Civil Bank Ltd",
+      "sector": "Commercial Banks",
+      "issued": 349,
+      "scored": 342,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "CCBL",
+      "name": "Century Commercial Bank Ltd.",
+      "sector": "Commercial Banks",
+      "issued": 347,
+      "scored": 340,
+      "start": "2021-01-04",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "CFCL",
+      "name": "Central Finance Co. Ltd.",
+      "sector": "Finance",
+      "issued": 346,
+      "scored": 338,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "CGH",
+      "name": "Chandragiri Hills Limited",
+      "sector": "Hotels",
+      "issued": 316,
+      "scored": 312,
+      "start": "2021-02-24",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "CHCL",
+      "name": "Chilime Hydropower Company Limited",
+      "sector": "Hydro Power",
+      "issued": 352,
+      "scored": 347,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "CHDC",
+      "name": "CEDB Hydropower Development Company Limited",
+      "sector": "Investment",
+      "issued": 227,
+      "scored": 220,
+      "start": "2021-06-29",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "CHL",
+      "name": "Chhyangdi Hydropower Ltd.",
+      "sector": "Hydro Power",
+      "issued": 351,
+      "scored": 345,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "CIT",
+      "name": "Citizen Investment Trust",
+      "sector": "Investment",
+      "issued": 350,
+      "scored": 344,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "CLBSL",
+      "name": "Civil Laghubitta Bittiya Sanstha Ltd.",
+      "sector": "Microfinance",
+      "issued": 346,
+      "scored": 338,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "CORBL",
+      "name": "Corporate Development Bank Limited",
+      "sector": "Development Banks",
+      "issued": 354,
+      "scored": 350,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "CZBIL",
+      "name": "Citizens Bank International Limited",
+      "sector": "Commercial Banks",
+      "issued": 350,
+      "scored": 345,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "DDBL",
+      "name": "Deprosc Laghubitta Bittiya Sanstha Limited",
+      "sector": "Microfinance",
+      "issued": 355,
+      "scored": 351,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "DHPL",
+      "name": "Dibyashwori Hydropower Ltd.",
+      "sector": "Hydro Power",
+      "issued": 355,
+      "scored": 352,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "EBL",
+      "name": "Everest Bank Limited",
+      "sector": "Commercial Banks",
+      "issued": 352,
+      "scored": 347,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "EDBL",
+      "name": "Excel Development Bank Ltd.",
+      "sector": "Development Banks",
+      "issued": 344,
+      "scored": 337,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "EIC",
+      "name": "Everest Insurance Co. Ltd.",
+      "sector": "Non Life Insurance",
+      "issued": 315,
+      "scored": 310,
+      "start": "2021-01-03",
+      "end": "2022-05-08"
+    },
+    {
+      "symbol": "ENL",
+      "name": "Emerging Nepal Limited",
+      "sector": "Investment",
+      "issued": 62,
+      "scored": 60,
+      "start": "2022-03-28",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "FMDBL",
+      "name": "First Micro Finance Laghubitta Bittiya Sanstha Limited",
+      "sector": "Microfinance",
+      "issued": 346,
+      "scored": 338,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "FOWAD",
+      "name": "Forward Microfinance Laghubitta Bittiya Sanstha Limited",
+      "sector": "Microfinance",
+      "issued": 349,
+      "scored": 342,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "GBBL",
+      "name": "Garima Bikas Bank Limited",
+      "sector": "Development Banks",
+      "issued": 341,
+      "scored": 332,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "GBIME",
+      "name": "Global IME Bank Limited",
+      "sector": "Commercial Banks",
+      "issued": 337,
+      "scored": 331,
+      "start": "2021-01-03",
+      "end": "2022-06-16"
+    },
+    {
+      "symbol": "GBLBS",
+      "name": "Grameen Bikas Laghubitta Bittiya Sanstha Ltd.",
+      "sector": "Microfinance",
+      "issued": 351,
+      "scored": 346,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "GFCL",
+      "name": "Goodwill Finance Limited",
+      "sector": "Finance",
+      "issued": 347,
+      "scored": 339,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "GHL",
+      "name": "Ghalemdi Hydro Limited",
+      "sector": "Hydro Power",
+      "issued": 355,
+      "scored": 352,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "GIC",
+      "name": "General Insurance Company Nepal Ltd",
+      "sector": "Non Life Insurance",
+      "issued": 355,
+      "scored": 352,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "GILB",
+      "name": "Global IME Laghubitta Bittiya Sanstha Ltd.",
+      "sector": "Microfinance",
+      "issued": 354,
+      "scored": 350,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "GLBSL",
+      "name": "Gurans Laghubitta Bittiya Sanstha Limited",
+      "sector": "Microfinance",
+      "issued": 352,
+      "scored": 347,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "GLH",
+      "name": "GreenLife Hydropower Limited",
+      "sector": "Hydro Power",
+      "issued": 285,
+      "scored": 279,
+      "start": "2021-04-05",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "GLICL",
+      "name": "Gurans Life Insurance Company Ltd.",
+      "sector": "Life Insurance",
+      "issued": 314,
+      "scored": 308,
+      "start": "2021-01-03",
+      "end": "2022-05-17"
+    },
+    {
+      "symbol": "GMFBS",
+      "name": "Ganapati Laghubitta Bittiya Sanstha Limited",
+      "sector": "Microfinance",
+      "issued": 351,
+      "scored": 345,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "GMFIL",
+      "name": "Guheshowori Merchant Bank & Finance Co. Ltd.",
+      "sector": "Finance",
+      "issued": 347,
+      "scored": 339,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "GRDBL",
+      "name": "Green Development Bank Ltd.",
+      "sector": "Development Banks",
+      "issued": 354,
+      "scored": 350,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "GUFL",
+      "name": "Gurkhas Finance Ltd.",
+      "sector": "Finance",
+      "issued": 351,
+      "scored": 346,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "GVL",
+      "name": "Green Ventures Limited",
+      "sector": "Hydro Power",
+      "issued": 36,
+      "scored": 35,
+      "start": "2022-05-11",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "HBL",
+      "name": "Himalayan Bank Limited",
+      "sector": "Commercial Banks",
+      "issued": 97,
+      "scored": 95,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "HDHPC",
+      "name": "Himal Dolakha Hydropower Company Limited",
+      "sector": "Hydro Power",
+      "issued": 355,
+      "scored": 352,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "HDL",
+      "name": "Himalayan Distillery Limited",
+      "sector": "Manufacturing And Processing",
+      "issued": 347,
+      "scored": 339,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "HGI",
+      "name": "Himalayan General Insurance Co. Ltd",
+      "sector": "Non Life Insurance",
+      "issued": 317,
+      "scored": 313,
+      "start": "2021-01-03",
+      "end": "2022-05-08"
+    },
+    {
+      "symbol": "HIDCL",
+      "name": "Hydorelectricity Investment and Development Company Ltd",
+      "sector": "Investment",
+      "issued": 348,
+      "scored": 341,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "HPPL",
+      "name": "Himalayan Power Partner Ltd.",
+      "sector": "Hydro Power",
+      "issued": 341,
+      "scored": 332,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "HURJA",
+      "name": "Himalaya Urja Bikas Company Limited",
+      "sector": "Hydro Power",
+      "issued": 355,
+      "scored": 352,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "ICFC",
+      "name": "ICFC Finance Limited",
+      "sector": "Finance",
+      "issued": 350,
+      "scored": 344,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "IGI",
+      "name": "IME General Insurance Ltd.",
+      "sector": "Non Life Insurance",
+      "issued": 353,
+      "scored": 348,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "ILBS",
+      "name": "Infinity Laghubitta Bittiya Sanstha Limited",
+      "sector": "Microfinance",
+      "issued": 353,
+      "scored": 348,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "JALPA",
+      "name": "Jalpa Samudayik Laghubitta Bittiya Sanstha Limited",
+      "sector": "Microfinance",
+      "issued": 55,
+      "scored": 53,
+      "start": "2022-04-06",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "JBBL",
+      "name": "Jyoti Bikas Bank Limited",
+      "sector": "Development Banks",
+      "issued": 343,
+      "scored": 334,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "JBLB",
+      "name": "Jeevan Bikas Laghubitta  Bittya Sanstha Ltd",
+      "sector": "Microfinance",
+      "issued": 199,
+      "scored": 195,
+      "start": "2021-08-18",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "JFL",
+      "name": "Janaki Finance Company Limited",
+      "sector": "Finance",
+      "issued": 348,
+      "scored": 341,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "JLI",
+      "name": "Jyoti Life Insurance Company Limited",
+      "sector": "Life Insurance",
+      "issued": 277,
+      "scored": 274,
+      "start": "2021-04-29",
+      "end": "2022-06-28"
+    },
+    {
+      "symbol": "JOSHI",
+      "name": "Joshi Hydropower Development Company Ltd",
+      "sector": "Hydro Power",
+      "issued": 353,
+      "scored": 349,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "JSLBB",
+      "name": "Janautthan Samudayic Laghubitta Bittya Sanstha Limited",
+      "sector": "Microfinance",
+      "issued": 353,
+      "scored": 348,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "KBL",
+      "name": "Kumari Bank Limited",
+      "sector": "Commercial Banks",
+      "issued": 350,
+      "scored": 344,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "KKHC",
+      "name": "Khanikhola Hydropower Co. Ltd.",
+      "sector": "Hydro Power",
+      "issued": 348,
+      "scored": 344,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "KLBSL",
+      "name": "Kisan Lagubitta Bittiya Sanstha Limited",
+      "sector": "Microfinance",
+      "issued": 347,
+      "scored": 342,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "KMCDB",
+      "name": "Kalika Laghubitta Bittiya Sanstha Ltd",
+      "sector": "Microfinance",
+      "issued": 350,
+      "scored": 345,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "KPCL",
+      "name": "Kalika power Company Ltd",
+      "sector": "Hydro Power",
+      "issued": 356,
+      "scored": 353,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "KRBL",
+      "name": "Karnali Development Bank Limited",
+      "sector": "Development Banks",
+      "issued": 346,
+      "scored": 339,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "KSBBL",
+      "name": "Kamana Sewa Bikas Bank Limited",
+      "sector": "Development Banks",
+      "issued": 341,
+      "scored": 331,
+      "start": "2021-01-04",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "LBBL",
+      "name": "Lumbini Bikas Bank Ltd.",
+      "sector": "Development Banks",
+      "issued": 344,
+      "scored": 335,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "LBL",
+      "name": "Laxmi Bank Limited",
+      "sector": "Commercial Banks",
+      "issued": 353,
+      "scored": 348,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "LEC",
+      "name": "Liberty Energy Company Limited",
+      "sector": "Hydro Power",
+      "issued": 347,
+      "scored": 340,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "LGIL",
+      "name": "Lumbini General Insurance Co. Ltd.",
+      "sector": "Non Life Insurance",
+      "issued": 352,
+      "scored": 347,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "LICN",
+      "name": "Life Insurance Corporation (Nepal) Limited",
+      "sector": "Life Insurance",
+      "issued": 347,
+      "scored": 339,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "LLBS",
+      "name": "Laxmi Laghubitta Bittiya Sanstha Ltd.",
+      "sector": "Microfinance",
+      "issued": 351,
+      "scored": 345,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "MBJC",
+      "name": "Madhya Bhotekoshi Jalavidyut Company Limited",
+      "sector": "Hydro Power",
+      "issued": 108,
+      "scored": 106,
+      "start": "2022-01-16",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "MBL",
+      "name": "Machhapuchhre Bank Limited",
+      "sector": "Commercial Banks",
+      "issued": 350,
+      "scored": 344,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "MDB",
+      "name": "Miteri Development Bank Limited",
+      "sector": "Development Banks",
+      "issued": 343,
+      "scored": 335,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "MEGA",
+      "name": "Mega  Bank Nepal Ltd.",
+      "sector": "Commercial Banks",
+      "issued": 337,
+      "scored": 331,
+      "start": "2021-01-03",
+      "end": "2022-06-13"
+    },
+    {
+      "symbol": "MEN",
+      "name": "Mountain Energy Nepal Limited",
+      "sector": "Hydro Power",
+      "issued": 352,
+      "scored": 348,
+      "start": "2021-01-04",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "MERO",
+      "name": "Mero Microfinance Bittiya Sanstha Ltd.",
+      "sector": "Microfinance",
+      "issued": 351,
+      "scored": 345,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "MFIL",
+      "name": "Manjushree Finance Ltd.",
+      "sector": "Finance",
+      "issued": 339,
+      "scored": 328,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "MHNL",
+      "name": "Mountain Hydro Nepal Limited",
+      "sector": "Hydro Power",
+      "issued": 357,
+      "scored": 355,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "MKJC",
+      "name": "Mailung Khola Jal Vidhyut Company Limited",
+      "sector": "Hydro Power",
+      "issued": 167,
+      "scored": 165,
+      "start": "2021-10-18",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "MKLB",
+      "name": "Manakamana Smart Laghubitta Bittiya Sanstha Limited",
+      "sector": "Microfinance",
+      "issued": 193,
+      "scored": 190,
+      "start": "2021-09-02",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "MLBBL",
+      "name": "Mithila LaghuBitta Bittiya Sanstha Limited",
+      "sector": "Microfinance",
+      "issued": 352,
+      "scored": 347,
+      "start": "2021-01-03",
+      "end": "2022-06-28"
+    },
+    {
+      "symbol": "MLBL",
+      "name": "Mahalaxmi Bikas Bank Ltd.",
+      "sector": "Development Banks",
+      "issued": 345,
+      "scored": 337,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "MLBS",
+      "name": "Manushi Laghubitta Bittiya Sanstha Limited",
+      "sector": "Microfinance",
+      "issued": 150,
+      "scored": 148,
+      "start": "2021-11-15",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "MLBSL",
+      "name": "Mahila Lagubitta Bittiya Sanstha Limited",
+      "sector": "Microfinance",
+      "issued": 290,
+      "scored": 286,
+      "start": "2021-04-07",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "MMFDB",
+      "name": "Mirmire Microfinance Development Bank Ltd.",
+      "sector": "Microfinance",
+      "issued": 355,
+      "scored": 351,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "MNBBL",
+      "name": "Muktinath Bikas Bank Ltd.",
+      "sector": "Development Banks",
+      "issued": 344,
+      "scored": 336,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "MPFL",
+      "name": "Multipurpose Finance Company  Limited",
+      "sector": "Finance",
+      "issued": 346,
+      "scored": 338,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "MSLB",
+      "name": "Mahuli Laghubitta Bittiya Sanstha Limited",
+      "sector": "Microfinance",
+      "issued": 351,
+      "scored": 345,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "MSMBS",
+      "name": "Mahila Sahayatra Microfinance Bittiya Sanstha Ltd.",
+      "sector": "Microfinance",
+      "issued": 15,
+      "scored": 14,
+      "start": "2021-01-03",
+      "end": "2021-01-24"
+    },
+    {
+      "symbol": "NABBC",
+      "name": "Narayani Development Bank Limited",
+      "sector": "Development Banks",
+      "issued": 353,
+      "scored": 348,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "NABIL",
+      "name": "Nabil Bank Limited",
+      "sector": "Commercial Banks",
+      "issued": 352,
+      "scored": 347,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "NADEP",
+      "name": "Nadep Laghubittiya bittya Sanstha Ltd.",
+      "sector": "Microfinance",
+      "issued": 1,
+      "scored": 0,
+      "start": "2021-01-03",
+      "end": "2021-01-03"
+    },
+    {
+      "symbol": "NBB",
+      "name": "Nepal Bangladesh Bank Limited",
+      "sector": "Commercial Banks",
+      "issued": 241,
+      "scored": 235,
+      "start": "2021-01-03",
+      "end": "2022-01-16"
+    },
+    {
+      "symbol": "NBL",
+      "name": "Nepal Bank Limited",
+      "sector": "Commercial Banks",
+      "issued": 338,
+      "scored": 331,
+      "start": "2021-01-04",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "NCCB",
+      "name": "Nepal Credit And Commercial Bank Limited",
+      "sector": "Commercial Banks",
+      "issued": 343,
+      "scored": 333,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "NESDO",
+      "name": "NESDO Sambridha Laghubitta Bittiya Sanstha Limited",
+      "sector": "Microfinance",
+      "issued": 48,
+      "scored": 47,
+      "start": "2022-04-21",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "NFS",
+      "name": "Nepal Finance Ltd.",
+      "sector": "Finance",
+      "issued": 352,
+      "scored": 347,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "NGPL",
+      "name": "Ngadi Group Power Ltd.",
+      "sector": "Hydro Power",
+      "issued": 346,
+      "scored": 338,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "NHDL",
+      "name": "Nepal Hydro Developers Ltd.",
+      "sector": "Hydro Power",
+      "issued": 346,
+      "scored": 339,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "NHPC",
+      "name": "National Hydro Power Company Limited",
+      "sector": "Hydro Power",
+      "issued": 346,
+      "scored": 338,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "NIB",
+      "name": "Nepal Investment Bank Limited",
+      "sector": "Commercial Banks",
+      "issued": 89,
+      "scored": 87,
+      "start": "2021-01-03",
+      "end": "2021-05-16"
+    },
+    {
+      "symbol": "NICA",
+      "name": "NIC Asia Bank Ltd.",
+      "sector": "Commercial Banks",
+      "issued": 349,
+      "scored": 343,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "NICL",
+      "name": "Nepal Insurance Co. Ltd.",
+      "sector": "Non Life Insurance",
+      "issued": 344,
+      "scored": 335,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "NICLBSL",
+      "name": "NIC ASIA Laghubitta Bittiya Sanstha Limited",
+      "sector": "Microfinance",
+      "issued": 276,
+      "scored": 270,
+      "start": "2021-04-21",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "NIFRA",
+      "name": "Nepal Infrastructure Bank Limited",
+      "sector": "Investment",
+      "issued": 296,
+      "scored": 286,
+      "start": "2021-03-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "NIL",
+      "name": "Neco Insurance Limited",
+      "sector": "Non Life Insurance",
+      "issued": 353,
+      "scored": 348,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "NLBBL",
+      "name": "Nerude Laghubitta Bittiya Sanstha Limited",
+      "sector": "Microfinance",
+      "issued": 353,
+      "scored": 348,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "NLG",
+      "name": "NLG Insurance Company Ltd.",
+      "sector": "Non Life Insurance",
+      "issued": 352,
+      "scored": 347,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "NLIC",
+      "name": "Nepal Life Insurance Co. Ltd.",
+      "sector": "Life Insurance",
+      "issued": 347,
+      "scored": 339,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "NLICL",
+      "name": "National Life Insurance Co. Ltd.",
+      "sector": "Life Insurance",
+      "issued": 347,
+      "scored": 339,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "NMB",
+      "name": "NMB Bank Limited",
+      "sector": "Commercial Banks",
+      "issued": 353,
+      "scored": 349,
+      "start": "2021-01-04",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "NMBMF",
+      "name": "NMB  Microfinance Bittiya Sanstha Ltd.",
+      "sector": "Microfinance",
+      "issued": 352,
+      "scored": 347,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "NMFBS",
+      "name": "National Microfinance Laghubitta Bittiya Sanstha Limited",
+      "sector": "Microfinance",
+      "issued": 348,
+      "scored": 341,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "NRIC",
+      "name": "Nepal Reinsurance Company Limited",
+      "sector": "Others",
+      "issued": 347,
+      "scored": 340,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "NRN",
+      "name": "NRN Infrastructure and Development Limited",
+      "sector": "Investment",
+      "issued": 351,
+      "scored": 345,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "NSLB",
+      "name": "Naya Sarathi Laghubitta Bittiya Sanstha Limited",
+      "sector": "Microfinance",
+      "issued": 353,
+      "scored": 349,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "NTC",
+      "name": "Nepal Doorsanchar Company Limited",
+      "sector": "Others",
+      "issued": 350,
+      "scored": 344,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "NUBL",
+      "name": "Nirdhan Utthan Laghubitta Bittiya Sanstha Limited",
+      "sector": "Microfinance",
+      "issued": 351,
+      "scored": 345,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "NYADI",
+      "name": "Nyadi Hydropower Limited",
+      "sector": "Hydro Power",
+      "issued": 126,
+      "scored": 124,
+      "start": "2021-12-20",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "OHL",
+      "name": "Oriental Hotels Limited",
+      "sector": "Hotels",
+      "issued": 351,
+      "scored": 346,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "PCBL",
+      "name": "Prime Commercial Bank Ltd.",
+      "sector": "Commercial Banks",
+      "issued": 349,
+      "scored": 342,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "PFL",
+      "name": "Pokhara Finance Ltd.",
+      "sector": "Finance",
+      "issued": 347,
+      "scored": 339,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "PIC",
+      "name": "Premier Insurance Company (Nepal) Limited",
+      "sector": "Non Life Insurance",
+      "issued": 350,
+      "scored": 344,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "PICL",
+      "name": "Prudential Insurance Co. Ltd.",
+      "sector": "Non Life Insurance",
+      "issued": 356,
+      "scored": 353,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "PLI",
+      "name": "Prabhu Life Insurance Limited",
+      "sector": "Life Insurance",
+      "issued": 342,
+      "scored": 339,
+      "start": "2021-01-21",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "PLIC",
+      "name": "Prime Life Insurance Company Limited",
+      "sector": "Life Insurance",
+      "issued": 320,
+      "scored": 315,
+      "start": "2021-01-03",
+      "end": "2022-05-17"
+    },
+    {
+      "symbol": "PMHPL",
+      "name": "Panchakanya Mai Hydropower Ltd",
+      "sector": "Hydro Power",
+      "issued": 350,
+      "scored": 346,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "PPCL",
+      "name": "Panchthar Power Compant Limited",
+      "sector": "Hydro Power",
+      "issued": 352,
+      "scored": 348,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "PRIN",
+      "name": "Prabhu Insurance Ltd.",
+      "sector": "Non Life Insurance",
+      "issued": 347,
+      "scored": 339,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "PROFL",
+      "name": "Progressive Finance Limited",
+      "sector": "Finance",
+      "issued": 344,
+      "scored": 335,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "PRVU",
+      "name": "Prabhu  Bank Limited",
+      "sector": "Commercial Banks",
+      "issued": 346,
+      "scored": 339,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "RADHI",
+      "name": "Radhi Bidyut Company Ltd",
+      "sector": "Hydro Power",
+      "issued": 343,
+      "scored": 335,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "RBCL",
+      "name": "Rastriya Beema Company Limited",
+      "sector": "Non Life Insurance",
+      "issued": 311,
+      "scored": 305,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "RHPC",
+      "name": "Ridi Hydropower Development Company Ltd.",
+      "sector": "Hydro Power",
+      "issued": 200,
+      "scored": 197,
+      "start": "2021-01-03",
+      "end": "2021-11-08"
+    },
+    {
+      "symbol": "RHPL",
+      "name": "RASUWAGADHI HYDROPOWER COMPANY LIMITED",
+      "sector": "Hydro Power",
+      "issued": 355,
+      "scored": 352,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "RLFL",
+      "name": "Reliance Finance Ltd.",
+      "sector": "Finance",
+      "issued": 345,
+      "scored": 337,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "RLI",
+      "name": "Reliance Life Insurance Limited",
+      "sector": "Life Insurance",
+      "issued": 351,
+      "scored": 346,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "RMDC",
+      "name": "RMDC Laghubitta Bittiya Sanstha Ltd.",
+      "sector": "Microfinance",
+      "issued": 354,
+      "scored": 350,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "RRHP",
+      "name": "Rairang Hydropower Development Company Ltd.",
+      "sector": "Hydro Power",
+      "issued": 197,
+      "scored": 194,
+      "start": "2021-01-03",
+      "end": "2021-11-08"
+    },
+    {
+      "symbol": "RSDC",
+      "name": "RSDC Laghubitta Bittiya Sanstha Ltd.",
+      "sector": "Microfinance",
+      "issued": 352,
+      "scored": 347,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "RULB",
+      "name": "Rastra Utthan Laghubitta Sanstha Limited",
+      "sector": "Microfinance",
+      "issued": 58,
+      "scored": 56,
+      "start": "2022-04-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "RURU",
+      "name": "Ru Ru Jalbidhyut Pariyojana Limited",
+      "sector": "Hydro Power",
+      "issued": 260,
+      "scored": 256,
+      "start": "2021-05-23",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "SABSL",
+      "name": "SABAIKO LAGHUBITTA BITTIYA SANSTHA LIMITED",
+      "sector": "Microfinance",
+      "issued": 349,
+      "scored": 342,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "SADBL",
+      "name": "Shangrila Development Bank Ltd.",
+      "sector": "Development Banks",
+      "issued": 347,
+      "scored": 339,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "SAHAS",
+      "name": "Sahas Urja Limited",
+      "sector": "Hydro Power",
+      "issued": 142,
+      "scored": 140,
+      "start": "2021-11-25",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "SANIMA",
+      "name": "Sanima Bank Limited",
+      "sector": "Commercial Banks",
+      "issued": 350,
+      "scored": 345,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "SAPDBL",
+      "name": "Saptakoshi Development Bank Ltd",
+      "sector": "Development Banks",
+      "issued": 351,
+      "scored": 346,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "SBI",
+      "name": "Nepal SBI Bank Limited",
+      "sector": "Commercial Banks",
+      "issued": 354,
+      "scored": 350,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "SBL",
+      "name": "Siddhartha Bank Limited",
+      "sector": "Commercial Banks",
+      "issued": 347,
+      "scored": 339,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "SCB",
+      "name": "Standard Chartered Bank Limited",
+      "sector": "Commercial Banks",
+      "issued": 350,
+      "scored": 344,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "SDLBSL",
+      "name": "Sadhana Laghubitta Bittiya Sanstha Limited",
+      "sector": "Microfinance",
+      "issued": 351,
+      "scored": 346,
+      "start": "2021-01-04",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "SFCL",
+      "name": "Samriddhi Finance Company Limited",
+      "sector": "Finance",
+      "issued": 346,
+      "scored": 339,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "SGI",
+      "name": "Sanima General Insurance Limited",
+      "sector": "Non Life Insurance",
+      "issued": 355,
+      "scored": 352,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "SHEL",
+      "name": "Singati Hydro Energy Limited",
+      "sector": "Hydro Power",
+      "issued": 266,
+      "scored": 264,
+      "start": "2021-05-18",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "SHINE",
+      "name": "Shine Resunga Development Bank Ltd.",
+      "sector": "Development Banks",
+      "issued": 349,
+      "scored": 343,
+      "start": "2021-01-04",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "SHIVM",
+      "name": "SHIVAM CEMENTS LTD",
+      "sector": "Manufacturing And Processing",
+      "issued": 344,
+      "scored": 336,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "SHL",
+      "name": "Soaltee Hotel Limited",
+      "sector": "Hotels",
+      "issued": 353,
+      "scored": 349,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "SHPC",
+      "name": "Sanima Mai Hydropower Ltd.",
+      "sector": "Hydro Power",
+      "issued": 348,
+      "scored": 341,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "SIC",
+      "name": "Sagarmatha Insurance Co. Ltd.",
+      "sector": "Non Life Insurance",
+      "issued": 353,
+      "scored": 348,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "SICL",
+      "name": "Shikhar Insurance Co. Ltd.",
+      "sector": "Non Life Insurance",
+      "issued": 345,
+      "scored": 337,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "SIFC",
+      "name": "Shree Investment Finance Co. Ltd.",
+      "sector": "Finance",
+      "issued": 344,
+      "scored": 335,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "SIL",
+      "name": "Siddhartha Insurance Ltd.",
+      "sector": "Non Life Insurance",
+      "issued": 355,
+      "scored": 351,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "SINDU",
+      "name": "Sindhu Bikash Bank Ltd",
+      "sector": "Development Banks",
+      "issued": 349,
+      "scored": 343,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "SJCL",
+      "name": "SANJEN JALAVIDHYUT COMPANY LIMITED",
+      "sector": "Hydro Power",
+      "issued": 351,
+      "scored": 346,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "SKBBL",
+      "name": "Sana Kisan Bikas Laghubitta Bittiya Sanstha Limited",
+      "sector": "Microfinance",
+      "issued": 353,
+      "scored": 349,
+      "start": "2021-01-04",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "SLBBL",
+      "name": "Swarojgar Laghu Bitta Bikas Bank Ltd.",
+      "sector": "Microfinance",
+      "issued": 351,
+      "scored": 345,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "SLBS",
+      "name": "Suryodaya Laghubitta Bittiya Sanstha Ltd.",
+      "sector": "Microfinance",
+      "issued": 160,
+      "scored": 157,
+      "start": "2021-01-03",
+      "end": "2021-09-01"
+    },
+    {
+      "symbol": "SLBSL",
+      "name": "Samudayik Laghubitta Bittiya Sanstha Limited",
+      "sector": "Microfinance",
+      "issued": 355,
+      "scored": 352,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "SLI",
+      "name": "Sanima Life Insurance Limited",
+      "sector": "Life Insurance",
+      "issued": 179,
+      "scored": 176,
+      "start": "2021-09-23",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "SLICL",
+      "name": "Surya Life Insurance Company Limited",
+      "sector": "Life Insurance",
+      "issued": 345,
+      "scored": 338,
+      "start": "2021-01-03",
+      "end": "2022-06-27"
+    },
+    {
+      "symbol": "SMATA",
+      "name": "Samata Gharelu Laghubitta Bittiya Sanstha Limited",
+      "sector": "Microfinance",
+      "issued": 262,
+      "scored": 259,
+      "start": "2021-05-23",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "SMB",
+      "name": "Support Microfinance Bittiya Sanstha Ltd.",
+      "sector": "Microfinance",
+      "issued": 348,
+      "scored": 341,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "SMFBS",
+      "name": "Swabhimaan Laghubitta Bittiya Sanstha Limited",
+      "sector": "Microfinance",
+      "issued": 349,
+      "scored": 342,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "SMFDB",
+      "name": "Summit Laghubitta Bittiya Sanstha Limited",
+      "sector": "Microfinance",
+      "issued": 352,
+      "scored": 347,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "SPC",
+      "name": "Samling Power Company Limited",
+      "sector": "Hydro Power",
+      "issued": 128,
+      "scored": 126,
+      "start": "2021-12-15",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "SPDL",
+      "name": "Synergy Power Development Ltd.",
+      "sector": "Hydro Power",
+      "issued": 352,
+      "scored": 347,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "SRBL",
+      "name": "Sunrise Bank Limited",
+      "sector": "Commercial Banks",
+      "issued": 352,
+      "scored": 348,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "SSHL",
+      "name": "Shiva Shree Hydropower Ltd",
+      "sector": "Hydro Power",
+      "issued": 355,
+      "scored": 352,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "STC",
+      "name": "Salt Trading Corporation",
+      "sector": "Tradings",
+      "issued": 353,
+      "scored": 348,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "SWBBL",
+      "name": "Swabalamban Laghubitta Bittiya Sanstha Limited",
+      "sector": "Microfinance",
+      "issued": 351,
+      "scored": 345,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "SWMF",
+      "name": "Suryodaya Womi Laghubitta Bittiya Sanstha Limited",
+      "sector": "Microfinance",
+      "issued": 115,
+      "scored": 111,
+      "start": "2021-04-12",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "TPC",
+      "name": "Terhathum Power Company Limited",
+      "sector": "Hydro Power",
+      "issued": 142,
+      "scored": 139,
+      "start": "2021-11-23",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "TRH",
+      "name": "Taragaon Regency Hotel Limited",
+      "sector": "Hotels",
+      "issued": 355,
+      "scored": 352,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "UFL",
+      "name": "United Finance Ltd.",
+      "sector": "Finance",
+      "issued": 80,
+      "scored": 79,
+      "start": "2021-01-03",
+      "end": "2021-05-02"
+    },
+    {
+      "symbol": "UIC",
+      "name": "United Insurance Co. (Nepal) Ltd.",
+      "sector": "Non Life Insurance",
+      "issued": 353,
+      "scored": 349,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "ULBSL",
+      "name": "Upakar Laghubitta Bittiya Sanstha Limited",
+      "sector": "Microfinance",
+      "issued": 12,
+      "scored": 11,
+      "start": "2022-06-16",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "ULI",
+      "name": "Union Life Insurance Company Limited",
+      "sector": "Life Insurance",
+      "issued": 167,
+      "scored": 165,
+      "start": "2021-08-24",
+      "end": "2022-05-17"
+    },
+    {
+      "symbol": "UMHL",
+      "name": "United Modi Hydropower Ltd.",
+      "sector": "Hydro Power",
+      "issued": 343,
+      "scored": 334,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "UMRH",
+      "name": "United IDI Mardi RB Hydropower Limited.",
+      "sector": "Hydro Power",
+      "issued": 348,
+      "scored": 343,
+      "start": "2021-01-06",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "UNHPL",
+      "name": "Union Hydropower Limited",
+      "sector": "Hydro Power",
+      "issued": 348,
+      "scored": 342,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "UNL",
+      "name": "Unilever Nepal Limited",
+      "sector": "Manufacturing And Processing",
+      "issued": 259,
+      "scored": 236,
+      "start": "2021-01-03",
+      "end": "2022-06-22"
+    },
+    {
+      "symbol": "UPCL",
+      "name": "UNIVERSAL POWER COMPANY LTD",
+      "sector": "Hydro Power",
+      "issued": 342,
+      "scored": 335,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "UPPER",
+      "name": "Upper Tamakoshi Hydropower Ltd",
+      "sector": "Hydro Power",
+      "issued": 337,
+      "scored": 327,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "USLB",
+      "name": "Unnati Sahakarya Laghubitta Bittiya Sanstha Limited",
+      "sector": "Microfinance",
+      "issued": 345,
+      "scored": 336,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "VLBS",
+      "name": "Vijaya laghubitta Bittiya Sanstha Ltd.",
+      "sector": "Microfinance",
+      "issued": 355,
+      "scored": 351,
+      "start": "2021-01-03",
+      "end": "2022-06-30"
+    },
+    {
+      "symbol": "WNLB",
+      "name": "Wean Nepal Laghubitta Bittiya Sanstha Limited",
+      "sector": "Microfinance",
+      "issued": 85,
+      "scored": 81,
+      "start": "2022-02-10",
+      "end": "2022-06-30"
+    }
+  ],
+  "external": {
+    "issued": 20035,
+    "n": 19945,
+    "dates": 123,
+    "symbols": 166,
+    "start": "2025-09-23",
+    "end": "2026-04-17",
+    "classes": [
+      10234,
+      558,
+      9153
+    ],
+    "status": {
+      "scored": 19945,
+      "reference": 64,
+      "absent": 26
+    },
+    "scores": {
+      "frequency_tri": 0.529783014810419,
+      "frequency_move": 0.24945629621945695,
+      "frequency_acc": 0.5126929705473761,
+      "shared_tri": 0.5422797003487675,
+      "shared_move": 0.2581612041464014,
+      "shared_acc": 0.5058091136010322,
+      "company_tri": 0.5400778786994793,
+      "company_move": 0.257180564310993,
+      "company_acc": 0.5087462517520002
+    },
+    "ranking": {
+      "dates": 122,
+      "means": {
+        "frequency": 0.5,
+        "shared": 0.5033197496851144,
+        "company": 0.5362631993030752
+      },
+      "comparisons": {
+        "frequency": {
+          "delta": 0.03626319930307521,
+          "interval": [
+            0.02166119427303689,
+            0.05031360393794431
+          ]
+        },
+        "shared": {
+          "delta": 0.03294344961796089,
+          "interval": [
+            0.017472907876249923,
+            0.049727835027123184
+          ]
+        }
+      }
+    },
+    "intervals": {
+      "frequency_tri": {
+        "delta": -0.0102948638890604,
+        "blocks": {
+          "5": [
+            -0.022486384140960162,
+            0.0012293458298146848
+          ],
+          "10": [
+            -0.022658877861184392,
+            0.002311444551057821
+          ],
+          "20": [
+            -0.024346454917203452,
+            0.0028087693288895237
+          ]
+        }
+      },
+      "frequency_move": {
+        "delta": -0.007724268091535911,
+        "blocks": {
+          "5": [
+            -0.01421812034631533,
+            -0.0015346474101123957
+          ],
+          "10": [
+            -0.01435460942859522,
+            -0.0009107140080135765
+          ],
+          "20": [
+            -0.01542836041862463,
+            -0.000559346394453859
+          ]
+        }
+      },
+      "shared_tri": {
+        "delta": 0.002201821649288332,
+        "blocks": {
+          "5": [
+            0.00027408443707647046,
+            0.004369894181890911
+          ],
+          "10": [
+            0.0004270612885481725,
+            0.004236788908316975
+          ],
+          "20": [
+            0.00020551333445053847,
+            0.004653305422729768
+          ]
+        }
+      },
+      "shared_move": {
+        "delta": 0.0009806398354084845,
+        "blocks": {
+          "5": [
+            -3.140957118794503e-05,
+            0.0021257706779302713
+          ],
+          "10": [
+            2.97866213562111e-05,
+            0.002064200543780076
+          ],
+          "20": [
+            -9.006869472692877e-05,
+            0.0022946041238201364
+          ]
+        }
+      }
+    },
+    "calibration": {
+      "0": [
+        {
+          "b": 1,
+          "n": 1,
+          "mean": 0.19850184559585435,
+          "actual": 1.0
+        },
+        {
+          "b": 2,
+          "n": 12,
+          "mean": 0.2752255451247936,
+          "actual": 0.75
+        },
+        {
+          "b": 3,
+          "n": 224,
+          "mean": 0.3798913816230041,
+          "actual": 0.40625
+        },
+        {
+          "b": 4,
+          "n": 5549,
+          "mean": 0.45561624404197887,
+          "actual": 0.5078392503153721
+        },
+        {
+          "b": 5,
+          "n": 7230,
+          "mean": 0.5539525259645998,
+          "actual": 0.5077455048409405
+        },
+        {
+          "b": 6,
+          "n": 6702,
+          "mean": 0.6396238423072044,
+          "actual": 0.5249179349447926
+        },
+        {
+          "b": 7,
+          "n": 227,
+          "mean": 0.7132420274162116,
+          "actual": 0.5550660792951542
+        }
+      ],
+      "1": [
+        {
+          "b": 0,
+          "n": 19857,
+          "mean": 0.04828550744276938,
+          "actual": 0.0278491212166994
+        },
+        {
+          "b": 1,
+          "n": 88,
+          "mean": 0.11160852766777717,
+          "actual": 0.056818181818181816
+        }
+      ],
+      "2": [
+        {
+          "b": 2,
+          "n": 2398,
+          "mean": 0.2808035475577979,
+          "actual": 0.4153461217681401
+        },
+        {
+          "b": 3,
+          "n": 8712,
+          "mean": 0.347773366781194,
+          "actual": 0.46223599632690543
+        },
+        {
+          "b": 4,
+          "n": 5867,
+          "mean": 0.4491388787405346,
+          "actual": 0.4474177603545253
+        },
+        {
+          "b": 5,
+          "n": 2922,
+          "mean": 0.5262963416627088,
+          "actual": 0.5099247091033539
+        },
+        {
+          "b": 6,
+          "n": 42,
+          "mean": 0.6368983399739344,
+          "actual": 0.30952380952380953
+        },
+        {
+          "b": 7,
+          "n": 4,
+          "mean": 0.741524373684402,
+          "actual": 0.5
+        }
+      ]
+    },
+    "audit": {
+      "raw": 48001,
+      "dates": 146,
+      "unmapped": 19839,
+      "mapped": 23997,
+      "excluded_type": 4165,
+      "exact_duplicates": 0,
+      "conflicts": 0,
+      "bad_rows": 0,
+      "valid_rows": 23997,
+      "symbols": 167,
+      "eligible": 21667
+    },
+    "fit": {
+      "origin": "2025-09-21",
+      "matured": "2022-06-30",
+      "first": "2025-09-23",
+      "last": "2026-04-17",
+      "training": 196278,
+      "issued": 20035,
+      "scored": 19945
+    }
+  }
+}

@@ -1,0 +1,8 @@
+# NEPSE data check, 17 December 2026
+
+Checks were made around 09:44 in Kathmandu, before the regular trading session.
+
+- [Daily index](https://raw.githubusercontent.com/binayabaral/nepal-market-data/HEAD/data/nepse/NEPSE_INDEX.csv) and [sample stock](https://raw.githubusercontent.com/binayabaral/nepal-market-data/HEAD/data/nepse/ACLBSL.csv) both ended 16 December. Index close was 2,578.63. [Baral](https://github.com/binayabaral/nepal-market-data) permits research and app use under MIT. Prices are unadjusted.
+- [YONEPSE delayed snapshot](https://raw.githubusercontent.com/Shubhamnpk/yonepse/HEAD/data/market/live.json) showed 357 rows for 16 December and 14 older open-ended funds. Last three GitHub updates were approximately one hour apart. [Pages mirror](https://shubhamnpk.github.io/yonepse/data/ltp/manifest.json) still showed 9 December. The projects were accessible without payment or accounts. Upstream exchange authorization remains unverified.
+- [NEPSE Lens](https://raw.githubusercontent.com/Sabin78910/nepse-lens/live/latest.json) reported 4 December and an obsolete OPEN flag. [An alternative public endpoint](https://nepse-api-gamma.vercel.app/api/market) returned 140 rows dated 19 November, despite [a nominal 60-second cache](https://github.com/dishanshakya/nepse-api). [Minute candles](https://github.com/Sleepyhead46/Nepse_data) are published on a daily schedule. None establishes ongoing intraday service.
+- No free minute-level API with verified terms and timely observations was found. [Exchange directory](https://sebon.gov.np/intermediaries/stock-exchange) gives an official contact for licensed access. Current fees and eligibility were unverified. No account, purchases or external contacts were made.

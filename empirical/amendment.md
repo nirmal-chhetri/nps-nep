@@ -1,0 +1,5 @@
+# Calendar clarification after the first run
+
+The initial load used every date in the CSV, including 75 dates with just one placeholder row in Sapkota. Each used the literal symbol NAN and had no closing price, reference price, volume or trade count. Counting these dates as sessions gave 221 dates, no 50-date histories and no exposure in either arm. For example, the dates 15 and 16 August 2025 consist only of those placeholder records.
+
+The revised loader excludes only those placeholder rows before establishing the archive clock. It retains 146 dates with quotes, matching the historical pilot's clock. No observed price or symbol is excluded by this change. Each later comparison uses the fiftieth quoted date to start. This is a data correction identified after observing the empty comparison, so it is documented separately from the original protocol. The Regmi calendar, rule, rankings, controls, and cost assumptions are unchanged. The new clock remains a proxy without official calendar validation.

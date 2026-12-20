@@ -1,0 +1,9 @@
+# Additional Baral archive check
+
+This amendment was written after observing the Regmi and Sapkota comparisons, before calculating Baral results. It reuses their screen, costs, controls and timing. It cannot independently confirm the rule.
+
+Use Binaya Baral's nepal-market-data snapshot at commit 1a11e5ee2f43eff4508de1fdc439b75a07dd32aa. Use daily NEPSE_INDEX published dates starting on 1 January 2026, before matching company records. Start decisions on the first index date on or after 21 April 2026, beyond the end of the Sapkota test. Use earlier 2026 dates from Baral only for the trailing data window. Use the fixed directory's listed ordinary shares and alphabetic ticker order. That directory reflects later membership, creating survivorship bias. Reported dates are not independently verified publication timestamps.
+
+Use raw closes, not adjusted histories. Require positive prices (low and close), volume and turnover, the close within the low-high range, and a finite reported percentage change. The files lack explicit previous reference prices and transaction counts. A history link requires the row's reported percentage change to agree with 100 × (close / preceding index-date close − 1) within 0.02 percentage point, inclusive. A missing date or disagreement breaks the link. This proxy may miss small adjustments or treat an archive inconsistency as an adjustment. No old 10.1% data check is carried into this later period. The 9.9% entry and exit diagnostics are fixed large-move scenarios without implying any applicable statutory price limit.
+
+No stock-level scores, budgets, orders or raw prices are exported by this experiment. The new discussion is retrospective, involves a short market period and is subject to the same selection, cost and execution limits as the other windows.

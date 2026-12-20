@@ -1,0 +1,74 @@
+{
+  "asof": "2026-12-17",
+  "indicators": [
+    {
+      "label": "CPI inflation (YoY)",
+      "value": 6.08,
+      "unit": "%",
+      "date": "2026-12-15",
+      "period": "Mid-November 2026",
+      "source": "https://www.nrb.org.np/contents/uploads/2026/12/Current-Macroeconomic-and-Financial-Situation-EnglishBased-on-Four-Months-data-of-2026.27.pdf",
+      "page": 2,
+      "section": "para. 1"
+    },
+    {
+      "label": "Private sector credit (YoY)",
+      "value": 8.8,
+      "unit": "%",
+      "date": "2026-12-15",
+      "period": "Mid-November 2026",
+      "source": "https://www.nrb.org.np/contents/uploads/2026/12/Current-Macroeconomic-and-Financial-Situation-EnglishBased-on-Four-Months-data-of-2026.27.pdf",
+      "page": 8,
+      "section": "para. 47"
+    },
+    {
+      "label": "Commercial bank lending rate",
+      "value": 6.23,
+      "unit": "%",
+      "date": "2026-12-15",
+      "period": "Mid-November 2026",
+      "source": "https://www.nrb.org.np/contents/uploads/2026/12/Current-Macroeconomic-and-Financial-Situation-EnglishBased-on-Four-Months-data-of-2026.27.pdf",
+      "page": 9,
+      "section": "Table 5"
+    },
+    {
+      "label": "Commercial bank deposit rate",
+      "value": 3.03,
+      "unit": "%",
+      "date": "2026-12-15",
+      "period": "Mid-November 2026",
+      "source": "https://www.nrb.org.np/contents/uploads/2026/12/Current-Macroeconomic-and-Financial-Situation-EnglishBased-on-Four-Months-data-of-2026.27.pdf",
+      "page": 9,
+      "section": "Table 5"
+    },
+    {
+      "label": "Interbank rate",
+      "value": 2.75,
+      "unit": "%",
+      "date": "2026-12-15",
+      "period": "Mid-November 2026",
+      "source": "https://www.nrb.org.np/contents/uploads/2026/12/Current-Macroeconomic-and-Financial-Situation-EnglishBased-on-Four-Months-data-of-2026.27.pdf",
+      "page": 9,
+      "section": "Table 5"
+    },
+    {
+      "label": "Commercial bank base rate",
+      "value": 4.62,
+      "unit": "%",
+      "date": "2026-12-15",
+      "period": "Mid-November 2026",
+      "source": "https://www.nrb.org.np/contents/uploads/2026/12/Current-Macroeconomic-and-Financial-Situation-EnglishBased-on-Four-Months-data-of-2026.27.pdf",
+      "page": 9,
+      "section": "Table 5"
+    }
+  ],
+  "publisher": "Nepal Rastra Bank",
+  "timezone": "Asia/Kathmandu",
+  "precision": "publication day",
+  "scope": "Single reviewed NRB release. Descriptive context only.",
+  "listing": "https://www.nrb.org.np/category/current-macroeconomic-situation/?department=red&fy=2083-84&subcategory=four-months",
+  "sha256": "2f478614d0aef72a75e1dc9f86a3e2a96b017aac9f75bbe2cf2116fcb03e4c91",
+  "published": "2026-12-15",
+  "available_from": "2026-12-16",
+  "retrieved_at": "2026-12-18T16:38:14+05:45"
+}

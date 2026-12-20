@@ -1,0 +1,40 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),vm=require('node:vm');
+const F=require('./future.js'),E=require('./engine.js'),tape=require('./market.json');
+const series=(len,price)=>Array.from({length:len},(_,day)=>({day,c:price}));
+const flat=series(21,150),opts={bars:flat,price:100,days:5,symbol:'AAA'};
+const exact=F.run(opts);
+assert.equal(exact.n,20);
+assert.equal(exact.points.length,6);
+assert.ok(exact.paths>=1500&&exact.prices.every(p=>p===100));
+for(const bad of [{days:0},{days:-1},{days:251},{days:1.2},{price:NaN},{price:0},{price:Infinity},{bars:flat.slice(1)}])
+ assert.throws(()=>F.run({...opts,...bad}),RangeError);
+const split=[...series(11,100),...series(11,50).map(r=>({...r,day:r.day+11,broken:r.day===0}))];
+const separated=F.run({...opts,bars:split});
+assert.equal(separated.n,20);
+assert.ok(separated.prices.every(p=>p===100));
+for(const delta of [{broken:true},{m:0},{day:13},{v:0}]){
+ const bars=series(40,100);
+ for(let i=12;i<bars.length;i++)bars[i].c=110;
+ Object.assign(bars[12],delta);
+ assert.ok(F.run({...opts,bars}).prices.every(p=>p===100));
+}
+const b=E.calc('ADBL',tape.firms.ADBL,tape);
+const params={symbol:'ADBL',bars:b.bars,price:b.b.c,days:250};
+const before=JSON.stringify(params),long=F.run(params),short=F.run({...params,days:31});
+assert.equal(JSON.stringify(params),before);
+assert.deepEqual(F.run(params),long);
+assert.deepEqual(long.points.slice(0,32),short.points);
+assert.deepEqual(long.points[0],{lo:b.b.c,mid:b.b.c,hi:b.b.c,mean:b.b.c});
+assert.ok(long.points.every(p=>p.lo>0&&p.lo<=p.mid&&p.mid<=p.hi&&Number.isFinite(p.mean)));
+assert.ok(long.prices.every((p,i,a)=>p>0&&(!i||p>=a[i-1])));
+assert.equal(long.prices.length,long.paths);
+assert.ok(Math.abs(long.points.at(-1).mean-long.prices.reduce((a,b)=>a+b)/long.paths)<1e-8);
+assert.ok(Math.abs(long.points.at(-1).mean/params.price-1)<.04);
+assert.ok(long.points.at(-1).hi>long.points.at(-1).lo);
+const one=F.run({...params,days:1});
+assert.equal(one.points.length,2);
+const browser=vm.runInNewContext(fs.readFileSync(__dirname+'/future.js','utf8')+';Future.run(opts)',{opts});
+assert.equal(JSON.stringify(browser),JSON.stringify(exact));
+console.log('Future scenario checks passed',long.n,long.paths,long.points.length);

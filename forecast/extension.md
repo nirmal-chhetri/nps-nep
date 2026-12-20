@@ -1,0 +1,5 @@
+# Secondary forecast display
+
+The fixed procedure selected zero weight on the individual models over the 40 calibration dates. Its forecasts therefore equal the frequency control. This result is retained in the primary `predictions` field. After that selection became apparent, a secondary export of the already specified equal-weight company logistic and boosted probabilities was added so readers can separately inspect an individual estimate. This corresponds to the original calibration grid's coefficient of one. The decision to report its own scores is post hoc. It has no new fitting stage, uses no test outcomes to train predictions before those outcomes were observable, and cannot convert the main comparison into a successful one. It is labeled `experimental`. Multiple comparison adjustments have not been made. A later prospective study would be needed to confirm its results.
+
+The original primary predictions for the 16 December snapshot, serialized by Python's `json.dumps(predictions, sort_keys=True)`, have SHA-256 digest `05e5714c6e7d00a9e637b6bd1466311d147050ed7eac60f99cc539dd671bb6e7`.

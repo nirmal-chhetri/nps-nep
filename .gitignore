@@ -1,0 +1,22 @@
+# Rebuild locally using python build.py
+/public/index.html
+/public/research.html
+/public/research-kit.zip
+*.part
+*.zip
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+node_modules/
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+secrets*.json

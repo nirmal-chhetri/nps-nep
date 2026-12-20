@@ -1,0 +1,157 @@
+{
+  "sources": {
+    "bibeksapkota22": {
+      "URL": "https://www.kaggle.com/datasets/bibeksapkota22/nepse-dataset",
+      "version": 1,
+      "uploader_license": "MIT",
+      "updated": "2026-04-21T02:11:08.68Z",
+      "sha256": "d5f6c4787e0cdfb3aceaeefb7cbb676c008214ba9cb9108d22c0e7a614a7d0de",
+      "person": "Bibek Sapkota",
+      "file": "bibeksapkota22.zip",
+      "raw": 48425,
+      "rows": 48350,
+      "dates": 147,
+      "keys": 448,
+      "first": "2025-08-11",
+      "last": "2026-04-20",
+      "nonpositive": 0,
+      "duplicates": 0,
+      "range_issues": 241,
+      "rep": 25,
+      "late": 43229
+    },
+    "rohankasichhwa": {
+      "URL": "https://www.kaggle.com/datasets/rohankasichhwa/nepse-daily-stock-data-2012-2025",
+      "version": 1,
+      "uploader_license": "MIT",
+      "updated": "2025-09-28T16:19:57.793Z",
+      "sha256": "fc06471c141b4a19a906ad541d323ed0a803cf351afe011e9f578d929f8fc68b",
+      "person": "Rohan Kasichhwa",
+      "file": "rohankasichhwa.zip",
+      "raw": 201115,
+      "rows": 201115,
+      "dates": 3140,
+      "keys": 100,
+      "first": "2012-01-01",
+      "last": "2025-09-21",
+      "nonpositive": 1,
+      "duplicates": 0,
+      "range_issues": 96,
+      "rep": 147,
+      "late": null
+    },
+    "dinkarregmi": {
+      "URL": "https://www.kaggle.com/datasets/dinkarregmi/nepse-dataset",
+      "version": 7,
+      "uploader_license": "GPL 2",
+      "updated": "2022-07-10T16:45:00.42Z",
+      "sha256": "163ec9dc80808fb1db125093e547c1332271898c2c7a885428e8fecd7843aadf",
+      "person": "Dinkar Regmi",
+      "file": "dinkarregmi.zip",
+      "raw": 347839,
+      "rows": 347839,
+      "dates": 2306,
+      "keys": 588,
+      "first": "2012-06-03",
+      "last": "2022-07-08",
+      "nonpositive": 583,
+      "duplicates": 196,
+      "range_issues": 776,
+      "rep": 134,
+      "late": null
+    },
+    "ibliss": {
+      "URL": "https://www.kaggle.com/datasets/ibliss/nepse-data-complete",
+      "version": 2,
+      "uploader_license": "MIT",
+      "updated": "2026-06-13T16:31:03.993Z",
+      "sha256": "e195980d1017729b7d42673210f725abe45cc2f753fc74e83c765c3042df68f4",
+      "person": "Swastik Aryal",
+      "file": "ibliss.zip",
+      "raw": 497113,
+      "rows": 497113,
+      "dates": 4909,
+      "keys": 585,
+      "first": "2003-06-06",
+      "last": "2026-06-12",
+      "nonpositive": 4,
+      "duplicates": 0,
+      "range_issues": 998,
+      "rep": 49009,
+      "late": null
+    }
+  },
+  "joins": [
+    {
+      "pair": "Sapkota \u00d7 Kasichhwa",
+      "common": 2183,
+      "same": 2182,
+      "symbols": 100,
+      "conflicts": 1,
+      "conflict_dates": 1,
+      "first": "2025-08-11",
+      "last": "2025-09-21"
+    },
+    {
+      "pair": "Sapkota \u00d7 Aryal",
+      "common": 47664,
+      "same": 47357,
+      "symbols": 440,
+      "conflicts": 307,
+      "conflict_dates": 1,
+      "first": "2025-08-11",
+      "last": "2026-04-20"
+    },
+    {
+      "pair": "Kasichhwa \u00d7 Aryal",
+      "common": 163789,
+      "same": 160328,
+      "symbols": 100,
+      "conflicts": 3461,
+      "conflict_dates": 732,
+      "first": "2012-01-01",
+      "last": "2025-09-21"
+    }
+  ],
+  "ltp": [
+    {
+      "n": 7322,
+      "different": 5637,
+      "dates": 23
+    },
+    {
+      "n": 41028,
+      "different": 0,
+      "dates": 124
+    }
+  ],
+  "pairs": 45750,
+  "changed": 108,
+  "flips": 60,
+  "events": [
+    {
+      "source": "https://www.sharesansar.com/eventdetail/price-adjusted-universal-power-company-ltd-upcl-2025-09-23",
+      "source_sha256": "2a870a88ee3e83783e0616fcec09ba7f376f1ed6057dfd933613af6c8c2242e0",
+      "id": "UPCL",
+      "prior_date": "2025-09-23",
+      "next_date": "2025-09-24",
+      "prior_close": 414.5,
+      "bonus_percent": 9,
+      "next_prev_close": 380.28,
+      "next_close": 387.5
+    },
+    {
+      "source": "https://www.sharesansar.com/eventdetail/price-adjusted-arun-valley-hydropower-development-co-ltd-ahpc-2026-01-01",
+      "source_sha256": "0e4f84aa58d04bc7fca28d59e09120f2ad309066d0b18086ba7bd0de9b3ba6c1",
+      "id": "AHPC",
+      "prior_date": "2026-01-01",
+      "next_date": "2026-01-04",
+      "prior_close": 273.9,
+      "bonus_percent": 5,
+      "next_prev_close": 260.86,
+      "next_close": 259.0
+    }
+  ],
+  "extra": 100,
+  "last_only": 96
+}

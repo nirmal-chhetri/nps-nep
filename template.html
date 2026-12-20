@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>NEPSE · Direction study</title>
+<style>
+@@CSS@@
+</style>
+</head>
+<body>
+<header><div class="wrap top"><div class="brand"><svg width="39" height="36" viewBox="0 0 40 36" fill="none" aria-hidden="true"><path d="M3 30V17l7-7v20Z" fill="#167868"/><path d="M14 30V16l7 6v8Z" fill="#49b199"/><path d="M25 30V17L32 8v22Z" fill="#167868"/><path d="m2 10 7-7 11 10L30 2" stroke="#152e3c" stroke-width="2.5"/></svg>NEPSE <span>Research Lab</span></div>
+<nav aria-label="Research sections"><a href="#profits">Profit test</a><a href="#results">Results</a><a href="#replay">Replay</a><a href="#data">Data audit</a><a href="#studies">Studies</a><a href="#methods">Methods</a></nav>
+<a class="button download" id="package" href="research-kit.zip" download><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>Research kit</a></div></header>
+<main class="wrap">
+<section id="profits" class="view" hidden><div class="intro"><div class="kicker">NEPSE · V5 research update</div></div><article id="profitReport">@@PROFIT@@</article></section>
+<section id="results" class="view">
+<div class="intro"><div class="kicker">Nepal Stock Exchange &nbsp; / &nbsp; Historical study 01</div>
+<h1>Does company history improve forecasts?</h1>
+<p class="lead">The result changed across periods. We found no consistent advantage for predicting an individual share’s next move.</p></div>
+<div class="bar"><div class="seg" id="windows" aria-label="Evaluation period"><button data-id="development">2019–20 <span>Development</span></button><button data-id="test">2021–22 <span>Main test</span></button><button data-id="external">2025–26 <span>Later check</span></button></div><button class="textlink" id="export">Export results ↓</button></div>
+<div id="stats" class="stats"></div>
+<div class="pair">
+<article class="panel">
+<div class="row"><h2>Probability scores</h2><span class="hint">Lower is better</span></div>
+<div class="toggles"><div class="seg small" id="metric"><button data-id="tri">Up / flat / down</button><button data-id="move">Up / down only</button></div></div>
+<div id="scores"></div>
+<div class="row"><label class="mini">Company model vs. <select id="comparator"><option value="shared">Market + sector</option><option value="frequency">Historical frequencies</option></select></label><label class="mini">Block <select id="block" aria-label="Bootstrap block length"><option value="5">5 days</option><option selected value="10">10 days</option><option value="20">20 days</option></select></label></div>
+<div id="forest"></div>
+<p id="interpret" class="note" aria-live="polite"></p>
+</article>
+<aside class="panel"><div class="row"><h2>Scored observations</h2><span class="hint" id="period"></span></div><div id="coverage"></div><div class="divider"></div><div id="quality"></div><a href="#data" class="textlink">Explore the source checks →</a></aside>
+</div>
+<article class="panel"><div class="row"><div><h2>Could the model tell which shares would rise?</h2><p class="hint">Exploratory comparison · Pairs of shares on the same date</p></div><a class="textlink" href="#replay">Replay the main test →</a></div>
+<div id="ranking"></div>
+<p class="note">For each date, compare each rising share with each falling share. A model earns a point when it assigns the rising share a higher chance of rising, and half a point for a tie. Flat outcomes are excluded and the up and down probabilities are rescaled. A model that ties every pair gets 50%. This measure is called AUC.</p>
+</article>
+<article class="panel"><div class="row"><div><h2>How closely did probabilities match outcomes?</h2><p class="hint">Company model · Observations grouped by predicted probability</p></div><label class="mini">Outcome <select id="outcome"><option value="2">Up</option><option value="1">Flat</option><option value="0">Down</option></select></label></div><div id="cal"></div></article>
+<article class="panel"><div class="row"><h2>Three-way accuracy</h2><span class="hint">Each date has equal weight</span></div><div id="hits"></div><p class="note">Accuracy counts the most probable class as the prediction. The Brier score above also assesses how much probability each outcome received. Neither measure tells you what you would earn.</p></article>
+</section>
+<section id="replay" class="view" hidden>
+<div class="intro"><div class="kicker">Historical replay &nbsp; / &nbsp; 2021–22 main test</div>
+<h1>One date, one forecast per share</h1>
+<p class="lead">Choose an archive date, inspect the model’s probabilities, then reveal the next recorded move. All examples are historical. The forecasts did not show a consistent advantage.</p></div>
+<article class="panel">
+<div class="row"><h2>Set up a paper exercise</h2><button id="clearReplay" class="textlink">Reset filters</button></div>
+<div class="settings">
+<label>Forecast after close<select id="origin"></select></label>
+<label>Sector<select id="industry"><option value="">All sectors</option></select></label>
+<label>Predicted move<select id="direction"><option value="">All directions</option><option value="2">Up</option><option value="1">Flat</option><option value="0">Down</option></select></label>
+<label>Symbol or company<input type="search" id="lookup" placeholder="Search this date"></label>
+<label>Paper budget in NPR<input id="budget" type="number" placeholder="No limit" min="0" step="1" max="1000000000000"></label>
+<label>Per company, % of budget<input id="cap" type="number" min="0" max="100" value="100" step="0.1"></label>
+<label>Extra cost allowance, %<input id="allowance" type="number" min="0" max="100" value="0" step="0.01"></label>
+<label>Daily volatility ceiling<select id="vol"><option value="">Any volatility</option><option value="100">1% or less</option><option value="200">2% or less</option><option value="300">3% or less</option><option value="500">5% or less</option></select></label>
+</div>
+<p class="note">Each company is tested separately for a hypothetical ten shares. The cost uses the historical close, rounded up to the next NPR 500 for ten shares, plus your allowance. This is an affordability screen. The rows do not form a combined portfolio. Inputs stay in this browser.</p>
+</article>
+<article class="panel"><div class="row"><div><h2 id="dayTitle"></h2><p id="dayInfo" class="hint" aria-live="polite"></p></div>
+<button class="button" id="showMove" aria-pressed="false">Reveal next moves</button></div>
+<div id="dayResult" aria-live="polite"></div><div id="dayTable"></div>
+<div class="row"><span id="range" class="hint"></span><div class="seg small"><button id="backDay">← Previous</button><button id="moreDay">Next →</button></div></div>
+<div class="divider"></div><p class="note">Probabilities come from the company model. The most likely class wins before rounding. Volatility is the standard deviation of 12 or more daily returns over the last 20 archive dates. Actual moves use the next archive close only if it was comparable. A changed price reference, invalid record or missing trade remains unscored.</p>
+<p class="note">The forecast uses the closing price after the session ended. Buying at that close may have been impossible. The example makes no assumptions about actual fees, taxes, lot rules, order execution or proceeds.</p>
+</article>
+</section>
+<section id="data" class="view" hidden>
+<div class="intro"><div class="kicker">Source verification &nbsp; / &nbsp; 04 archives</div><h1>Can the records agree?</h1>
+<p class="lead">The same company and date can tell different stories. These checks cover mixed instruments before filtering the study sample.</p></div>
+<div id="archives" class="panel"></div>
+<div class="pair">
+<article class="panel"><h2>Which closing price?</h2><div id="closecheck"></div></article>
+<article class="panel"><div class="row"><h2>Bonus share adjustments</h2><select id="event" aria-label="Historical bonus event"><option value="0">UPCL</option><option value="1">AHPC</option></select></div><div id="case"></div></article>
+</div>
+<article class="panel"><h2>Matching the same symbol and date</h2><div id="agreement"></div></article>
+<article class="panel"><div class="row"><div><h2>Company coverage</h2><p class="hint">Main test · 209 eligible symbols · 208 had at least one scorable outcome. NADEP had one eligible case and no comparable outcome.</p></div><button class="textlink" id="downloadcoverage">Export coverage ↓</button></div>
+<div class="filters"><input type="search" id="filter" aria-label="Search symbols and names" placeholder="Search by symbol or company"><select id="sector" aria-label="Filter by sector"><option value="">All sectors</option></select></div>
+<div id="companies"></div><div class="row"><span id="count" class="hint" aria-live="polite"></span><div class="seg small"><button id="prev">← Previous</button><button id="next">Next →</button></div></div>
+</article>
+</section>
+<section id="studies" class="view" hidden>
+<div class="intro"><div class="kicker">Evidence review &nbsp; / &nbsp; 11 papers</div><h1>What the papers measured</h1><p class="lead">A small price error can still put a forecast on the wrong side of yesterday’s close. Each entry separates the target from the authors’ evaluation.</p></div>
+<div class="pair">
+<article class="panel"><div class="kicker">Reproduction 01 &nbsp; / &nbsp; Index</div><h2>Malla et al. · 2026</h2><p>We reproduced the reported <b>65.15%</b> using the change between predicted returns. Using the sign of the predicted return gives <b>66.75%</b> on all 1,275 stored cases.</p><p>All 1,275 test rows use a rolling mean that includes the target return. Both scores contain future information. Performance without that information remains unknown.</p>
+<a class="textlink" target="_blank" rel="noreferrer" href="https://github.com/sahajrajmalla/nepse-xgboost-forecasting/blob/ea1c4add9d15ced071ee112f7f0d8f27eb2972ab/src/nepse_xgboost.py#L74-L106">Read the calculation ↗</a></article>
+<article class="panel"><div class="kicker">Reproduction 02 &nbsp; / &nbsp; Index</div><h2>Dahal et al. · 2024</h2><p>Assuming one unweighted 227-case test and ordinary rounding, the published TextBlob scores imply these counts.</p><div class="scroll"><table><thead><tr><th>Model</th><th>Rises found</th><th>Total correct</th></tr></thead><tbody><tr><td>Random forest</td><td>34 / 98</td><td>152 / 227</td></tr><tr><td>Logistic</td><td>28 / 98</td><td>151 / 227</td></tr></tbody></table></div><p>The difference was one correct case overall. The published table cannot identify which cases each model missed.</p></article>
+</div>
+<article class="panel"><div class="row"><h2>Source library</h2><button id="repl" class="textlink">Download replication log ↓</button></div>
+<div class="filters"><input type="search" id="query" placeholder="Search authors, topics or years" aria-label="Search research"><select id="scope" aria-label="Select research scope"><option value="">All studies</option><option value="share">Shares and mixed samples</option><option value="index">Indices only</option></select></div>
+<div id="papers"></div></article>
+</section>
+<section id="methods" class="view" hidden>
+<div class="intro"><div class="kicker">Methods &nbsp; / &nbsp; Reproducibility</div><h1>How the test works</h1><p class="lead">Every forecast has an origin date and an outcome date. Only earlier, resolved outcomes enter a training set.</p></div>
+<div class="pair"><article class="panel prose"><h2>Study design</h2>
+<h3>What counts as an observation?</h3><p>One eligible share, one date and the next date in the archive. The directory is static. We excluded known funds, debentures, preferred stock and unmapped names. Retrospective mapping can omit companies that later disappeared.</p>
+<h3>How are prices compared?</h3><p>We required positive prices, volume and transaction counts. We checked the daily range, reported price difference and reference price continuity. Days with a missing next trade or an unresolved reference break stay in the exclusion count. The official calendar remains unverified. For April 7, 2022, all 192 eligible cases had an invalid next record. This leaves 356 scored dates from 357 eligible dates in the main test.</p>
+<h3>What did the models know?</h3><p>The baseline counts historical outcomes. The market model uses same-day return, dispersion, rise and flat rates and group size across the sample and sector. The third model adds the company’s return, activity and trailing statistics. Both use regularized multinomial logistic regression.</p>
+<h3>What is being scored?</h3><p>For each class, subtract the observed outcome indicator from the predicted probability and square it. The sum is the three-class Brier loss. For nonflat cases, rescale the rise probability by the total probability of either move and use binary squared error. We average by date, then over time.</p>
+<h3>What makes a result credible?</h3><p>Lower loss than both controls on both checks, with positive lower confidence bounds and stable results across periods. The study failed this standard. Bootstrap intervals resample blocks of whole dates, preserving co-movement. Regime shifts and archive bias can still affect inference.</p></article>
+<aside class="panel prose"><h2>Audit trail</h2><div id="funnel"></div><h3>Later check</h3><p>We froze the procedures using records through June 2022. No observations from the later file entered training. A separate August 2025 warmup allowed the rolling summaries to restart. Matching the old directory by ticker leaves identity changes unresolved.</p>
+<h3>What remains open?</h3><p>Original publication times, corrections, historic membership and corporate actions require corroboration from a reliable exchange archive. Actual returns after costs and individual suitability were outside the test.</p>
+<h3>Method references</h3><div class="refs"><a href="https://otexts.com/fpp3/toolbox.html#sec-tscv" target="_blank" rel="noreferrer">Time series cross-validation ↗</a><a href="https://doi.org/10.1198/016214506000001437" target="_blank" rel="noreferrer">Gneiting & Raftery on probability scoring ↗</a><a href="https://doi.org/10.1214/aos/1176347265" target="_blank" rel="noreferrer">Künsch on block resampling ↗</a></div>
+<button id="protocol" class="textlink">Download study protocol ↓</button></aside></div>
+<article class="panel"><h2>Training cutoffs</h2><div id="folds"></div></article></section>
+<footer><span>NEPSE Research Lab &nbsp; / &nbsp; Historical evidence only</span><span>Research pilot 01 &nbsp; · &nbsp; No live prices or purchase signals</span></footer>
+</main>
+<script id="payload" type="application/json">@@JSON@@</script>
+<script>
+@@JS@@
+</script>
+</body></html>

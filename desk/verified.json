@@ -1,0 +1,206 @@
+{
+  "asof": "2026-12-16",
+  "revision": "1a11e5ee2f43eff4508de1fdc439b75a07dd32aa",
+  "snapshot_sha256": "2907e03a47e960ed10f3bfa8c7b71c5bc27785883a59432b6c7cbb11885055cb",
+  "engine_sha256": "3e3695459959c380b03e31f66b69b5c0597dd641e66f5f4e685eb72e14d929a4",
+  "source_hashes": [
+    "80d7e5a5aba6271bdde131f81b070763f77cf22b47f3e28dbc0c91792e4ec20f",
+    "1fa58b355d3cc5b5979a0081ee73fd05fea1dcc813752f8ce6a6f7f0a2aab025",
+    "f762dcd14988f66a0df91c09216af9d91f33b2693138b3d8de58ef0480b99008"
+  ],
+  "synthetic_history": {
+    "emptyBlocked": true,
+    "olderBlocked": true,
+    "gapBlocked": true,
+    "discrepancyBlocked": true
+  },
+  "tick_inputs_accepted": {
+    "current": true,
+    "oldFiveHours": false,
+    "oldCalendarYear": false,
+    "earlierDate": false,
+    "noOffset": false,
+    "futureSevenSeconds": false,
+    "duplicate": false,
+    "invalidPrice": false
+  },
+  "symbols": 285,
+  "dates": 6753,
+  "historical_bars": 94573,
+  "other_source_matches": {
+    "date": 278,
+    "ltp": 278,
+    "high": 278,
+    "low": 278,
+    "volume": 278,
+    "turnover": 278,
+    "percent_change": 278
+  },
+  "screen": {
+    "Below 50-day average": 168,
+    "Trend screen": 37,
+    "Thin turnover": 17,
+    "Short or broken history": 42,
+    "Older close": 7,
+    "20-day average lags": 3,
+    "Nonpositive momentum": 11
+  },
+  "stale": {
+    "BNL": "2026-12-15",
+    "CFL": "2011-07-03",
+    "CMB": "2019-05-21",
+    "KRBL": "2024-12-24",
+    "NLO": "2026-09-30",
+    "UNL": "2026-12-15",
+    "WNLB": "2026-09-03"
+  },
+  "examples": {
+    "ADBL": {
+      "start": "2026-04-30",
+      "preceding": "2026-04-29",
+      "preceding_record": {
+        "published_date": "2026-04-29",
+        "open": "311.8",
+        "high": "311.0",
+        "low": "307.2",
+        "close": "308.7",
+        "per_change": "-0.99",
+        "traded_quantity": "18742.0",
+        "traded_amount": "5789150.4",
+        "status": "A"
+      },
+      "first_record": {
+        "published_date": "2026-04-30",
+        "open": "317.8",
+        "high": "317.8",
+        "low": "305.1",
+        "close": "309.5",
+        "per_change": "0.26",
+        "traded_quantity": "20081.0",
+        "traded_amount": "6186700.6",
+        "status": "A"
+      },
+      "latest": {
+        "published_date": "2026-12-16",
+        "open": "355",
+        "high": "361",
+        "low": "355",
+        "close": "359",
+        "per_change": "0.56",
+        "traded_quantity": "198124",
+        "traded_amount": "71205040.5",
+        "status": "A"
+      },
+      "indicators": {
+        "n": 147.0,
+        "s20": 352.545,
+        "s50": 336.088,
+        "s200": null,
+        "rsi": 61.779134877454595,
+        "atr": 8.297714981839366,
+        "macd": 7.3434022186975545,
+        "sig": 8.034503114061211,
+        "upper": 373.4433707498934,
+        "lower": 331.6466292501066,
+        "mom": 7.517220724767895,
+        "adv": 80084238.165,
+        "ratio": 0.9176995905360087,
+        "perf": 9.285567994343712,
+        "floor": 325.0,
+        "roof": 368.5
+      }
+    },
+    "NABIL": {
+      "start": "2026-09-30",
+      "preceding": "2026-09-29",
+      "preceding_record": {
+        "published_date": "2026-09-29",
+        "open": "567",
+        "high": "568",
+        "low": "563",
+        "close": "566",
+        "per_change": "-0.18",
+        "traded_quantity": "124425",
+        "traded_amount": "70423999.2",
+        "status": "A"
+      },
+      "first_record": {
+        "published_date": "2026-09-30",
+        "open": "538",
+        "high": "538.9",
+        "low": "529",
+        "close": "530.7",
+        "per_change": "-1.55",
+        "traded_quantity": "96214",
+        "traded_amount": "51134700.8",
+        "status": "A"
+      },
+      "latest": {
+        "published_date": "2026-12-16",
+        "open": "555",
+        "high": "555",
+        "low": "549",
+        "close": "552",
+        "per_change": "0.38",
+        "traded_quantity": "26851",
+        "traded_amount": "14809657.5",
+        "status": "A"
+      },
+      "indicators": {
+        "n": 46.0,
+        "s20": 553.19,
+        "s50": null,
+        "s200": null,
+        "rsi": 53.34785147098548,
+        "atr": 10.433039046045332,
+        "macd": 1.7136071314932373,
+        "sig": 2.779970231609094,
+        "upper": 559.3061752754479,
+        "lower": 547.0738247245521,
+        "mom": 0.36363636363636365,
+        "adv": 25980765.72,
+        "ratio": 0.5636017111024353,
+        "perf": 2.1319836332121813,
+        "floor": 523.0,
+        "roof": 573.0
+      }
+    }
+  },
+  "chart_study_mismatches": [
+    {
+      "day": "2026-05-06",
+      "chart_eligible": 147,
+      "chart_passed": 5,
+      "study_eligible": 229,
+      "study_passed": 7
+    },
+    {
+      "day": "2026-05-20",
+      "chart_eligible": 150,
+      "chart_passed": 1,
+      "study_eligible": 235,
+      "study_passed": 3
+    },
+    {
+      "day": "2026-06-05",
+      "chart_eligible": 153,
+      "chart_passed": 12,
+      "study_eligible": 238,
+      "study_passed": 22
+    },
+    {
+      "day": "2026-06-19",
+      "chart_eligible": 154,
+      "chart_passed": 15,
+      "study_eligible": 240,
+      "study_passed": 24
+    },
+    {
+      "day": "2026-07-03",
+      "chart_eligible": 157,
+      "chart_passed": 3,
+      "study_eligible": 245,
+      "study_passed": 5
+    }
+  ]
+}
