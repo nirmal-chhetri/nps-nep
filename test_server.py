@@ -31,6 +31,7 @@ class ServerTests(TestCase):
             snap=Path(folder)/'market.json'
             model=Path(folder)/'out.json'
             snap.write_bytes(b'first');model.write_bytes(b'saved')
+            (Path(folder)/'v6context.json').write_bytes(b'context')
             data={'end':'2099-01-01','audit':{'matched':277,'quoted':278}}
             def fail(*args,**kw):
                 model.write_bytes(b'partial')

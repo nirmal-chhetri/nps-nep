@@ -1,4 +1,22 @@
 <section id="planPage" hidden>
+<div class="row planTop"><div class="toggle" id="versionChoice"><button id="currentSix" aria-pressed="true">V6 · 20 sessions</button><button id="legacyFive" aria-pressed="false">V5 · Other periods</button></div><span class="muted" id="sixDate"></span></div>
+<div id="sixPanel">
+<article class="planForm">
+<form id="sixForm">
+<div><div class="eyebrow">NEPSE · Paper only</div><h1>What fits my budget?</h1></div>
+<label>Practice cash · NPR<input type="number" id="sixCash" min="1" max="100000000" value="100000" required></label>
+<label>Keep in cash · NPR<input type="number" id="sixReserve" min="0" value="20000" required></label>
+<label>Loss allowance<select id="sixRisk"><option value=".03">3% · Cautious</option><option value=".05" selected>5% · Moderate</option><option value=".10">10% · Higher</option></select></label>
+<button class="primary">Check budget</button></form>
+<p role="status" id="sixStatus"></p></article>
+<div id="sixResults">
+<article id="sixAnswer" aria-live="polite"></article>
+<article><div class="row"><h2>Compare 100-share trades</h2><div class="controls"><input id="sixSearch" type="search" placeholder="Search company" aria-label="Find a company in V6"><button id="sixCsv" class="quiet">Export CSV ↓</button></div></div>
+<p class="muted" id="sixCount"></p><div id="sixRows"></div><button class="quiet" id="sixMore">Show more ↓</button></article>
+<details class="sheet" id="sixAudit"><summary>How well has it worked?</summary><div id="sixEvidence"></div></details>
+</div>
+<details class="sheet" id="futurePlan"><summary>Where can NEPSE Desk go?</summary>@@ROADMAP@@</details>
+</div><div id="fivePanel" hidden>
 <div class="row planTop"><div><div class="eyebrow">V5 · Paper investing</div><h1>Portfolio planner</h1></div><span id="planDate" class="muted"></span></div>
 <article class="planForm">
 <form id="planForm">
@@ -16,5 +34,5 @@
 <p id="compareNote"></p><div id="planTable"></div><div class="row"><span id="planCount" class="muted"></span><div class="controls"><button class="quiet" id="savePlan">Save CSV ↓</button><button id="morePlan" class="sub">Show more</button></div></div>
 </article>
 <details class="sheet"><summary>Expert analysis &amp; validation</summary><div id="planScience"></div></details></div>
-</section>
+</div></section>
 <dialog id="detailPlan"><div class="row"><h2 id="detailName"></h2><button data-close class="cross" aria-label="Close">×</button></div><div id="detailValues"></div><button id="toChart" class="primary full">Inspect daily chart →</button></dialog>
