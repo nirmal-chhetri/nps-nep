@@ -1,0 +1,13 @@
+# Sector and risk comparison
+
+Design recorded before fitting this challenger. This is exploratory. The earlier Desk studies have already used this history. Keep the existing forecasts in place and label the new estimates separately.
+
+- Compare the top tenth by predicted net return with V6, the full eligible group, prior-day losers, sector momentum and 20-day winners. Primary quantity is the date-paired excess mean net return against V6. Use the same 100-share open-to-open cost, stress and eligibility assumptions. Choose names first. Measure missing exits, sensitivity to missing positions, non-overlapping cohorts and drawdowns. Require positive stressed results and an advantage over the controls before considering any change to practice rules.
+- Fit a regularized estimate of relative net performance within each date. Anchor the market component at zero gross drift less estimated costs and positive-gain tax drag. Use sector and stock ranks, volume, chart pressure, trailing market trend and volatility. Compare a reduced model without sector or regime terms.
+- Fit a dedicated next-close rise classifier. Treat flat outcomes as non-rises. Compare precision and recall within a fixed top fifth selected before checking future prices. Score binary Brier loss for all resolved forecasts. Use simple reversal and a historical frequency control throughout and the current Desk probabilities on their saved 100-date window. Compare the same model at the existing label rule's daily number of rise calls. Keep the original three-class probabilities intact.
+- Forecast the next 20 sessions' root mean square daily index log return from trailing 5, 20 and 60-session values. Compare mean absolute error and root mean square error with persistence of the 20-session value. Split stock results by current index trend and volatility.
+- Use the pinned 2017–2026 history. Fit each January from 2023 on outcomes strictly before the cutoff. Reserve 2026 for a separately reported final period. Evaluate all models once with fixed specifications. Use paired date-block intervals and keep post-selection limitations visible. A final fit may use completed outcomes through the pinned snapshot for subsequent forecasts only.
+
+## Exploratory extension after reviewing the first results
+
+The standalone rise model fell short of the chart model on the recent window. Test one regularized recalibration of the chart model using out-of-fold probabilities from the 2019–25 year-end windows and prior-close market and stock context. Check 2022–25 with expanding annual fits and then the already inspected 2026 window. Report the original top fifth and matching daily call budgets. Keep the existing probabilities as default.

@@ -15,6 +15,10 @@ A session is one date in the NEPSE index calendar. Counts below start again afte
 | Directional indicators (+DI and −DI) | 15 | Directional movement relative to the share’s trading range, smoothed over 14 changes. Defined below. |
 | Average Directional Index (ADX) | 28 | Smoothed imbalance between +DI and −DI. A large value can occur during either a rise or a decline. |
 | Rolling volume-weighted price | 20 | Sum of each day’s typical price times traded quantity, divided by total quantity. Typical price is (high + low + close) / 3. This is an approximation from daily bars. Exact intraday VWAP would require transaction-level records. |
+| Chaikin money flow (CMF) | 20 | Volume-weighted mean of (2 × close − high − low) / (high − low). Single-price bars contribute zero to the numerator. A positive value means closes tended toward the high on volume-weighted days. |
+| Volume trend | 20 | Mean shares traded in the last five sessions divided by the prior fifteen-session mean. |
+| Signed volume share | 21 | Change in OBV across 20 changes divided by volume during those changes. The chart shows a percentage. |
+| True range ratio | 21 | The five-session average true range divided by its 20-session average. Above one means the recent trading ranges expanded. |
 | Current drawdown | 20 | Percentage difference between the current close and the highest close over the last 20 sessions. A value of −4 means 4% below that peak. This is distinct from the maximum loss anywhere in the window. |
 | Prior range and relative volume | 21 | Highest high and lowest low in the previous 20 bars. Current volume divided by mean volume in those same prior bars. A ratio of 1.5 means 50% more volume than that average. |
 | Relative return | 21 | Percentage change in the share-to-NEPSE price ratio across 20 intervals. This differs from subtracting two percentage changes. |
@@ -35,6 +39,10 @@ A restart occurs when the input marks a break, the session number skips, or a ba
 All rolling calculations, OBV and comparisons with earlier extrema restart together. An absent index close removes the three market comparisons until 21 consecutive paired closes are available. Other share measurements continue. An undefined ratio or insufficient history produces an empty reading. If the index return has no variation, beta and correlation are undefined. If only the share has constant returns, beta is zero and correlation is undefined.
 
 ## Interface and verification
+
+Expert view draws both sides of the 20-day channel from each bar's prior high and low. Use the arrow keys or pointer to compare a close against the range known before that session. The readout reports distance outside the channel, trading volume relative to the same 20 bars, and CMF. The lower chart can also show relative volume, CMF or 20-session return versus NEPSE. The export includes the channel and all four new measurements.
+
+The Python predictors and browser share a numerical fixture. A flat stochastic window gives the predictor a neutral midpoint. A flat true range gives it a neutral ratio of one. The browser leaves both undefined values blank. The model uses the log of the volume trend and the unscaled signed volume fraction.
 
 `Technical.analyze(x, tape)` reads only `x.bars` and `tape.index`. The result contains `series`, aligned one-to-one with the input bars, and `summary`, which is the last point or null. Each point has its absolute session ID `day`, contiguous count `n`, `broken`, `quality`, and the values named in `technical.js`. A pivot records the original day and its later confirmation day. Price and RSI changes compare the current extremum with the last confirmed extremum of the same kind. RSI comes from the source bar and requires 14 previous changes. No historical point is edited on confirmation.
 

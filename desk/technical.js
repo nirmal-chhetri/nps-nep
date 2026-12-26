@@ -12,7 +12,8 @@ const Technical = (() => {
     adx: null, plusDI: null, minusDI: null, k: null, d: null, obv: null,
     vwap20: null, rs20: null, vol20: null, drawdown20: null,
     beta20: null, corr20: null, gap: null, volumeRatio: null,
-    high20: null, low20: null, pivots: []
+    high20: null, low20: null, cmf20: null, signedVolume20: null,
+    volumeTrend: null, rangeRatio: null, pivots: []
   });
 
   // Seed smoothed movement and true range from 14 complete changes.
@@ -49,25 +50,37 @@ const Technical = (() => {
         z.d = (z.k + series[i-1].k + series[i-2].k) / 3;
     }
     if (z.n < 20) return;
-    let peak = b.c, pv = 0, volume = 0;
+    let peak = b.c, pv = 0, volume = 0, flow = 0, recentVolume = 0;
     for (let j = i - 19; j <= i; ++j) {
       const r = rows[j];
       peak = Math.max(peak, r.c);
       volume += r.v;
+      if (j > i - 5) recentVolume += r.v;
+      if (r.h > r.l) flow += r.v * (2 * r.c - r.h - r.l) / (r.h - r.l);
       pv += ((r.h + r.l + r.c) / 3) * r.v;
     }
-    if (volume > 0) z.vwap20 = pv / volume;
+    if (volume > 0) {
+      z.vwap20 = pv / volume;
+      z.cmf20 = flow / volume;
+    }
+    if (volume > recentVolume) z.volumeTrend = 3 * recentVolume / (volume - recentVolume);
     z.drawdown20 = 100 * (b.c / peak - 1);
     if (z.n < 21) return;
-    let priorVolume = 0, high = -Infinity, low = Infinity;
+    let priorVolume = 0, high = -Infinity, low = Infinity, range = 0, recentRange = 0;
     for (let j = i - 20; j < i; ++j) {
       priorVolume += rows[j].v;
       high = Math.max(high, rows[j].h);
       low = Math.min(low, rows[j].l);
+      const next = rows[j+1];
+      const tr = Math.max(next.h, rows[j].c) - Math.min(next.l, rows[j].c);
+      range += tr;
+      if (j >= i - 5) recentRange += tr;
     }
     z.high20 = high;
     z.low20 = low;
     if (priorVolume > 0) z.volumeRatio = b.v / (priorVolume / 20);
+    if (volume > 0) z.signedVolume20 = (z.obv - series[i-20].obv) / volume;
+    if (range > 0) z.rangeRatio = 4 * recentRange / range;
   }
 
   function risk(z, rows, index, i) {
@@ -113,7 +126,7 @@ const Technical = (() => {
         kind: field === 'h' ? 'high' : 'low',
         day: mid.day, confirmed: z.day, value: mid[field], rsi,
         priorDay: old ? old.day : null,
-        priceChangePct: old ? 100 * (mid[field] / old[field] - 1) : null,
+        priceChangePct: old ? 100 * (mid[field] / old.value - 1) : null,
         rsiChange: old && finite(rsi) && finite(old.rsi) ? rsi - old.rsi : null
       });
       state[field] = { day: mid.day, value: mid[field], rsi };

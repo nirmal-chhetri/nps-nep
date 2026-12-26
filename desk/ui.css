@@ -48,6 +48,15 @@ h1,h2,h3,p{margin:0}h1{font-size:27px;letter-spacing:-.85px;line-height:1.21;mar
 #sixForm button{height:43px}#sixForm label{min-width:0}
 #sixStatus:empty{display:none}#sixStatus{color:var(--gold);margin:12px 0 0}
 #sixAnswer{border-left:4px solid var(--teal)}
+#sixMarket{background:var(--wash);padding:12px 15px;border-radius:9px;margin:14px 0 17px}
+#sixMarket .row{justify-content:space-between}
+#sixFilters{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:14px}
+#sixFilters label{font-size:13px;color:var(--muted);min-width:0}
+#sixFilters select,#sixFilters input{display:block;color:var(--ink);width:100%;min-width:0;margin-top:5px}
+#sixMethod{margin:15px 0 6px;max-width:94ch;font-size:14px}
+#sixFifthLabel:not([hidden]){display:flex;gap:8px;align-items:center;font-size:14px;margin:10px 0;color:var(--teal);cursor:pointer}
+#sixFifth{width:16px;height:16px;accent-color:var(--teal)}
+@media(max-width:700px){#sixFilters{grid-template-columns:1fr 1fr;gap:9px}#sixFilters label:first-child{grid-column:1/-1}#sixFilters select,#sixFilters input{font-size:13px;padding:8px}}
 #sixPanel .row{flex-wrap:wrap;gap:12px}#sixPanel h3{margin:18px 0 10px}
 #sixPanel .scroll{margin:12px 0}#sixRows td{padding:11px 8px;font-size:13px}
 #sixRows .tickerLink{font-weight:650}#sixEvidence p,#sixAnswer p{margin:12px 0 0}
@@ -55,4 +64,10 @@ h1,h2,h3,p{margin:0}h1{font-size:27px;letter-spacing:-.85px;line-height:1.21;mar
 @media(max-width:1020px){#sixForm{grid-template-columns:repeat(2,minmax(0,1fr))}#sixForm>div{grid-column:1/-1}.planTop{flex-wrap:wrap;gap:10px}}
 @media(max-width:620px){#sixSearch{width:100%}#sixPanel .controls{width:100%;flex-wrap:wrap}#sixForm{gap:10px}#sixForm button{font-size:12px;padding:4px}#versionChoice button{font-size:12px;padding:7px}#sixForm h1{font-size:21px}#sixPanel .balance{font-size:16px}#sixRows td:first-child,#sixRows th:first-child{position:sticky;left:0;background:white}}
 #futurePlan h2{margin:16px 0 8px}#futurePlan p{margin:10px 0;max-width:90ch}
+#rangeReadout{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font-size:12px;color:var(--muted);margin-top:9px}
+#rangeReadout b{font-weight:600}
+#rangeReadout b:not(.up,.down){color:var(--ink)}
+#rangeReadout[hidden]{display:none}
+#outlooks button{white-space:nowrap}
+@media(max-width:370px){#outlooks button{font-size:10px;padding-inline:1px}}
 #futurePlan table{min-width:690px;white-space:normal}#futurePlan td{min-width:145px;white-space:normal;text-align:left;vertical-align:top}#futurePlan th{text-align:left}

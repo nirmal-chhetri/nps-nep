@@ -1,0 +1,565 @@
+{
+  "revision": "0430bf42ea16e0cfb3b4011a06518963fc80ce5b",
+  "archive_sha256": "a506373bc50e5112e3452693d19b1b3b3f5e041ed9e832d80a02d8ba1db03e93",
+  "inputs": [
+    "market_mean",
+    "market_sd",
+    "market_up",
+    "market_flat",
+    "market_count",
+    "sector_mean",
+    "sector_sd",
+    "sector_up",
+    "sector_flat",
+    "sector_count",
+    "index1",
+    "index5",
+    "index20",
+    "index_vol20",
+    "ret",
+    "mom3",
+    "mom5",
+    "mom10",
+    "mom20",
+    "reversal",
+    "avg5",
+    "avg20",
+    "vol5",
+    "vol20",
+    "downside",
+    "strength14",
+    "atr14",
+    "position20",
+    "flat20",
+    "gap",
+    "body",
+    "location",
+    "relative_volume",
+    "relative_turnover",
+    "turnover",
+    "relative_index",
+    "relative_sector",
+    "cross_section",
+    "prior_volume",
+    "cmf",
+    "vwap_gap",
+    "signed_volume",
+    "volume_trend",
+    "drawdown",
+    "range_ratio",
+    "stochastic",
+    "gap_z",
+    "intra_z",
+    "return_z",
+    "prev_return",
+    "prev_loc",
+    "rel_loc",
+    "close_pressure",
+    "loc_5",
+    "avg_gap",
+    "max_ret",
+    "min_ret",
+    "trend",
+    "max_v",
+    "close_vwap",
+    "price",
+    "excess",
+    "residual",
+    "share_range",
+    "closing_move"
+  ],
+  "windows": [
+    {
+      "start": "2019-08-01",
+      "end": "2019-12-31",
+      "dates": 100,
+      "scored": 7275,
+      "issued": 7379,
+      "scores": {
+        "frequency_brier": 0.6100916250762617,
+        "frequency_move": 0.2472106717183092,
+        "frequency_accuracy": 0.47737511897744606,
+        "frequency_logloss": 1.0034205263325624,
+        "previous_brier": 0.603985376653105,
+        "previous_move": 0.2461852166833981,
+        "previous_accuracy": 0.4791251118093534,
+        "previous_logloss": 0.9893245081692157,
+        "experimental_brier": 0.6009651831872351,
+        "experimental_move": 0.24579853352863218,
+        "experimental_accuracy": 0.4770215181632254,
+        "experimental_logloss": 0.9813169023199652
+      },
+      "folds": [
+        {
+          "origin": "2019-07-31",
+          "last_origin": "2019-08-27",
+          "trained_through": "2019-07-31",
+          "training": 13918,
+          "training_dates": 239,
+          "issued": 1719,
+          "scored": 1701
+        },
+        {
+          "origin": "2019-08-28",
+          "last_origin": "2019-09-24",
+          "trained_through": "2019-08-28",
+          "training": 15619,
+          "training_dates": 259,
+          "issued": 1639,
+          "scored": 1612
+        },
+        {
+          "origin": "2019-09-25",
+          "last_origin": "2019-11-04",
+          "trained_through": "2019-09-25",
+          "training": 17231,
+          "training_dates": 279,
+          "issued": 1142,
+          "scored": 1102
+        },
+        {
+          "origin": "2019-11-05",
+          "last_origin": "2019-12-02",
+          "trained_through": "2019-11-05",
+          "training": 18333,
+          "training_dates": 299,
+          "issued": 1161,
+          "scored": 1152
+        },
+        {
+          "origin": "2019-12-03",
+          "last_origin": "2019-12-30",
+          "trained_through": "2019-12-03",
+          "training": 19485,
+          "training_dates": 319,
+          "issued": 1718,
+          "scored": 1708
+        }
+      ]
+    },
+    {
+      "start": "2020-08-05",
+      "end": "2020-12-31",
+      "dates": 100,
+      "scored": 11377,
+      "issued": 11435,
+      "scores": {
+        "frequency_brier": 0.578775858297394,
+        "frequency_move": 0.25098756477172196,
+        "frequency_accuracy": 0.4444399938831126,
+        "frequency_logloss": 0.9351796163246044,
+        "previous_brier": 0.5769686504659217,
+        "previous_move": 0.25258570056655044,
+        "previous_accuracy": 0.501524109089259,
+        "previous_logloss": 0.922395098426144,
+        "experimental_brier": 0.5740984486453649,
+        "experimental_move": 0.25140956507423756,
+        "experimental_accuracy": 0.513322351844399,
+        "experimental_logloss": 0.9148901638921402
+      },
+      "folds": [
+        {
+          "origin": "2020-08-03",
+          "last_origin": "2020-08-31",
+          "trained_through": "2020-08-03",
+          "training": 17800,
+          "training_dates": 239,
+          "issued": 1850,
+          "scored": 1845
+        },
+        {
+          "origin": "2020-09-02",
+          "last_origin": "2020-09-29",
+          "trained_through": "2020-09-02",
+          "training": 19645,
+          "training_dates": 259,
+          "issued": 2418,
+          "scored": 2415
+        },
+        {
+          "origin": "2020-09-30",
+          "last_origin": "2020-11-01",
+          "trained_through": "2020-09-30",
+          "training": 22060,
+          "training_dates": 279,
+          "issued": 2441,
+          "scored": 2431
+        },
+        {
+          "origin": "2020-11-02",
+          "last_origin": "2020-12-02",
+          "trained_through": "2020-11-02",
+          "training": 24491,
+          "training_dates": 299,
+          "issued": 2329,
+          "scored": 2321
+        },
+        {
+          "origin": "2020-12-03",
+          "last_origin": "2020-12-30",
+          "trained_through": "2020-12-03",
+          "training": 26812,
+          "training_dates": 319,
+          "issued": 2397,
+          "scored": 2365
+        }
+      ]
+    },
+    {
+      "start": "2021-07-27",
+      "end": "2021-12-29",
+      "dates": 100,
+      "scored": 13437,
+      "issued": 13500,
+      "scores": {
+        "frequency_brier": 0.5213771074176529,
+        "frequency_move": 0.2496554598932536,
+        "frequency_accuracy": 0.48489283835178265,
+        "frequency_logloss": 0.7972965729365376,
+        "previous_brier": 0.5038738921133499,
+        "previous_move": 0.2422775738172997,
+        "previous_accuracy": 0.5681260755702556,
+        "previous_logloss": 0.7642601734040285,
+        "experimental_brier": 0.5028559293107684,
+        "experimental_move": 0.24175561669794876,
+        "experimental_accuracy": 0.5782659923643463,
+        "experimental_logloss": 0.7614480886268921
+      },
+      "folds": [
+        {
+          "origin": "2021-07-26",
+          "last_origin": "2021-08-24",
+          "trained_through": "2021-07-26",
+          "training": 28322,
+          "training_dates": 239,
+          "issued": 2757,
+          "scored": 2752
+        },
+        {
+          "origin": "2021-08-25",
+          "last_origin": "2021-09-23",
+          "trained_through": "2021-08-25",
+          "training": 31074,
+          "training_dates": 259,
+          "issued": 2801,
+          "scored": 2796
+        },
+        {
+          "origin": "2021-09-26",
+          "last_origin": "2021-10-27",
+          "trained_through": "2021-09-26",
+          "training": 33870,
+          "training_dates": 279,
+          "issued": 2742,
+          "scored": 2731
+        },
+        {
+          "origin": "2021-10-28",
+          "last_origin": "2021-11-29",
+          "trained_through": "2021-10-28",
+          "training": 36601,
+          "training_dates": 299,
+          "issued": 2659,
+          "scored": 2648
+        },
+        {
+          "origin": "2021-11-30",
+          "last_origin": "2021-12-28",
+          "trained_through": "2021-11-30",
+          "training": 39249,
+          "training_dates": 319,
+          "issued": 2541,
+          "scored": 2510
+        }
+      ]
+    },
+    {
+      "start": "2022-07-27",
+      "end": "2022-12-29",
+      "dates": 100,
+      "scored": 15778,
+      "issued": 15827,
+      "scores": {
+        "frequency_brier": 0.5248340403971679,
+        "frequency_move": 0.24683010641620964,
+        "frequency_accuracy": 0.542507057011603,
+        "frequency_logloss": 0.8078510292095398,
+        "previous_brier": 0.5395868335257281,
+        "previous_move": 0.2546795104366688,
+        "previous_accuracy": 0.5506991998992254,
+        "previous_logloss": 0.8274770775383296,
+        "experimental_brier": 0.5410129104086066,
+        "experimental_move": 0.255436421279885,
+        "experimental_accuracy": 0.5514999342703176,
+        "experimental_logloss": 0.8293549055886987
+      },
+      "folds": [
+        {
+          "origin": "2022-07-26",
+          "last_origin": "2022-08-18",
+          "trained_through": "2022-07-26",
+          "training": 33291,
+          "training_dates": 239,
+          "issued": 3109,
+          "scored": 3105
+        },
+        {
+          "origin": "2022-08-21",
+          "last_origin": "2022-09-13",
+          "trained_through": "2022-08-21",
+          "training": 36396,
+          "training_dates": 259,
+          "issued": 3166,
+          "scored": 3162
+        },
+        {
+          "origin": "2022-09-14",
+          "last_origin": "2022-10-20",
+          "trained_through": "2022-09-14",
+          "training": 39558,
+          "training_dates": 279,
+          "issued": 3239,
+          "scored": 3228
+        },
+        {
+          "origin": "2022-10-23",
+          "last_origin": "2022-11-28",
+          "trained_through": "2022-10-23",
+          "training": 42786,
+          "training_dates": 299,
+          "issued": 3174,
+          "scored": 3167
+        },
+        {
+          "origin": "2022-11-29",
+          "last_origin": "2022-12-28",
+          "trained_through": "2022-11-29",
+          "training": 45953,
+          "training_dates": 319,
+          "issued": 3139,
+          "scored": 3116
+        }
+      ]
+    },
+    {
+      "start": "2023-07-17",
+      "end": "2023-12-28",
+      "dates": 100,
+      "scored": 20408,
+      "issued": 20466,
+      "scores": {
+        "frequency_brier": 0.5229165857513519,
+        "frequency_move": 0.2467654021391917,
+        "frequency_accuracy": 0.5431266645368837,
+        "frequency_logloss": 0.802102378159587,
+        "previous_brier": 0.5125438124838297,
+        "previous_move": 0.24146718076851426,
+        "previous_accuracy": 0.5641722938773119,
+        "previous_logloss": 0.7899763452848019,
+        "experimental_brier": 0.5107426068778718,
+        "experimental_move": 0.24051573245497676,
+        "experimental_accuracy": 0.5627460453074208,
+        "experimental_logloss": 0.7881248800699843
+      },
+      "folds": [
+        {
+          "origin": "2023-07-16",
+          "last_origin": "2023-08-10",
+          "trained_through": "2023-07-16",
+          "training": 39320,
+          "training_dates": 239,
+          "issued": 3931,
+          "scored": 3924
+        },
+        {
+          "origin": "2023-08-13",
+          "last_origin": "2023-09-11",
+          "trained_through": "2023-08-13",
+          "training": 43244,
+          "training_dates": 259,
+          "issued": 4010,
+          "scored": 4005
+        },
+        {
+          "origin": "2023-09-12",
+          "last_origin": "2023-10-12",
+          "trained_through": "2023-09-12",
+          "training": 47249,
+          "training_dates": 279,
+          "issued": 4169,
+          "scored": 4158
+        },
+        {
+          "origin": "2023-10-16",
+          "last_origin": "2023-11-27",
+          "trained_through": "2023-10-16",
+          "training": 51407,
+          "training_dates": 299,
+          "issued": 4170,
+          "scored": 4159
+        },
+        {
+          "origin": "2023-11-28",
+          "last_origin": "2023-12-27",
+          "trained_through": "2023-11-28",
+          "training": 55566,
+          "training_dates": 319,
+          "issued": 4186,
+          "scored": 4162
+        }
+      ]
+    },
+    {
+      "start": "2024-07-21",
+      "end": "2024-12-31",
+      "dates": 100,
+      "scored": 23100,
+      "issued": 23159,
+      "scores": {
+        "frequency_brier": 0.5160415825509941,
+        "frequency_move": 0.24899517560179307,
+        "frequency_accuracy": 0.5299769959081471,
+        "frequency_logloss": 0.7730412874165673,
+        "previous_brier": 0.5283492908430791,
+        "previous_move": 0.2554872554037237,
+        "previous_accuracy": 0.5211169078836371,
+        "previous_logloss": 0.7839079403396451,
+        "experimental_brier": 0.5281628848923525,
+        "experimental_move": 0.2553690159745297,
+        "experimental_accuracy": 0.5293339124007805,
+        "experimental_logloss": 0.7836401325922373
+      },
+      "folds": [
+        {
+          "origin": "2024-07-18",
+          "last_origin": "2024-08-15",
+          "trained_through": "2024-07-18",
+          "training": 51086,
+          "training_dates": 239,
+          "issued": 4720,
+          "scored": 4717
+        },
+        {
+          "origin": "2024-08-18",
+          "last_origin": "2024-09-18",
+          "trained_through": "2024-08-18",
+          "training": 55803,
+          "training_dates": 259,
+          "issued": 4705,
+          "scored": 4702
+        },
+        {
+          "origin": "2024-09-22",
+          "last_origin": "2024-10-23",
+          "trained_through": "2024-09-22",
+          "training": 60505,
+          "training_dates": 279,
+          "issued": 4644,
+          "scored": 4630
+        },
+        {
+          "origin": "2024-10-24",
+          "last_origin": "2024-11-27",
+          "trained_through": "2024-10-24",
+          "training": 65135,
+          "training_dates": 299,
+          "issued": 4568,
+          "scored": 4556
+        },
+        {
+          "origin": "2024-11-28",
+          "last_origin": "2024-12-29",
+          "trained_through": "2024-11-28",
+          "training": 69691,
+          "training_dates": 319,
+          "issued": 4522,
+          "scored": 4495
+        }
+      ]
+    },
+    {
+      "start": "2025-07-14",
+      "end": "2025-12-31",
+      "dates": 100,
+      "scored": 23331,
+      "issued": 23413,
+      "scores": {
+        "frequency_brier": 0.5098031091052362,
+        "frequency_move": 0.24713229294584046,
+        "frequency_accuracy": 0.5519384541840604,
+        "frequency_logloss": 0.7581735923100666,
+        "previous_brier": 0.5073635497711573,
+        "previous_move": 0.24610853688381631,
+        "previous_accuracy": 0.5391868467701859,
+        "previous_logloss": 0.7503584950848955,
+        "experimental_brier": 0.5038785419287292,
+        "experimental_move": 0.24428000516811474,
+        "experimental_accuracy": 0.5505496249969825,
+        "experimental_logloss": 0.7464488784239862
+      },
+      "folds": [
+        {
+          "origin": "2025-07-13",
+          "last_origin": "2025-08-07",
+          "trained_through": "2025-07-13",
+          "training": 55260,
+          "training_dates": 239,
+          "issued": 4794,
+          "scored": 4791
+        },
+        {
+          "origin": "2025-08-11",
+          "last_origin": "2025-09-07",
+          "trained_through": "2025-08-11",
+          "training": 60051,
+          "training_dates": 259,
+          "issued": 4832,
+          "scored": 4828
+        },
+        {
+          "origin": "2025-09-08",
+          "last_origin": "2025-10-30",
+          "trained_through": "2025-09-08",
+          "training": 64879,
+          "training_dates": 279,
+          "issued": 4396,
+          "scored": 4363
+        },
+        {
+          "origin": "2025-11-02",
+          "last_origin": "2025-11-27",
+          "trained_through": "2025-11-02",
+          "training": 69242,
+          "training_dates": 299,
+          "issued": 4700,
+          "scored": 4687
+        },
+        {
+          "origin": "2025-11-30",
+          "last_origin": "2025-12-29",
+          "trained_through": "2025-11-30",
+          "training": 73929,
+          "training_dates": 319,
+          "issued": 4691,
+          "scored": 4662
+        }
+      ]
+    }
+  ],
+  "dates": 700,
+  "scored": 114706,
+  "scores": {
+    "frequency_brier": 0.5405485583708659,
+    "frequency_move": 0.2482252390694744,
+    "frequency_accuracy": 0.510608160407577,
+    "frequency_logloss": 0.839580714669924,
+    "previous_brier": 0.5389530579794526,
+    "previous_move": 0.24839871065142466,
+    "previous_accuracy": 0.5319929349856044,
+    "previous_logloss": 0.8325285197495796,
+    "experimental_brier": 0.5373880721787041,
+    "experimental_move": 0.24779498431118965,
+    "experimental_accuracy": 0.537534197049639,
+    "experimental_logloss": 0.8293177073591292
+  }
+}

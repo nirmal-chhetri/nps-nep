@@ -5,6 +5,7 @@ from hashlib import sha256
 from pathlib import Path
 import numpy as np
 import pandas as pd
+from scipy.special import ndtr
 from sklearn.linear_model import LogisticRegression, Ridge
 from sklearn.preprocessing import StandardScaler
 from threadpoolctl import threadpool_limits
@@ -16,8 +17,12 @@ else:
 HERE = Path(__file__).resolve().parent
 MODEL = HERE/'v6model.json'
 H = 20
-COLS = ['momentum','recent','vol','downside','sector','relative','index','idxvol',
-        'uptrend','interaction','turnover','volume','cost']
+ORIGINAL = ['momentum','recent','vol','downside','sector','relative','index','idxvol',
+            'uptrend','interaction','turnover','volume','cost']
+SIGNALS = ['relative', 'sector', 'volume', 'prior_volume', 'vol', 'downside', 'cost',
+           'cmf', 'vwap_gap', 'signed_volume', 'volume_trend', 'drawdown',
+           'range_ratio', 'daily_return', 'opening_gap', 'stochastic']
+COLS = ['rank_' + name for name in SIGNALS]
 
 
 def returns(entry, sale, slip=.002):
@@ -48,22 +53,29 @@ def features(origin, index, cube, sectors):
     x['turnover'] = np.log(cube[:,:,5][p,j[:,None]].mean(axis=1))
     x['volume'] = np.log(cube[t,j,4]/cube[:,:,4][p,j[:,None]].mean(axis=1))
     x['cost'] = -returns(x.close,x.close)
-    if not np.isfinite(x[COLS].to_numpy()).all():
+    signals = train.chart_signals(x, cube)
+    x = pd.concat([x, signals], axis=1)
+    if not np.isfinite(x[ORIGINAL].to_numpy()).all():
         raise ValueError('Bad features')
+    # Rank the whole eligible cross-section before removing any unobserved exits.
+    ranks = x.groupby('day')[SIGNALS].rank(pct=True)
+    x[COLS] = ranks - ranks.groupby(x.day).transform('mean')
     return x
 
 
-def training(x, cut, dates):
+def training(x, cut, dates, columns=COLS):
     a = x[(x.day+H+1<cut)&x.net.notna()]
     w = 1./a.groupby('day').day.transform('size').to_numpy()
     y = a.net.to_numpy()
-    raw = a[COLS].to_numpy()
-    scale = StandardScaler().fit(raw,sample_weight=w)
+    raw = a[columns].to_numpy()
+    ranked = columns == COLS
+    scale = StandardScaler(with_std=not ranked).fit(raw,sample_weight=w)
     z = scale.transform(raw)
-    logistic = LogisticRegression(C=.05,solver='lbfgs',max_iter=500,tol=1e-8)
+    logistic = LogisticRegression(C=.1 if ranked else .05,solver='lbfgs',max_iter=500,tol=1e-8)
     logistic.fit(z,y>0,sample_weight=w)
-    ridge = Ridge(alpha=100.,solver='cholesky').fit(z,y,sample_weight=w)
-    return dict(features=COLS,center=scale.mean_.tolist(),scale=scale.scale_.tolist(),
+    ridge = Ridge(alpha=35. if ranked else 100.,solver='cholesky').fit(z,y,sample_weight=w)
+    return dict(features=columns,center=scale.mean_.tolist(),
+                scale=[1.]*len(columns) if ranked else scale.scale_.tolist(),
                 logit=logistic.coef_[0].tolist(),intercept=float(logistic.intercept_[0]),
                 coef=ridge.coef_.tolist(),constant=float(ridge.intercept_),
                 base=float(np.average(y>0,weights=w)),base_net=float(np.average(y,weights=w)),
@@ -71,29 +83,50 @@ def training(x, cut, dates):
 
 
 def apply(x, model):
-    if model['features']!=COLS:
+    if model['features'] not in (COLS, ORIGINAL):
         raise ValueError('Feature schema mismatch')
-    z = (x[COLS].to_numpy()-model['center'])/model['scale']
+    z = (x[model['features']].to_numpy()-model['center'])/model['scale']
     p = 1/(1+np.exp(-np.clip(z@model['logit']+model['intercept'],-40,40)))
-    return p,z@model['coef']+model['constant']
+    estimate = z@model['coef']+model['constant']
+    if model['features'] == ORIGINAL:
+        return p, estimate
+    # Shrink toward a zero-drift scenario. Use the full day's peers, even when
+    # some of their future trades are unscorable. Each day is independent.
+    sigma = np.sqrt(H) * x.vol
+    chance = ndtr(-x.cost / (.90 * sigma.clip(lower=.0001)))
+    neutral = chance.groupby(x.day).transform('mean').to_numpy()
+    drag = x.cost + .10 * sigma / np.sqrt(2*np.pi)
+    return (p + neutral)/2, (estimate - drag.to_numpy())/2
 
 
-def predict(tape, weights=None):
+def latest(tape, weights):
     """Run only the last 21 closes. The fitted parameters remain fixed."""
-    if weights is None:
-        weights = json.loads(MODEL.read_text())['weights']
     if tape['end']<weights['trained_through']:
         raise ValueError('This model was trained beyond that date')
     dates,idx,names,sectors,cube,*_ = train.read_bars(tape)
     idx,cube = idx[-21:],cube[-21:]
     origin = long.prepare(idx,cube)[0]
     if origin.empty:
-        return {}
+        return {}, {}
     x = features(origin,idx,cube,sectors)
     x['prob'],x['estimate'] = apply(x,weights)
     x['rank'] = 100*(len(x)-x.estimate.rank(ascending=False,method='first'))/max(1,len(x)-1)
-    return {str(names[r.j]):dict(prob=round(r.prob,8),net=round(r.estimate,8),
-             momentum=round(r.momentum,8),rank=round(r.rank,4)) for r in x.itertuples()}
+    predictions = {str(names[r.j]):dict(prob=round(r.prob,8),net=round(r.estimate,8),
+                   momentum=round(r.momentum,8),rank=round(r.rank,4)) for r in x.itertuples()}
+    drivers = {}
+    if weights['features'] == COLS:
+        # Change in fitted net return against a neutral peer rank, in return units.
+        effects = x[COLS].to_numpy() * weights['coef'] / 2
+        for symbol, row in zip(predictions, effects):
+            drivers[symbol] = {SIGNALS[k]: round(row[k], 8)
+                               for k in np.argsort(-np.abs(row))[:3] if abs(row[k]) >= .00005}
+    return predictions, drivers
+
+
+def predict(tape, weights=None):
+    if weights is None:
+        weights = json.loads(MODEL.read_text())['weights']
+    return latest(tape, weights)[0]
 
 
 def mark(x, key):
@@ -130,7 +163,10 @@ def evaluate(x, dates):
         if v.empty:
             continue
         v['prob'],v['estimate'] = apply(v,model)
+        previous_model = training(x, start, dates, ORIGINAL)
+        v['original_prob'], v['original_net'] = apply(v, previous_model)
         v['base'] = model['base']
+        v['base_net'] = model['base_net']
         dist = long.fit(x,H,start)['raw']
         q = np.array([a['values'] for a in dist])[v.group.to_numpy()]
         close = v.close.to_numpy()[:,None]
@@ -138,11 +174,16 @@ def evaluate(x, dates):
         v['v5prob'] = (previous>0).mean(axis=1)
         v['v5net'] = previous.mean(axis=1)
         v['top'] = mark(v,'estimate')
+        v['original_top'] = mark(v, 'original_net')
         v['momentum_top'] = mark(v,'momentum')
         v['v5_top'] = mark(v,'v5net')
         frames.append(v)
+        scored = v[v.net.notna()]
+        target = (scored.net > 0).astype(float)
+        losses = scored[['prob','original_prob','base']].sub(target,axis=0).pow(2)
         folds.append(dict(start=dates[int(v.day.min())],end=dates[int(v.day.max())],
                           trained_through=model['trained_through'],training=model['n'],
+                          brier=losses.groupby(scored.day).mean().mean().to_dict(),
                           top=summary(v[v.top])[0],all=summary(v)[0]))
     v = pd.concat(frames,ignore_index=True)
     d = v[v.net.notna()].copy()
@@ -154,21 +195,40 @@ def evaluate(x, dates):
     d['accuracy'] = (y==(d.prob>=.5)).astype(float)
     d['baseline'] = (y==(d.base>=.5)).astype(float)
     d['v5_accuracy'] = (y==(d.v5prob>=.5)).astype(float)
+    d['original_brier'] = (y-d.original_prob)**2
+    d['original_accuracy'] = (y==(d.original_prob>=.5)).astype(float)
+    d['mae'] = (d.net-d.estimate).abs()
+    d['original_mae'] = (d.net-d.original_net).abs()
+    d['base_mae'] = (d.net-d.base_net).abs()
     byday = d.groupby('day')[['positive','prob','brier','base_brier','v5_brier',
-                             'accuracy','baseline','v5_accuracy']].mean()
+                             'accuracy','baseline','v5_accuracy','original_accuracy',
+                             'original_brier','mae','original_mae','base_mae']].mean()
     report = dict(start=dates[int(v.day.min())],end=dates[int(v.day.max())],
                   last_exit=dates[int(v.day.max()+H+1)],dates=len(byday),
                   issued=len(v),scored=len(d),missing=len(v)-len(d),folds=folds,
                   pending=int((x.day+H+1>=len(dates)).sum()),**byday.mean().to_dict())
+    calls = d.prob >= .5
+    report['profit_calls'] = int(calls.sum())
+    report['profitable_calls'] = int((calls & (d.net > 0)).sum())
+    report['profitable_cases'] = int((d.net > 0).sum())
     returns_by_day = {}
-    for name, subset in [('all',v),('top',v[v.top]),('momentum',v[v.momentum_top]),('v5',v[v.v5_top])]:
+    for name, subset in [('all',v),('top',v[v.top]),('momentum',v[v.momentum_top]),
+                         ('v5',v[v.v5_top]),('original',v[v.original_top])]:
+        if name == 'original':
+            subset = subset.assign(prob=subset.original_prob, estimate=subset.original_net)
+        elif name == 'v5':
+            subset = subset.assign(prob=subset.v5prob, estimate=subset.v5net)
         report[name],returns_by_day[name] = summary(subset)
     top = returns_by_day['top']
+    report['spread'] = float((top-returns_by_day['all']).mean())
     report['top_interval'] = interval(top)
     report['spread_interval'] = interval(top-returns_by_day['all'])
     report['v5_spread_interval'] = interval(top-returns_by_day['v5'])
     report['momentum_spread_interval'] = interval(top-returns_by_day['momentum'])
     report['brier_gain_interval'] = interval(byday.base_brier-byday.brier)
+    report['original_brier_gain_interval'] = interval(byday.original_brier-byday.brier)
+    report['original_accuracy_gain_interval'] = interval(byday.accuracy-byday.original_accuracy)
+    report['original_mae_gain_interval'] = interval(byday.original_mae-byday.mae)
     report['v5_brier_gain_interval'] = interval(byday.v5_brier-byday.brier)
     report['calibration'] = [dict(bin=int(k),scored=len(g),prob=float(g.prob.mean()),
                              positive=float(g.positive.mean()))
@@ -203,5 +263,7 @@ if __name__=='__main__':
     raw = args.input.read_bytes()
     output = build(json.loads((HERE/'vintage.json').read_text()),args.archive,json.loads(raw))
     output['input_sha256'] = sha256(raw).hexdigest()
-    MODEL.write_text(json.dumps(output,allow_nan=False,separators=(',',':')))
+    temp = MODEL.with_suffix('.json.part')
+    temp.write_text(json.dumps(output,allow_nan=False,separators=(',',':')), encoding='utf8')
+    temp.replace(MODEL)
     print(len(output['predictions']),{k:v for k,v in output['report'].items() if k not in ('folds','calibration')})

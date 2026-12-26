@@ -47,15 +47,21 @@
 <div class="controls"><div class="toggle" id="ranges" aria-label="Recorded sessions"><button data-range="20">1M</button><button data-range="60">3M</button><button data-range="120">6M</button><button data-range="250">1Y</button></div>
 <div class="toggle" id="kind"><button data-kind="line" aria-label="Line chart"><svg viewBox="0 0 20 20"><path d="M2 15 8 8l4 4 6-8"/></svg></button><button data-kind="candle" aria-label="Candlestick chart"><svg viewBox="0 0 20 20"><path d="M5.5 3v5m0 7v3M14 1v4m0 7v5"/><rect x="3" y="8" width="5" height="7" rx="1"/><rect x="11.5" y="5" width="5" height="7" rx="1"/></svg></button></div></div></div>
 <div class="row" id="layers" hidden>
-<div class="controls"><label><input type="checkbox" id="avg" checked>MA 20 / 50</label><label><input type="checkbox" id="bands">Bands</label><label><input type="checkbox" id="vwap">VWAP</label><label><input type="checkbox" id="levels">Levels</label><label><input type="checkbox" id="compare">NEPSE</label></div>
-<select id="study" aria-label="Lower indicator"><option value="rsi">RSI 14</option><option value="macd">MACD</option><option value="adx">ADX and DI</option><option value="stoch">Stochastic</option><option value="obv">On-balance volume</option><option value="corr">Correlation</option><option value="none">Price and volume</option></select></div>
+<div class="controls"><label><input type="checkbox" id="avg" checked>MA 20 / 50</label><label><input type="checkbox" id="bands">Bands</label><label><input type="checkbox" id="vwap">VWAP</label><label><input type="checkbox" id="levels">20-day channel</label><label><input type="checkbox" id="compare">NEPSE</label></div>
+<select id="study" aria-label="Lower indicator">
+<option value="rsi">RSI 14</option><option value="macd">MACD</option><option value="adx">ADX and DI</option>
+<option value="stoch">Stochastic</option><option value="obv">On-balance volume</option>
+<option value="cmf">Chaikin money flow</option><option value="rvol">Relative volume</option>
+<option value="rs">Return vs NEPSE</option><option value="corr">Correlation</option>
+<option value="none">Price and volume</option></select></div>
 <div id="reader" class="reader"></div>
 <div id="graph" tabindex="0" role="img" aria-label="Price and volume. Move over the chart or press left and right arrows to inspect a session."></div>
+<div id="rangeReadout" hidden></div>
 <div class="row graphEnd"><div id="legend"></div><button id="advanced" aria-pressed="false">Expert view <span class="switch"></span></button></div>
 </article>
 <article id="prediction" aria-live="polite">
 <div class="row forecastTop"><div class="eyebrow">Practice outlook</div><span id="foreDate"></span></div>
-<div class="toggle" id="outlooks" aria-label="Forecast type"><button data-days="0">Next close</button><button data-days="3">3 days</button><button data-days="5">5 days</button><button data-days="10">10 days</button></div>
+<div class="toggle" id="outlooks" aria-label="Forecast type"><button data-days="0">Next close</button><button data-days="3">3 days</button><button data-days="5">5 days</button><button data-days="10">10 days</button><button data-days="20">20 days</button></div>
 <div class="eyebrow" id="timeframe">Next trading day</div>
 <h1 id="viewTitle"></h1><div id="chance"></div>
 <div id="answer"></div>

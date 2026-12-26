@@ -1,5 +1,9 @@
 # NEPSE Desk V6
 
+In **Planner → V6 → Compare companies**, choose **Sector model net** or **Rise chance** to inspect the [sector and volatility study](forecast/sector.md). The rise screen can restrict the list to the market’s highest fifth before filtering by sector. The estimated 20-session net return uses a next-open entry. A next-close rise can occur before entry. These experimental views leave the budget checks unchanged.
+
+In **Analysis**, choose **Next close** for the 65-input direction forecast or **20 days** for a 100-share after-cost estimate and its three largest peer-rank effects. **Expert view** shows the rolling 20-day channel, money flow, relative volume and return versus NEPSE. Inspect each session with the pointer or arrow keys. The [direction study](forecast/README.md) covers 700 earlier dates and a recent 100-date test. The [20-session study](forecast/v6model.md) shows smaller return errors and very few positive calls at the 50% threshold.
+
 Run `python build.py` after installing requirements.txt and Node 18+. Open public/index.html and choose **Planner → V6**. Test 100-share trades over 20 sessions. Inspect dated notices, sector comparisons and historical results. Read [the project roadmap](ROADMAP.md) for the practical limits and [the V6 study](forecast/v6model.md) for evidence. No real orders are placed.
 
 For the previous planner choose **V5 · Other periods**. Set a budget, reserve, horizon and risk allowance, then choose **Simulate plan**. Select any symbol for the reasons and scenario range. The planner is a fixed historical research snapshot, separate from the updated daily charts. Read [the V5 guide](forecast/V5.md) before interpreting results.

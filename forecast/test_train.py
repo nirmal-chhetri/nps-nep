@@ -9,6 +9,7 @@ import sys
 import unittest
 
 import numpy as np
+import pandas as pd
 from threadpoolctl import threadpool_limits
 
 HERE = Path(__file__).resolve().parent
@@ -80,8 +81,8 @@ class ForecastChecks(unittest.TestCase):
     def test_provenance(self):
         self.assertEqual(sha256(self.raw).hexdigest(),self.report['input_sha256'])
         for k in ['protocol','extension']:
-            self.assertEqual(sha256((HERE/(k+'.md')).read_bytes()).hexdigest(),
-                             self.report[k+'_sha256'])
+            raw=(HERE/(k+'.md')).read_bytes()
+            self.assertEqual(sha256(raw.replace(b'\r\n',b'\n')).hexdigest(),self.report[k+'_sha256'])
         self.assertEqual(self.output['asof'],self.market['end'])
 
     def test_probability_ranges_and_complete_origin_cohorts(self):
@@ -166,6 +167,20 @@ class ForecastChecks(unittest.TestCase):
         np.testing.assert_allclose(p.sum(axis=1),1)
         self.assertTrue((np.abs(source-p)<1e-6).all())
 
+    def test_chart_signals_match_the_chart_fixture(self):
+        closes=[100,102,103,100,96,96,95,98,101,103,106,106,102,106,107,112,
+                109,114,108,109,106,99,95,93,96,97,106,98,91,100,108]
+        cube=np.array([[[c,c+1+i%4,c-1-i%3,c,i+1,c*(i+1),0.]]
+                       for i,c in enumerate(closes)])
+        frame=train.chart_signals(pd.DataFrame({'day':[30],'j':[0]}),cube)
+        row=frame.iloc[0]
+        self.assertAlmostEqual(row.cmf,-.09234772978959026)
+        self.assertAlmostEqual(row.signed_volume,26/430)
+        self.assertAlmostEqual(np.exp(row.volume_trend),29/19)
+        self.assertAlmostEqual(row.range_ratio,208/145)
+        self.assertAlmostEqual(row.stochastic,19/27)
+        self.assertAlmostEqual(row.vwap_gap,108/102.38217054263566-1)
+
     def test_hide_all_later_observations_and_refit_first_date(self):
         # Remove all rows after the first holdout origin and blank all future
         # index values. Quote/report metadata is also removed. The slice is
@@ -185,8 +200,9 @@ class ForecastChecks(unittest.TestCase):
         self.assertFalse(x.day.gt(d).any())
         with threadpool_limits(limits=1):
             frame,models,_=train.fit_block(x,dates,d,d+1)
-        for field,weight in [('predictions',self.report['weight']),('experimental',1.)]:
-            actual=train.rounded(train.blend(models,weight))
+        for field,prob in [('predictions',train.blend(models,self.report['weight'])),
+                           ('experimental',models['experimental'])]:
+            actual=train.rounded(prob)
             expected=np.array([self.output[field][s][k] for s,k in
                                zip([origin]*len(frame),frame.symbol)])
             np.testing.assert_allclose(actual,expected,rtol=0,atol=1e-6)

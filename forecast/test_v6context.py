@@ -36,7 +36,7 @@ class ContextChecks(unittest.TestCase):
             fileUrl='https://www.nepalstock.com.np/api/nots/security/fetchFiles?fileLocation=test.pdf')]
         self.assertEqual(self.run_case()['events'][0]['url'],'https://mirror/notify/disclosures.json')
     def test_frozen(self):
-        d=json.loads((ctx.HERE/'v6context.json').read_text())
+        d=json.loads((ctx.HERE/'v6context.json').read_bytes())
         self.assertEqual(d['source']['market_sha256'],sha256(ctx.MARKET.read_bytes()).hexdigest())
         self.assertLessEqual(ctx.stamp(d['observed']),ctx.stamp(d['cutoff']))
         for x in d['firms'].values():

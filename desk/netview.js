@@ -5,15 +5,41 @@ const rangeLabel=(a,format)=>a.map(format).join(' to ');
 const horizonNames={3:'3 sessions',5:'5 sessions',10:'10 sessions'};
 const ruleNames={net3:'Net · 3 days',net5:'Net · 5 days',net10:'Net · 10 days',rank:'Top 10% · 5 days',matched:'Direction · 5 days',turn:'Direction · reversal',hold:'Buy once and hold',stress:'Net · 5 days at 0.5% slippage'};
 const priceTag=v=>!Number.isFinite(v)?'—':(v<0?'−':'')+'Rs '+fmt(Math.abs(v));
+const chartInputs={
+ relative:'Return vs sector',sector:'Sector momentum',volume:'Relative volume',
+ prior_volume:'Prior 20-day volume',vol:'Volatility',downside:'Downside risk',
+ cost:'Flat-trade cost',cmf:'Chaikin money flow',vwap_gap:'Close vs VWAP',
+ signed_volume:'Signed volume',volume_trend:'Volume trend',drawdown:'Drawdown',
+ range_ratio:'Range expansion',daily_return:'Daily return',opening_gap:'Opening gap',
+ stochastic:'Stochastic %K'
+};
+function twentyDayCard(x){
+ const p=x.active?research6.predictions[ticker]:null;
+ $('timeframe').textContent='V6 · 20 sessions after entry';
+ $('viewTitle').textContent=!p?'No estimate':completedSince()||laterSession?'Past estimate':'After costs';
+ $('try').textContent='Open V6 planner →';
+ $('chance').innerHTML=p?netPair(p.prob,p.net):empty('This model needs 21 linked daily bars ending on the latest market date.');
+ if(!p){$('answer').textContent='';return}
+ const drivers=Object.entries(research6.drivers[ticker]||{});
+ $('answer').innerHTML='<h3>What moved the estimate?</h3>'+
+  drivers.map(([key,effect])=>line(chartInputs[key],signed(effect*100,2,' pp'))).join('')+
+  '<p>Largest changes to estimated net return, in percentage points, compared with average peer ranks. Other inputs and costs also count.</p>'+
+  '<p class="basis">100 shares at the next open, sold 20 sessions later. Assumes both fills. In historical tests only '+fmt(research6.report.profit_calls,0)+' of '+fmt(research6.report.scored,0)+' forecasts reached 50%. The top tenth averaged '+ret(research6.report.top.net)+' after costs.</p>';
+}
+function netPair(prob,estimate){
+ return '<div class="netPair"><div><span>Chance of profit</span><strong>'+pct(prob)+'</strong></div><div><span>Est. net return</span><strong class="'+tone(estimate)+'">'+ret(estimate)+'</strong></div></div>';
+}
 function forecastCard(x){
  $('foreDate').textContent=day(T.end);
  switchGroup('outlooks',outlook);
+ $('simulateNow').hidden=outlook===20;
+ if(outlook===20){twentyDayCard(x);return}
  if(!outlook){nextCloseCard(x);return}
  const p=Policy.quote(N,T.end,ticker,outlook),old=completedSince()||!!laterSession;
  const candidate=Policy.eligible(p);
  $('timeframe').textContent=outlook+' trading days after entry';
  $('viewTitle').textContent=!p?'No estimate':old?'Past estimate':candidate?'Test a practice buy':'Wait';
- $('chance').innerHTML=p?'<div class="netPair"><div><span>Chance of profit</span><strong>'+pct(p[0])+'</strong></div><div><span>Est. net return</span><strong class="'+tone(p[1])+'">'+ret(p[1])+'</strong></div></div>':empty(x.active?'The model needs 21 consecutive, comparable closes.':'No recent close for this company.');
+ $('chance').innerHTML=p?netPair(p[0],p[1]):empty(x.active?'The model needs 21 consecutive, comparable closes.':'No recent close for this company.');
  const why=!p?'A missing or interrupted price history can make the comparison unreliable.':p[1]<=0?'The model expects no profit after costs.':p[0]<.55?'The chance of profit falls below the 55% practice rule.':'Both the estimated return and the chance of profit pass the practice rule.';
  const what=!p||old?'Check again after the next verified close.':candidate?'The replay tries to buy 10 shares at the next open and sell '+outlook+' trading days later.':'Skip this practice buy and check again after the next close.';
  $('answer').innerHTML='<h3>'+why+'</h3><p>'+what+'</p>'+(p?'<p class="basis">For 10 shares bought at the next open and held for '+outlook+' sessions. Both trades must fill. Includes simulated costs.</p>':'');

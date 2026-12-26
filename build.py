@@ -13,6 +13,10 @@ def research_inputs(issue=False):
     data=json.loads(tape)
     cutoff=data['end']
     f=json.loads(read('forecast/out.json'))
+    check=json.loads(read('forecast/chart_check.json'))
+    if check['inputs'] != f['report']['chart_features']:
+        raise ValueError('The earlier chart comparison uses different forecast inputs.')
+    f['earlier'] = dict(dates=check['dates'],scored=check['scored'],scores=check['scores'])
     net=json.loads(read('forecast/net.json'))
     digest=hashlib.sha256(tape).hexdigest()
     if not (f['report']['input_sha256']==digest==net['input_sha256'] and f['asof']==net['asof']==cutoff):
@@ -37,7 +41,9 @@ def research_inputs(issue=False):
     v5={name:json.loads(read('forecast/'+name+'.json')) for name in ['long','fund','macro','rank','reference']}
     v5['tape']=v5.pop('reference')
     if not all(v5[k]['asof']==v5['tape']['end'] for k in ['long','fund','macro','rank']):raise ValueError('Planner dates disagree')
-    return dict(v6=forward6.bundle(data,issue),planner=v5,tape=data,forecast=f,net=net,replays=comparison,forward=trend)
+    from forecast import sector
+    experiments=sector.bundle(data,f['experimental'][cutoff])
+    return dict(v6=dict(forward6.bundle(data,issue),sector=experiments),planner=v5,tape=data,forecast=f,net=net,replays=comparison,forward=trend)
 
 def build(issue=False):
     bundle={name:json.loads(read('public/'+name+'.json')) for name in ['audit','studies','study','replay']}
@@ -51,6 +57,9 @@ def build(issue=False):
     home=read('desk/home.html').replace('@@PLAN@@',read('desk/planner.html')).replace('@@ROADMAP@@',read('desk/roadmap.html')).replace('@@CSS@@',read('desk/ui.css')).replace('@@JS@@',js).replace('@@PAYLOAD@@',encode(payload))
     extras=['desk/'+f for f in ['licenses/Baral.txt','licenses/Yonepse.txt','ui.css','home.html','market.py','market.json','evidence.md','feed.md','recheck.md','chart_checks.md','check_charts.py','verified.json','test_engine.js','test_technical.js','test_paper.js','test_strategy.js','paper.md','technical.md']+[f+'.js' for f in modules]]
     extras+=['forecast/'+f for f in ['README.md','protocol.md','extension.md','first_check.json','verify_check.py','out.json','train.py','test_train.py']]
+    extras+=['forecast/chart_check.py','forecast/chart_check.json']
+    extras+=['forecast/'+f for f in ['sector.py','sector_study.py','sector.json','sector.md','rise_study.py',
+             'rise.json','test_sector.py','research/sector_protocol.md']]
     extras+=['forecast/'+f for f in ['net.py','net.md','net.json','test_net.py','ledger.py','ledger.md','test_ledger.py','score.py','test_score.py']]
     extras+=['desk/'+f for f in ['test_settlement.js','settlement.md','policy.md','test_policy.js']]
     extras+=[str(p.relative_to(root)) for p in sorted(ledger.DEFAULT_DIR.glob('*.json')) if p.stem.isdigit()]

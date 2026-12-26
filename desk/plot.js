@@ -6,9 +6,21 @@ const Plot=(()=>{
  const line=(x,y,a,b,col=gray,dash='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+col+'" stroke-dasharray="'+dash+'"/>';
  const box=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>';
  const path=(d,c,width=2)=>'<path d="'+d+'" stroke-linecap="round" stroke-linejoin="round" stroke="'+c+'" stroke-width="'+width+'" fill="none"/>';
+ function rangeReadout(b){
+  if(b.low20==null)return 'The prior range needs 20 linked sessions before this bar.';
+  const above=b.c>b.high20,below=b.c<b.low20;
+  let status='Inside prior range';
+  if(above)status=fmt(100*(b.c/b.high20-1))+'% above prior high';
+  if(below)status=fmt(100*(1-b.c/b.low20))+'% below prior low';
+  const volume=b.volumeRatio==null?'—':fmt(b.volumeRatio)+'×';
+  return '<b class="'+(above?'up':below?'down':'')+'">'+status+'</b>'+
+   '<span>Prior 20 · '+fmt(b.low20)+' – '+fmt(b.high20)+'</span>'+
+   '<span>Volume · '+volume+' average</span><span>CMF · '+signed(b.cmf20,2)+'</span>';
+ }
  function draw(id,values,options={}){
   const el=$(id),W=el.clientWidth,H=el.clientHeight,main=id==='graph',n=values.length;
   if(!W||!H)return;
+  if(main)$('rangeReadout').hidden=!options.expert||!n;
   if(!n){el.innerHTML=empty('No daily prices to show.');if(main)$('reader').textContent=$('legend').textContent='';return}
   const expert=main&&options.expert,lower=expert?$('study').value:'none',bottom=H-28;
   const base=lower==='none'?bottom:H*.68,top=10,foot=base-(main?H*.14:0),R=W-60;
@@ -19,9 +31,9 @@ const Plot=(()=>{
   if(expert&&$('bands').checked)overlays.push(['upper','#77969e','Bands'],['lower','#77969e','']);
   if(expert&&$('vwap').checked)overlays.push(['vwap20',purple,'VWAP 20']);
   if(expert&&$('compare').checked)overlays.push(['benchmark','#7a63d0','NEPSE rebased']);
+  if(levels)overlays.push(['high20','#97678a','Prior 20 range'],['low20','#97678a','']);
   const bars=values.map(b=>({...b,benchmark:T.index[b.day]*values[0].c/T.index[values[0].day]}));
   const prices=bars.flatMap(b=>[...options.candle?[b.l,b.h]:[b.c],...overlays.map(([k])=>b[k])]).filter(Number.isFinite);
-  if(levels&&end.low20!=null)prices.push(end.low20,end.high20);
   const lo=Math.min(...prices),hi=Math.max(...prices),pad=(hi-lo)*.09||Math.max(1,lo*.01);
   const py=p=>top+(hi+pad-p)/(hi-lo+2*pad)*(foot-top);
   let h='',ticks=Math.min(W<500?4:7,n);
@@ -61,14 +73,19 @@ const Plot=(()=>{
    if(main){const vh=b.v/vol*(base-foot-7);h+=box(pos-cw/2,base-vh,cw,vh,clr+'64')}
   });
   for(const [k,c] of overlays)curve(k,py,c,1.45);
-  if(levels&&end.low20!=null)[end.low20,end.high20].forEach(v=>{h+=line(x(Math.max(0,n-21)),py(v),R,py(v),'#97678a','5 4')});
   const lastY=py(end.c),clr=options.candle?(end.c>=end.o?green:red):color;
   h+=line(0,lastY,R,lastY,clr+'90','3 4')+box(R,lastY-10,60,20,clr)+label(R+30,lastY+4,toAxis(end.c),'white','middle');
   if(!options.candle)h+='<circle cx="'+x(n-1)+'" cy="'+lastY+'" r="4.3" stroke="white" stroke-width="1.7" fill="'+clr+'"/>';
   if(main)h+=label(R+6,base-6,'Vol.');
   let tracks=[];
   if(lower!=='none'){
-   tracks={rsi:[['rsi','RSI',blue]],macd:[['macd','MACD',blue],['sig','Signal',gold]],adx:[['adx','ADX',blue],['plusDI','+DI',green],['minusDI','−DI',red]],stoch:[['k','%K',blue],['d','%D',gold]],obv:[['obv','OBV',blue]],corr:[['corr20','Corr.',blue]]}[lower];
+   tracks={
+    rsi:[['rsi','RSI',blue]],macd:[['macd','MACD',blue],['sig','Signal',gold]],
+    adx:[['adx','ADX',blue],['plusDI','+DI',green],['minusDI','−DI',red]],
+    stoch:[['k','%K',blue],['d','%D',gold]],obv:[['obv','OBV',blue]],
+    cmf:[['cmf20','CMF 20',purple]],rvol:[['volumeRatio','Volume × prior 20',blue]],
+    rs:[['rs20','Vs NEPSE · 20 (%)',blue]],corr:[['corr20','Corr.',blue]]
+   }[lower];
    const data=bars.flatMap(b=>tracks.map(([k])=>b[k])).filter(Number.isFinite);
    const a=base+26,z=bottom;
    h+=line(0,base+6,R,base+6);
@@ -76,13 +93,21 @@ const Plot=(()=>{
    if(lower==='rsi'||lower==='stoch'){low=0;high=100;refs=lower==='rsi'?[30,70]:[20,80]}
    if(lower==='adx'){low=0;high=Math.max(50,high);refs=[25]}
    if(lower==='corr'){low=-1;high=1;refs=[-1,0,1]}
+   if(lower==='cmf'||lower==='rs'){
+    high=Math.max(lower==='cmf' ? .1 : 1,Math.abs(low),Math.abs(high));
+    low=-high;refs=[low,0,high]
+   }
+   if(lower==='rvol'){low=0;high=Math.max(2,high);refs=[1,high]}
    if(lower==='macd'){high=Math.max(.01,Math.abs(low),Math.abs(high),...bars.map(b=>b.sig==null?0:Math.abs(b.macd-b.sig)));low=-high;refs=[0]}
    if(lower==='obv')refs=[low,high];
    const sy=v=>z-(z-a)*(v-low)/(high-low||1);
    if(!data.length)h+=label(1,a+16,'More linked sessions needed.');
    else{
     if(lower==='rsi'||lower==='stoch')h+=box(0,sy(refs[1]),R,sy(refs[0])-sy(refs[1]),'#f1f4fc');
-    for(const r of refs)h+=line(0,sy(r),R,sy(r),'#adbfc8','4 4')+label(R+6,sy(r)+3,short(r));
+    for(const r of refs){
+     const tick=lower==='cmf'?fmt(r):lower==='rs'?fmt(r,1)+'%':lower==='rvol'?fmt(r,1)+'×':short(r);
+     h+=line(0,sy(r),R,sy(r),'#adbfc8','4 4')+label(R+6,sy(r)+3,tick)
+    }
     if(lower==='macd')bars.forEach((b,i)=>{if(b.sig!==null){const v=b.macd-b.sig;h+=box(x(i)-cw/2,Math.min(sy(0),sy(v)),cw,Math.abs(sy(v)-sy(0)),v>0?'#9ad7c4':'#edb2a9')}});
     for(const [k,l,c] of tracks)curve(k,sy,c,1.55);
    }
@@ -90,11 +115,12 @@ const Plot=(()=>{
   el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" aria-hidden="true">'+h+'<g id="'+id+'Cursor"></g></svg>';
   if(!main)return;
   const countBreak=bars.filter((b,i)=>b.broken&&i).length;
-  $('legend').innerHTML=[[null,color,options.candle?'Daily candles':'Close'],...overlays,...levels?[[null,'#97678a','Prior 20 range']]:[]].filter(d=>d[2]).map(([,c,t])=>'<span><i style="background:'+c+'"></i>'+t+'</span>').join('')+(countBreak?'<span>'+countBreak+' breaks</span>':'');
+  $('legend').innerHTML=[[null,color,options.candle?'Daily candles':'Close'],...overlays].filter(d=>d[2]).map(([,c,t])=>'<span><i style="background:'+c+'"></i>'+t+'</span>').join('')+(countBreak?'<span>'+countBreak+' breaks</span>':'');
   let focus=n-1;
   function at(i,show=true){
    focus=Math.min(n-1,Math.max(0,i));const b=bars[focus],pos=x(focus);
-   $('reader').innerHTML='<b>'+day(T.cal[b.day])+'</b>'+[...expert||options.candle?[['O',b.o],['H',b.h],['L',b.l]]:[],['Close',b.c],['Vol',b.v],...expert?overlays.filter(a=>a[2]&&a[0]!=='upper').map(([k,c,l])=>[l,b[k],c]):[]].map(([l,v,c])=>'<span style="color:'+(c||ink)+'">'+l+' '+(l==='Vol'?short(v):fmt(v))+'</span>').join('');
+   if(expert)$('rangeReadout').innerHTML=rangeReadout(b);
+   $('reader').innerHTML='<b>'+day(T.cal[b.day])+'</b>'+[...expert||options.candle?[['O',b.o],['H',b.h],['L',b.l]]:[],['Close',b.c],['Vol',b.v],...expert?overlays.filter(a=>a[2]&&a[0]!=='upper'&&a[0]!=='high20').map(([k,c,l])=>[l,b[k],c]):[]].map(([l,v,c])=>'<span style="color:'+(c||ink)+'">'+l+' '+(l==='Vol'?short(v):fmt(v))+'</span>').join('');
    let extra=tracks.map(([k,l,c],j)=>label(j*(W<430?85:110),base+21,l+' '+(k==='obv'?short(b[k]):fmt(b[k])),c)).join('');
    if(show)extra+=line(pos,top,pos,bottom,ink,'4 3')+line(0,py(b.c),R,py(b.c),ink,'3 4')+'<circle cx="'+pos+'" cy="'+py(b.c)+'" r="4" fill="#173942" stroke="white"/>';
    $('graphCursor').innerHTML=extra;

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="542" viewBox="0 0 960 542" role="img" aria-labelledby="title desc">
+  <title id="title">NEPSE index accuracy compared with persistence, and stock ranking spreads by trading phase</title>
+  <desc id="desc">Only the earlier Desk interval for accuracy is entirely above zero. The majority of each difference in mean log returns appeared by the opening price.</desc>
+  <rect width="960" height="542" fill="#fafbf9"/>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#173140">
+    <text x="30" y="38" font-size="23" font-weight="650" text-anchor="start" fill="#173140">Can XGBoost beat repeating yesterday’s index direction?</text>
+    <text x="30" y="66" font-size="16" font-weight="400" text-anchor="start" fill="#495e68">Difference in accuracy, percentage points   ·   95% paired intervals from 20-session blocks</text>
+    <line x1="267.00" y1="95" x2="267.00" y2="227" stroke="#d6e1e1" stroke-width="1"/>
+    <text x="267.00" y="247" font-size="14" font-weight="400" text-anchor="middle" fill="#173140">-6</text>
+    <line x1="363.00" y1="95" x2="363.00" y2="227" stroke="#d6e1e1" stroke-width="1"/>
+    <text x="363.00" y="247" font-size="14" font-weight="400" text-anchor="middle" fill="#173140">-4</text>
+    <line x1="459.00" y1="95" x2="459.00" y2="227" stroke="#d6e1e1" stroke-width="1"/>
+    <text x="459.00" y="247" font-size="14" font-weight="400" text-anchor="middle" fill="#173140">-2</text>
+    <line x1="555.00" y1="95" x2="555.00" y2="227" stroke="#4a5e69" stroke-width="1.7"/>
+    <text x="555.00" y="247" font-size="14" font-weight="400" text-anchor="middle" fill="#173140">0</text>
+    <line x1="651.00" y1="95" x2="651.00" y2="227" stroke="#d6e1e1" stroke-width="1"/>
+    <text x="651.00" y="247" font-size="14" font-weight="400" text-anchor="middle" fill="#173140">+2</text>
+    <line x1="747.00" y1="95" x2="747.00" y2="227" stroke="#d6e1e1" stroke-width="1"/>
+    <text x="747.00" y="247" font-size="14" font-weight="400" text-anchor="middle" fill="#173140">+4</text>
+    <text x="30" y="123" font-size="16" font-weight="600" text-anchor="start" fill="#173140">Paper data, 2020–25</text>
+    <line x1="547.47" y1="118" x2="664.18" y2="118" stroke="#075e72" stroke-width="3"/>
+    <line x1="547.47" y1="112" x2="547.47" y2="124" stroke="#075e72" stroke-width="2"/>
+    <line x1="664.18" y1="112" x2="664.18" y2="124" stroke="#075e72" stroke-width="2"/>
+    <circle cx="607.71" cy="118" r="6" stroke="#fafbf9" stroke-width="1" fill="#075e72"/>
+    <text x="922" y="123" font-size="17" font-weight="650" text-anchor="end" fill="#173140">+1.10 pp</text>
+    <text x="30" y="166" font-size="16" font-weight="600" text-anchor="start" fill="#173140">Desk data, 2020–25</text>
+    <line x1="570.05" y1="161" x2="697.95" y2="161" stroke="#075e72" stroke-width="3"/>
+    <line x1="570.05" y1="155" x2="570.05" y2="167" stroke="#075e72" stroke-width="2"/>
+    <line x1="697.95" y1="155" x2="697.95" y2="167" stroke="#075e72" stroke-width="2"/>
+    <circle cx="634.00" cy="161" r="6" stroke="#fafbf9" stroke-width="1" fill="#075e72"/>
+    <text x="922" y="166" font-size="17" font-weight="650" text-anchor="end" fill="#173140">+1.65 pp</text>
+    <text x="30" y="209" font-size="16" font-weight="600" text-anchor="start" fill="#173140">Desk data, 2025–26</text>
+    <line x1="272.65" y1="204" x2="705.59" y2="204" stroke="#075e72" stroke-width="3"/>
+    <line x1="272.65" y1="198" x2="272.65" y2="210" stroke="#075e72" stroke-width="2"/>
+    <line x1="705.59" y1="198" x2="705.59" y2="210" stroke="#075e72" stroke-width="2"/>
+    <circle cx="498.53" cy="204" r="6" stroke="#fafbf9" stroke-width="1" fill="#075e72"/>
+    <text x="922" y="209" font-size="17" font-weight="650" text-anchor="end" fill="#173140">−1.18 pp</text>
+    <line x1="30" y1="269" x2="930" y2="269" stroke="#d4dedf" stroke-width="1"/>
+    <text x="30" y="306" font-size="23" font-weight="650" text-anchor="start" fill="#173140">When did the stock ranking advantage appear?</text>
+    <text x="30" y="333" font-size="16" font-weight="400" text-anchor="start" fill="#495e68">Top tenth minus each comparison group, mean daily log return in basis points</text>
+    <rect x="31" y="351" width="13.00" height="13" fill="#075e72"/>
+    <text x="52" y="363" font-size="15" font-weight="500" text-anchor="start" fill="#173140">Decision close to next open</text>
+    <rect x="275" y="351" width="13.00" height="13" fill="#b65828"/>
+    <text x="297" y="363" font-size="15" font-weight="500" text-anchor="start" fill="#173140">Next open to close</text>
+    <text x="30" y="398" font-size="15" font-weight="600" text-anchor="start" fill="#173140">Bottom tenth</text>
+    <rect x="248" y="381" width="359.41" height="22" fill="#075e72"/>
+    <rect x="607.41" y="381" width="147.73" height="22" fill="#b65828"/>
+    <text x="922" y="398" font-size="16" font-weight="650" text-anchor="end" fill="#173140">79.9 + 32.8 bp</text>
+    <text x="30" y="440" font-size="15" font-weight="600" text-anchor="start" fill="#173140">All scored shares</text>
+    <rect x="248" y="423" width="130.96" height="22" fill="#075e72"/>
+    <rect x="378.96" y="423" width="71.28" height="22" fill="#b65828"/>
+    <text x="922" y="440" font-size="16" font-weight="650" text-anchor="end" fill="#173140">29.1 + 15.8 bp</text>
+    <text x="30" y="482" font-size="15" font-weight="600" text-anchor="start" fill="#173140">Biggest prior-day losers</text>
+    <rect x="248" y="465" width="158.57" height="22" fill="#075e72"/>
+    <rect x="406.57" y="465" width="19.37" height="22" fill="#b65828"/>
+    <text x="922" y="482" font-size="16" font-weight="650" text-anchor="end" fill="#173140">35.2 + 4.3 bp</text>
+    <text x="30" y="520" font-size="14" font-weight="400" text-anchor="start" fill="#495e68">100 target dates ending 18 December 2026   ·   Gross price differences before costs and execution constraints</text>
+  </g>
+</svg>

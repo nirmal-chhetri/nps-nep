@@ -1,5 +1,32 @@
 # NEPSE close-to-close probability experiment
 
+The [research report](research/README.md) audits a published NEPSE accuracy claim and measures how much of the stock ranking signal remains after the next open.
+
+## Chart model comparison, 18 December 2026
+
+The displayed three-way forecast combines logistic regression and boosted trees with [27 additional chart signals](extension.md). In the 100 target sessions ending December 18, it correctly classified 58.01% of next closes versus 57.51% for the previous blend and 54.26% for historical frequencies. The comparison used 26,448 linked outcomes. The 95% block interval for the accuracy difference was −0.28 to +1.29 percentage points. Brier loss fell from 0.50781 to 0.50434. The loss reduction had a descriptive 95% interval of 0.00116 to 0.00566. We compared feature sets on this period, so fresh observations are needed. Brier loss measures overall probability error. Check the predicted and observed frequencies in the app for calibration. [Scoring and calibration](https://scikit-learn.org/stable/modules/calibration.html)
+
+We then ran the same procedure on the final 100 target dates of each year. Each window uses that year's last 360 sessions, including the warm-up and training dates. We refit every 20 sessions on earlier resolved outcomes. The rows below weight dates equally.
+
+| Year | Comparable outcomes | Frequency | Previous blend | Chart model |
+|---|---:|---:|---:|---:|
+| 2019 | 7,275 | 47.74% | 47.91% | 47.70% |
+| 2020 | 11,377 | 44.44% | 50.15% | 51.33% |
+| 2021 | 13,437 | 48.49% | 56.81% | 57.83% |
+| 2022 | 15,778 | 54.25% | 55.07% | 55.15% |
+| 2023 | 20,408 | 54.31% | 56.42% | 56.27% |
+| 2024 | 23,100 | 53.00% | 52.11% | 52.93% |
+| 2025 | 23,331 | 55.19% | 53.92% | 55.05% |
+| 700 dates | 114,706 | 51.06% | 53.20% | 53.75% |
+
+Across these windows the earlier blend scored 0.53895 Brier loss and the chart model 0.53739. The latter had lower loss in six years. These are selected portions of each year. The directory and sector labels reflect the December 2026 snapshot, so there may be survivorship bias. Run `python forecast/chart_check.py --archive path/to/dec17.zip` using the [verified archive](v6model.md). The [saved scores](chart_check.json) include all 35 fit boundaries.
+
+### Two later sessions
+
+For the December 21 close, the chart model matched 161 of 257 eligible outcomes versus 164 for the earlier blend. This compares December 18 estimates from the rebuilt snapshot with the earlier `out.json` at Git revision `208d9f1`. For December 22, a refit with the source truncated at December 21 matched 141 of 253 versus 135. We checked consecutive closes using the 0.02 percentage point continuity rule. These checks used a later archive and are retrospective. Two dates provide little independent evidence. [December 22 source](https://github.com/binayabaral/nepal-market-data/tree/599c04f975a22cf0fb5768d0b208fca2b6521175)
+
+## Original study
+
 **The primary procedure did not establish extra forecasting skill.** In its 40-date calibration period, a simple historical frequency estimate beat every tested blend. That procedure consequently gives the same probability vector to every eligible share within a refit block. The separately displayed company-specific estimate did better in the subsequent historical comparison. Its inclusion in the display was a later decision and needs confirmation on genuinely new dates.
 
 ## Results for the 16 December 2026 snapshot

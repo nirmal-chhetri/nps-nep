@@ -102,12 +102,20 @@ function deep(x){
  const vs=(a,b)=>a===b?'equal to':a>b?'above':'below';
  const price20=x.mom==null?'Insufficient history for a 20-session comparison.':'The close is '+vs(b.c,b.s20)+' the 20-day average and '+(b.c>x.roof?'above the previous high.':b.c<x.floor?'below the previous low.':'inside the previous 20-day range.');
  const mom=b.rsi==null?'RSI needs 14 linked price changes.':(b.rsi>70?'RSI is above 70.':b.rsi<30?'RSI is below 30.':'RSI is between 30 and 70.')+(b.sig==null?' MACD is warming up.':' MACD is '+vs(b.macd,b.sig)+' its signal line.')+' Neither predicts a reversal on its own.';
- const flow=t.vwap20==null?'The typical price needs 20 consecutive bars.':'The close is '+vs(b.c,t.vwap20)+' the volume-weighted typical price. OBV restarts when price links break.';
+ let flow='The typical price needs 20 consecutive bars.';
+ if(t.vwap20!=null){
+  flow='The close is '+vs(b.c,t.vwap20)+' the volume-weighted typical price. ';
+  if(Math.abs(t.cmf20)<.005)flow+='Volume-weighted closes were near the middle of daily ranges.';
+  else flow+='Weighted by volume, closes leaned toward daily '+(t.cmf20>0?'highs.':'lows.');
+ }
  const risk=t.beta20==null?'No stable comparison with NEPSE is available.':'A 1% NEPSE move was associated with a '+signed(t.beta20,2,'%')+' move in this share over the last 20 returns. The relationship can change.';
  let body=card('Trend & range',price20,[['Simple average · 20 / 50 / 200',[b.s20,b.s50,b.s200].map(v=>fmt(v)).join(' / ')],['Prior 20 low / high',fmt(x.floor)+' / '+fmt(x.roof)],['Bollinger bands · 20, ±2σ',fmt(b.lower)+' / '+fmt(b.upper)],['ADX · 14',fmt(t.adx)],['Positive / negative DI',fmt(t.plusDI)+' / '+fmt(t.minusDI)]])+
  card('Momentum',mom,[['RSI · 14',fmt(b.rsi)],['MACD · 12, 26 / Signal · 9',fmt(b.macd)+' / '+fmt(b.sig)],['Histogram',b.sig==null?'—':signed(b.macd-b.sig,3)],['Stochastic %K / %D',fmt(t.k)+' / '+fmt(t.d)],['20-day return',signed(x.mom,2,'%')]])+
- card('Volume & liquidity',flow,[['Shares traded',fmt(b.v,0)],['Volume vs prior 20-day mean',t.volumeRatio==null?'—':fmt(t.volumeRatio)+'×'],['Typical-price VWAP · 20',rs(t.vwap20)],['On-balance volume',fmt(t.obv,0)],['Turnover / 20-day average',short(b.t)+' / '+short(x.adv)]])+
- card('Risk & NEPSE',risk,[['ATR · 14',rs(b.atr)],['Daily volatility · 20',t.vol20==null?'—':fmt(t.vol20)+'%'],['Below 20-day peak',signed(t.drawdown20,2,'%')],['Beta / correlation · 20',fmt(t.beta20)+' / '+fmt(t.corr20)],['Return relative to index · 20',signed(t.rs20,2,'%')]]);
+ card('Volume & liquidity',flow,[['Shares traded',fmt(b.v,0)],['Volume vs prior 20-day mean',t.volumeRatio==null?'—':fmt(t.volumeRatio)+'×'],['Typical-price VWAP · 20',rs(t.vwap20)],['On-balance volume',fmt(t.obv,0)],['Turnover / 20-day average',short(b.t)+' / '+short(x.adv)],
+  ['Chaikin money flow · 20',signed(t.cmf20,3)],['Signed volume share · 20',pct(t.signedVolume20)],
+  ['Volume · last 5 vs prior 15',t.volumeTrend==null?'—':fmt(t.volumeTrend)+'×']])+
+ card('Risk & NEPSE',risk,[['ATR · 14',rs(b.atr)],['Daily volatility · 20',t.vol20==null?'—':fmt(t.vol20)+'%'],['Below 20-day peak',signed(t.drawdown20,2,'%')],['Beta / correlation · 20',fmt(t.beta20)+' / '+fmt(t.corr20)],['Return relative to index · 20',signed(t.rs20,2,'%')],
+  ['True range · 5 vs 20',t.rangeRatio==null?'—':fmt(t.rangeRatio)+'×']]);
  const pivots=expanded.series.slice(-b.n).flatMap(z=>z.pivots).slice(-6).reverse();
  const swings=pivots.length?table(['Swing','Price','Occurred','Confirmed','RSI','Price vs prior','RSI change'],pivots.map(p=>[p.kind,rs(p.value),day(T.cal[p.day]),day(T.cal[p.confirmed]),fmt(p.rsi),signed(p.priceChangePct,2,'%'),signed(p.rsiChange)])):empty('No confirmed pivots since the last break.');
  const score=A.bySymbol[ticker]?.turn;
@@ -123,7 +131,7 @@ function deep(x){
  $('expert').innerHTML='<div class="pairs">'+body+'</div>'+netDetail(ticker)+'<details class="sheet"><summary>Confirmed swing highs and lows</summary>'+swings+'<p>Each swing must beat the two bars on either side. RSI and price changes compare swings of the same kind. A swing is confirmed two sessions later.</p></details>'+
  '<details class="sheet"><summary>Forecast history · '+esc(ticker)+'</summary><p>'+hits+' of '+rows.length+' comparable closes matched the experimental model’s most likely outcome. Small samples can mislead.</p>'+trading+table(['Made on','Up','Flat','Down','Next close','Observed'],rows.reverse())+'</details>'+
  '<details class="sheet"><summary>Data quality &amp; formulas <span class="summaryHint">'+b.n+' linked bars</span></summary><p>Raw prices · '+x.bars.length+' valid bars, '+b.n+' since the last reset. A missing session or a mismatch over 0.02 percentage points between reported and raw price changes restarts indicators. A break can reflect a corporate action or a data error. We do not infer its cause.</p><p>NEPSE is rescaled to the first visible close. VWAP uses daily typical price weighted by shares traded. Bands use population standard deviation. Volatility is the sample standard deviation of daily returns. RSI, ADX and ATR use Wilder smoothing. Dashes indicate insufficient data. Chart ranges represent up to 20, 60, 120 or 250 recorded sessions.</p><button id="saveBars" class="quiet">Export daily chart data ↓</button></details>';
- $('saveBars').onclick=()=>{const keys=['o','h','l','c','v','t','broken','s20','s50','s200','rsi','atr','macd','sig','upper','lower','adx','plusDI','minusDI','k','d','obv','vwap20','vol20','drawdown20','beta20','corr20'];csv(ticker+'-chart.csv',[['date',...keys],...x.bars.map((r,i)=>[T.cal[r.day],...keys.map(k=>r[k]??expanded.series[i][k])])])};
+ $('saveBars').onclick=()=>{const keys=['o','h','l','c','v','t','broken','s20','s50','s200','rsi','atr','macd','sig','upper','lower','adx','plusDI','minusDI','k','d','obv','vwap20','vol20','drawdown20','beta20','corr20','high20','low20','volumeRatio','cmf20','signedVolume20','volumeTrend','rangeRatio','rs20','gap'];csv(ticker+'-chart.csv',[['date',...keys],...x.bars.map((r,i)=>[T.cal[r.day],...keys.map(k=>r[k]??expanded.series[i][k])])])};
 }
 function csv(name,rows){
  const q=x=>'"'+(typeof x==='string'&&/^[=+@\-\t\r]/.test(x)?"'":'')+String(x??'').replaceAll('"','""')+'"';
@@ -132,18 +140,23 @@ function csv(name,rows){
 group('ranges',v=>{range=+v;showAnalysis()});group('kind',v=>{kind=v;showAnalysis()});
 $('advanced').onclick=()=>{expert=!expert;kind=expert?'candle':'line';showAnalysis()};
 $('layers').onchange=drawAnalysis;
-$('try').onclick=()=>{mode='replay';$('rule').value=outlook?'net'+outlook:'turn';location.hash='sandbox'};
+$('try').onclick=()=>{
+ if(outlook===20){Six.openCompany(ticker);return}
+ mode='replay';$('rule').value=outlook?'net'+outlook:'turn';location.hash='sandbox'
+};
 function evidence(){
  const model=R.models.experimental,base=R.models.frequency;
  $('scoreHint').textContent='5-day rule · '+(A.models.net5.fills?rs(A.models.net5.mean)+' mean profit or loss':'No trades')+'    /    '+pct(model.accuracy)+' next-close accuracy';
- const nm={frequency:'Past frequencies',shared:'Market + sector',logistic:'Company logistic',boosted:'Boosted trees',ensemble:'Original calibrated blend',experimental:'Experimental 50/50 blend'};
+ const nm={frequency:'Past frequencies',shared:'Market + sector',logistic:'Company logistic',boosted:'Boosted trees',ensemble:'Original calibrated blend',previous:'Previous 50/50 blend',experimental:'Chart model · 50/50'};
  const scores=Object.entries(nm).map(([key,title])=>{const m=R.models[key],row=[title,pct(m.accuracy,2),fmt(m.brier,5),fmt(m.move,5),fmt(m.logloss,5)];row.feature=key==='experimental';return row});
  const cmp=R.experimentalComparisons.shared.brier;
+ const earlier=F.earlier;
  const followUp=T.end==='2026-12-16'?'<p><b>One later day · 17 Dec 2026.</b> Using delayed last trades after market hours, the blend matched 170 of 258 comparable moves. The frequency model matched 161. One changed reference was excluded. These provisional prices can differ from the final close. A single day gives little evidence.</p>':'';
  $('evaluation').innerHTML=note('<b>Experimental result.</b> Across '+R.dates+' dates, the experimental direction model called the next move correctly '+pct(model.accuracy)+' of the time. Using only past frequencies got '+pct(base.accuracy)+'. These figures do not measure profit.')+
  '<p>'+day(R.start)+' to '+day(R.end)+' · '+fmt(R.scored,0)+' comparable outcomes from '+fmt(R.issued,0)+' forecasts for '+R.symbols+' symbols. Each day has equal weight. The highest probability counts as the call. Lower loss is better.</p>'+
  table(['Model','Accuracy','Brier loss','Brier on moves','Log loss'],scores)+followUp+
- '<p>We combined company logistic regression and gradient-boosted trees using '+R.features.length+' inputs. The earlier calibration period gave that blend '+pct(R.weight,0)+' weight and past frequencies '+pct(1-R.weight,0)+' in the original model. We chose to show the separate 50/50 blend after examining the data. Its performance needs new, independent testing.</p>'+
+ '<h3>Earlier year-end tests · 2019–2025</h3><p>On the last 100 trading dates of each year, the chart model matched '+pct(earlier.scores.experimental_accuracy,2)+' of next closes versus '+pct(earlier.scores.previous_accuracy,2)+' for the earlier blend and '+pct(earlier.scores.frequency_accuracy,2)+' for past frequencies. The comparison covers '+fmt(earlier.scored,0)+' outcomes across '+earlier.dates+' dates.</p>'+
+ '<p>The chart model averages logistic regression and boosted trees with '+R.chart_features.length+' inputs, including gaps, candle position, money flow and changes in volume. Compared with the earlier '+R.features.length+'-input blend, accuracy changed by '+signed(100*R.chart_gain.accuracy.delta,2,' percentage points')+' (95% interval '+R.chart_gain.accuracy.interval.map(v=>signed(100*v,2)).join(' to ')+'). We selected the chart inputs after comparing these dates. Independent testing is still needed.</p>'+
  '<p>Five consecutive 20-day tests refit only on outcomes known at the time. Compared with the market and sector model, the experimental blend reduced Brier loss by '+signed(cmp.delta,5)+' (95% interval '+signed(cmp.interval[0],5)+' to '+signed(cmp.interval[1],5)+'). Whole dates were resampled in 10-day blocks. These exploratory comparisons have no adjustment for multiple tests.</p>'+
  '<div class="pairs"><div><h3 class="subhead">By market trend</h3>'+table(['NEPSE · 20 days','Days','Blend','Baseline'],Object.entries(R.regimes).map(([k,r])=>[({falling:'Below −3%',middle:'−3% to +3%',rising:'Above +3%'})[k],r.dates,pct(r.models.experimental.accuracy),pct(r.models.frequency.accuracy)]))+'</div><div><h3 class="subhead">Predicted and observed rises</h3>'+table(['Probability','Cases','Predicted','Observed'],R.experimentalCalibration.up.bins.map(c=>[c.bin*10+'–'+(c.bin+1)*10+'%',fmt(c.n,0),pct(c.mean),pct(c.actual)]))+'</div></div>'+
  '<p>The odds assume the share has a comparable close on the next index day. Missing observations, later revisions and a fixed company directory may bias results. The estimated direction covers close to close. A paper trade starts at a later price and includes fees. The research kit contains the full method, raw scores and tests.</p>';

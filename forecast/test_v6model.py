@@ -44,6 +44,39 @@ class Model(unittest.TestCase):
         x = pd.DataFrame(dict(day=[1]*11,fit=[9,9,9]+[0]*8,net=[np.nan]+[.2]*10))
         self.assertEqual(x[m.mark(x,'fit')].index.tolist(),[0,1])
 
+    def test_peer_features_and_predictions_match_one_day_at_a_time(self):
+        _,idx,_,sectors,cube,*_ = m.train.read_bars(self.vintage)
+        origin = m.long.prepare(idx[-23:],cube[-23:])[0]
+        x = m.features(origin,idx[-23:],cube[-23:],sectors)
+        weights = self.obj['weights']
+        prob,estimate = m.apply(x,weights)
+        np.testing.assert_allclose(x.groupby('day')[m.COLS].mean(),0,atol=1e-12)
+        for t in x.day.unique():
+            mask = x.day==t
+            one = m.apply(x[mask],weights)
+            np.testing.assert_allclose(one[0],prob[mask],atol=1e-12)
+            np.testing.assert_allclose(one[1],estimate[mask],atol=1e-12)
+        # The day's peers include rows that will later be impossible to score.
+        changed = origin.assign(net=np.where(origin.j%2,0,np.nan))
+        second = m.features(changed,idx[-23:],cube[-23:],sectors)
+        pd.testing.assert_frame_equal(x[m.COLS],second[m.COLS])
+
+    def test_drivers_use_neutral_peer_ranks(self):
+        _,idx,names,sectors,cube,*_ = m.train.read_bars(self.vintage)
+        idx,cube = idx[-21:],cube[-21:]
+        x = m.features(m.long.prepare(idx,cube)[0],idx,cube,sectors)
+        weights = self.obj['weights']
+        forecasts,drivers = m.latest(self.vintage, weights)
+        self.assertEqual(drivers.keys(),forecasts.keys())
+        for i in x.index[:5]:
+            symbol = names[x.j[i]]
+            self.assertEqual(len(drivers[symbol]),3)
+            for name,change in drivers[symbol].items():
+                neutral = x.copy()
+                neutral.loc[i,'rank_'+name] = 0.
+                self.assertAlmostEqual(forecasts[symbol]['net'] - m.apply(neutral,weights)[1][i],
+                                       change,places=7)
+
     def test_predictions_and_dates(self):
         tape = self.vintage
         result = m.predict(tape)
@@ -63,12 +96,18 @@ class Model(unittest.TestCase):
         r = self.obj['report']
         for fold in r['folds']:
             self.assertLess(fold['trained_through'],fold['start'])
-        for name in ('top','all','momentum','v5'):
+        for name in ('top','all','momentum','v5','original'):
             group = r[name]
             self.assertEqual(group['scored']+group['missing'],group['issued'])
             self.assertLess(group['stress'],group['net'])
         self.assertEqual(sum(g['scored'] for g in r['calibration']),r['scored'])
         self.assertEqual(sum(f['all']['issued'] for f in r['folds']),r['issued'])
+        self.assertLessEqual(r['profitable_calls'],r['profit_calls'])
+        self.assertLessEqual(r['profitable_calls'],r['profitable_cases'])
+        for name in ('prob','original_prob','base'):
+            key={'prob':'brier','original_prob':'original_brier','base':'base_brier'}[name]
+            self.assertAlmostEqual(r[key],sum(f['brier'][name]*f['all']['dates']
+                                              for f in r['folds'])/r['dates'])
 
 
 if __name__=='__main__':

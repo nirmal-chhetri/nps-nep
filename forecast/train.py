@@ -16,13 +16,17 @@ from threadpoolctl import threadpool_limits
 
 HERE = Path(__file__).resolve().parent
 SEED = 20261216
-MODELS = ('frequency', 'shared', 'logistic', 'boosted', 'ensemble', 'experimental')
+MODELS = ('frequency', 'shared', 'logistic', 'boosted', 'ensemble', 'previous', 'experimental')
 CONTROL = [p+'_'+v for p in ('market','sector') for v in ('mean','sd','up','flat','count')]
 CONTROL += ['index1','index5','index20','index_vol20']
 FULL = CONTROL + ['ret','mom3','mom5','mom10','mom20','reversal','avg5','avg20',
                   'vol5','vol20','downside','strength14','atr14','position20','flat20',
                   'gap','body','location','relative_volume','relative_turnover','turnover',
                   'relative_index','relative_sector','cross_section']
+CHART = FULL + ['prior_volume','cmf','vwap_gap','signed_volume','volume_trend','drawdown',
+                'range_ratio','stochastic','gap_z','intra_z','return_z','prev_return',
+                'prev_loc','rel_loc','close_pressure','loc_5','avg_gap','max_ret','min_ret',
+                'trend','max_v','close_vwap','price','excess','residual','share_range','closing_move']
 LABELS = ('down','flat','up')
 FOLD = 20
 
@@ -112,6 +116,78 @@ def features(prices,names,sectors,cube,eligible):
     return x
 
 
+def _chart_window(x, cube, direction):
+    """Twenty linked changes per row. Chunk the rolling windows for the full archive."""
+    day, company = x.day.to_numpy(), x.j.to_numpy()
+    sessions = day[:, None] - np.arange(19, -1, -1)
+    company = company[:, None]
+    high = cube[sessions, company, 1]
+    low = cube[sessions, company, 2]
+    close = cube[sessions, company, 3]
+    previous = cube[sessions-1, company, 3]
+    volume = cube[sessions, company, 4]
+    total = volume.sum(axis=1)
+    last = close[:, -1]
+    location = safe_ratio(2*close-high-low, high-low)
+    typical = (high+low+close)/3
+    true_range = np.maximum(high, previous) - np.minimum(low, previous)
+    bottom = low[:, -14:].min(axis=1)
+    top = high[:, -14:].max(axis=1)
+    signals = pd.DataFrame({
+        'prior_volume': np.log(cube[sessions-1, company, 4].mean(axis=1)),
+        'cmf': (location*volume).sum(axis=1)/total,
+        'vwap_gap': last / ((typical*volume).sum(axis=1)/total) - 1,
+        'signed_volume': (np.sign(close-previous)*volume).sum(axis=1)/total,
+        'volume_trend': np.log(volume[:, -5:].mean(axis=1)/volume[:, :-5].mean(axis=1)),
+        'drawdown': last/close.max(axis=1) - 1,
+        'range_ratio': safe_ratio(true_range[:, -5:].mean(axis=1),
+                                  true_range.mean(axis=1), 1.),
+        'daily_return': last/previous[:, -1] - 1,
+        'opening_gap': cube[day, company[:, 0], 0]/previous[:, -1] - 1,
+        'stochastic': safe_ratio(last-bottom, top-bottom, .5),
+    }, index=x.index)
+    if not direction:
+        return signals
+
+    # Normalize today's open, body and return using the preceding 19 changes.
+    def surprise(values):
+        past = values[:, :-1]
+        return safe_ratio(values[:, -1]-past.mean(axis=1), past.std(axis=1)).clip(-4, 4)
+
+    opening = cube[sessions, company, 0]
+    amount = cube[day, company[:, 0], 5]
+    returns = (close-previous)/previous
+    gaps = opening/previous - 1
+    signals = signals.drop(columns=['daily_return', 'opening_gap'])
+    signals['gap_z'] = surprise(gaps)
+    signals['intra_z'] = surprise(close/opening - 1)
+    signals['return_z'] = surprise(returns)
+    signals['prev_return'] = returns[:, -2]
+    signals['prev_loc'] = location[:, -2]
+    signals['rel_loc'] = location[:, -1] - location[:, :-1].mean(axis=1)
+    signals['close_pressure'] = location[:, -1] * x.relative_volume.clip(-3, 3)
+    signals['loc_5'] = location[:, -5:].mean(axis=1)
+    signals['avg_gap'] = gaps.mean(axis=1)
+    signals['max_ret'] = returns.max(axis=1)
+    signals['min_ret'] = returns.min(axis=1)
+    signals['trend'] = safe_ratio(last-close.mean(axis=1), close.std(axis=1))
+    signals['max_v'] = np.log(volume[:, -1]/volume[:, :-1].max(axis=1))
+    signals['close_vwap'] = np.log(last*volume[:, -1]/amount).clip(-.1, .1)
+    signals['price'] = np.log(last)
+    signals['excess'] = x.ret - x.market_mean
+    signals['residual'] = safe_ratio(signals.excess, x.vol20).clip(-4, 4)
+    signals['share_range'] = (high[:, -1]-low[:, -1])/last
+    signals['closing_move'] = np.sign(x.ret) * np.minimum(x.ret.abs()/.1, 1)**4
+    return signals
+
+
+def chart_signals(x, cube, *, direction=False):
+    signals = pd.concat([_chart_window(x.iloc[i:i+25000], cube, direction)
+                         for i in range(0, len(x), 25000)])
+    require(np.isfinite(signals.to_numpy()).all(), 'Invalid chart signals')
+    return signals
+
+
 def label(x,close,seen,valid,link):
     # Outcomes are attached only after all predictor rows have been selected.
     x=x.copy()
@@ -129,10 +205,11 @@ def label(x,close,seen,valid,link):
 def panel(snapshot):
     dates,idx,names,sectors,cube,seen,valid,link,eligible=read_bars(snapshot)
     x=features(idx,names,sectors,cube,eligible)
+    x=pd.concat([x,chart_signals(x,cube,direction=True)],axis=1)
     return dates,label(x,cube[:,:,3],seen,valid,link)
 
 
-def fit_block(x,dates,start,end):
+def fit_block(x,dates,start,end, *, chart=True):
     # Origin t uses outcome labels through t, i.e. rows whose own origin is < t.
     tr=x[(x.day<start) & (x.y>=0)]
     te=x[(x.day>=start)&(x.day<end)].copy().reset_index(drop=True)
@@ -142,16 +219,25 @@ def fit_block(x,dates,start,end):
     wt=1/tr.groupby('day').day.transform('size').to_numpy()
     freq=np.bincount(y,weights=wt,minlength=3)+1
     out={'frequency':np.tile(freq/freq.sum(),(len(te),1))}
-    for name,cols in [('shared',CONTROL),('logistic',FULL)]:
+    def linear(cols):
         scaler=StandardScaler().fit(tr[cols],sample_weight=wt)
         model=LogisticRegression(C=1.,max_iter=600,tol=1e-8,solver='lbfgs')
         model.fit(scaler.transform(tr[cols]),y,sample_weight=wt)
-        out[name]=model.predict_proba(scaler.transform(te[cols]))
-    boosted=HistGradientBoostingClassifier(loss='log_loss',max_iter=65,learning_rate=.05,
-        max_leaf_nodes=9,max_depth=4,min_samples_leaf=250,l2_regularization=20,
-        max_bins=96,early_stopping=False,random_state=SEED)
-    boosted.fit(tr[FULL],y,sample_weight=wt/wt.mean())
-    out['boosted']=boosted.predict_proba(te[FULL])
+        return model.predict_proba(scaler.transform(te[cols]))
+
+    def trees(cols):
+        boosted=HistGradientBoostingClassifier(loss='log_loss',max_iter=65,learning_rate=.05,
+            max_leaf_nodes=9,max_depth=4,min_samples_leaf=250,l2_regularization=20,
+            max_bins=96,early_stopping=False,random_state=SEED)
+        boosted.fit(tr[cols],y,sample_weight=wt/wt.mean())
+        return boosted.predict_proba(te[cols])
+
+    out['shared'] = linear(CONTROL)
+    out['logistic'] = linear(FULL)
+    out['boosted'] = trees(FULL)
+    out['previous'] = blend(out, 1.)
+    if chart:
+        out['experimental'] = (linear(CHART) + trees(CHART))/2
     for key,p in out.items():
         require(p.min()>0 and np.allclose(p.sum(axis=1),1),'Invalid probabilities for '+key)
     meta=dict(origin=dates[start],last_origin=dates[end-1],trained_through=dates[int(tr.day.max())+1],
@@ -251,7 +337,12 @@ def evaluate(hist,probs,dates):
         if candidate=='ensemble':
             report['supported']=supported
     report['experimentalCalibration']=calibration(t,prices['experimental'])
-    report['experimentalDescription']='Post hoc display of equal company logistic and boosted weights'
+    report['experimentalDescription']='Exploratory chart signals with equal logistic and boosted weights'
+    report['chart_features'] = CHART
+    gains = {'accuracy': daily.experimental_accuracy - daily.previous_accuracy,
+             'brier': daily.previous_brier - daily.experimental_brier}
+    report['chart_gain'] = {k:dict(delta=float(d.mean()), interval=bootstrap(d,10))
+                            for k,d in gains.items()}
     report['regimes']={}
     ix=t.groupby('day').index20.first()
     for name,filter_ in [('falling',ix<-.03),('middle',ix.abs()<=.03),('rising',ix>.03)]:
@@ -271,14 +362,13 @@ def train(snapshot):
     out={m:[] for m in MODELS}
     log=[]
     with threadpool_limits(limits=1):
-        validation,vprobs,meta=fit_block(x,dates,n-141,forecast_start)
+        validation,vprobs,meta=fit_block(x,dates,n-141,forecast_start,chart=False)
         alpha,grid=calibrate(validation,vprobs)
         print('Calibration',meta['origin'],'through',dates[forecast_start],'blend',alpha,flush=True)
         for start in range(forecast_start,n,FOLD):
             stop=min(start+FOLD,n)
             frame,probs,fold=fit_block(x,dates,start,stop)
             probs['ensemble']=blend(probs,alpha)
-            probs['experimental']=blend(probs,1.)
             for d,s,p in zip(frame.day,frame.symbol,rounded(probs['experimental']).tolist()):
                 experimental[dates[d]][s]=p
             for d,s,p in zip(frame.day,frame.symbol,rounded(probs['ensemble']).tolist()):
@@ -298,8 +388,8 @@ def train(snapshot):
                                'grid':{str(k):v for k,v in grid.items()}},
         order=list(LABELS),target='Next NEPSE index date, conditional on a comparable fresh close',
         features=FULL,shared_features=CONTROL,source_revision=snapshot.get('rev'),
-        protocol_sha256=sha256((HERE/'protocol.md').read_bytes()).hexdigest(),
-        extension_sha256=sha256((HERE/'extension.md').read_bytes()).hexdigest(),
+        protocol_sha256=sha256((HERE/'protocol.md').read_bytes().replace(b'\r\n',b'\n')).hexdigest(),
+        extension_sha256=sha256((HERE/'extension.md').read_bytes().replace(b'\r\n',b'\n')).hexdigest(),
         versions=dict(sklearn=sklearn.__version__,numpy=np.__version__,pandas=pd.__version__))
     return dict(asof=dates[-1],predictions=predictions,experimental=experimental,report=report)
 

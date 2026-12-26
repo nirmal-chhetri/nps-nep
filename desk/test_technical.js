@@ -29,13 +29,18 @@ near(last.vol20,5.367474539507064);
 near(last.gap,8);
 near(last.obv,53);
 near(last.volumeRatio,31/20.5);
+near(last.cmf20,-0.09234772978959026);
+near(last.signedVolume20,26/430);
+near(last.volumeTrend,29/19);
+near(last.rangeRatio,208/145);
 near(last.beta20,1);
 near(last.corr20,1);
 near(last.rs20,0);
 assert.equal(s[5].obv,s[4].obv);
 for (const [key,count] of Object.entries({
   obv:1, gap:2, k:14, d:16, plusDI:15, minusDI:15, adx:28, drawdown20:20,
-  vwap20:20, rs20:21, vol20:21, corr20:21, beta20:21, high20:21, low20:21, volumeRatio:21
+  vwap20:20, rs20:21, vol20:21, corr20:21, beta20:21, high20:21, low20:21, volumeRatio:21,
+  cmf20:20, signedVolume20:21, volumeTrend:20, rangeRatio:21
 })) {
   assert.equal(s.findIndex(z => z[key] !== null)+1,count,key+' warmup');
 }
@@ -57,7 +62,12 @@ near(run(tiedDecimal).summary.minusDI,0);
 near(run(tiedDecimal).summary.adx,0);
 const flat = path(42,day=>({ ...bar(50,day,0), h:50, l:50 }));
 const z = run(flat).summary;
-for (const k of ['k','d','vwap20','volumeRatio','beta20','corr20']) assert.equal(z[k],null,k);
+for (const k of ['k','d','vwap20','volumeRatio','beta20','corr20','cmf20','signedVolume20',
+                 'volumeTrend','rangeRatio']) assert.equal(z[k],null,k);
+const unchanged = run(flat.map(b=>({...b,v:10}))).summary;
+near(unchanged.cmf20,0);
+near(unchanged.signedVolume20,0);
+near(unchanged.volumeTrend,1);
 for (const k of ['adx','plusDI','minusDI','obv','gap','drawdown20','vol20','rs20']) near(z[k],0);
 assert.match(z.quality,/Zero volume/);
 const fixedShare = run(flat, rising.map(b=>b.c)).summary;
@@ -98,6 +108,10 @@ assert.equal(swing[4].pivots[0].confirmed,4);
 assert.equal(swing[4].pivots[0].day,2);
 assert.equal(swing[4].pivots[0].kind,'high');
 assert.equal(swing[6].pivots[0].kind,'low');
+const highs = run([10,12,19,15,11,12,24,18,15].map((c,i)=>bar(c,i))).summary.pivots;
+assert.equal(highs[0].priorDay,2);
+near(highs[0].priceChangePct,25);
+near(last.pivots[0].priceChangePct,100*(bars[28].l/bars[23].l-1));
 
 // Every value, including comparisons with previous pivots, restarts on a break.
 const tail = bars.map((b,i)=>({...b,day:i+50,broken:i===0}));

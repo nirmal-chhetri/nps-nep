@@ -11,8 +11,16 @@
 <p role="status" id="sixStatus"></p></article>
 <div id="sixResults">
 <article id="sixAnswer" aria-live="polite"></article>
-<article><div class="row"><h2>Compare 100-share trades</h2><div class="controls"><input id="sixSearch" type="search" placeholder="Search company" aria-label="Find a company in V6"><button id="sixCsv" class="quiet">Export CSV ↓</button></div></div>
-<p class="muted" id="sixCount"></p><div id="sixRows"></div><button class="quiet" id="sixMore">Show more ↓</button></article>
+<article><div class="row"><h2>Compare companies</h2><button id="sixCsv" class="quiet">Export CSV ↓</button></div>
+<div id="sixMarket"></div>
+<div class="controls" id="sixFilters">
+<label>Rank by<select id="sixOrder"><option value="v6">V6 net · 20 sessions</option><option value="net">Sector model net · 20 sessions</option><option value="rise">Rise chance · next close</option></select></label>
+<label>Sector<select id="sixIndustry"><option value="">All sectors</option></select></label>
+<label>Company<input id="sixSearch" type="search" placeholder="Symbol or name"></label>
+</div>
+<p id="sixMethod"></p>
+<label id="sixFifthLabel" hidden><input type="checkbox" id="sixFifth"> Only show the highest fifth across the market</label>
+<p class="muted" id="sixCount" aria-live="polite"></p><div id="sixRows"></div><button class="quiet" id="sixMore">Show more ↓</button></article>
 <details class="sheet" id="sixAudit"><summary>How well has it worked?</summary><div id="sixEvidence"></div></details>
 </div>
 <details class="sheet" id="futurePlan"><summary>Where can NEPSE Desk go?</summary>@@ROADMAP@@</details>

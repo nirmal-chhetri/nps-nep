@@ -90,9 +90,11 @@ def bundle(tape,issue):
     from . import v6model
     model=json.loads((HERE/'v6model.json').read_bytes())
     context=json.loads((HERE/'v6context.json').read_bytes())
-    digest=sha256(b''.join((HERE/f).read_bytes() for f in ['v6model.json','v6model.py','forward6.py'])).hexdigest()
+    sources = ['v6model.json','v6model.py','forward6.py','train.py','long.py','net.py']
+    digest=sha256(b''.join((HERE/f).read_bytes().replace(b'\r\n',b'\n') for f in sources)).hexdigest()
     if tape['end']<model['trained_through']:raise ValueError('Forecast snapshot precedes training')
-    predictions=v6model.predict(tape)
+    predictions, drivers = v6model.latest(tape, model['weights'])
     if issue:freeze(tape,predictions,digest)
     return dict(model=digest,report=model['report'],trained=model['trained_through'],predictions=predictions,
+                drivers=drivers,
                 context=context if context['asof']==tape['end'] and context['source']['market_sha256']==sha256((HERE.parent/'desk/market.json').read_bytes()).hexdigest() else None,forward=evaluate(tape,digest))
