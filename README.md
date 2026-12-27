@@ -1,5 +1,15 @@
 # NEPSE Desk V6
 
+> **Project closed · 27 December 2026.** The final five-year portfolio lost **2.00%** after modeled costs while the NEPSE price index gained **8.18%**. Only the drawdown criterion passed. We ended development of the stock picker. The app and its adviser remain available for historical research and simulation only.
+>
+> [Research findings and archive guide](RESEARCH.md) · [Final backtest](forecast/research/final/README.md) · [Trade ledger](forecast/research/final/main_trades.csv) · [Daily balances](forecast/research/final/daily.csv)
+
+## Archived application guide
+
+The instructions below describe the saved software. The closing test evaluated a quarterly investment strategy. It did not validate the app's individual recommendations.
+
+In **Analysis**, select any share and choose **Set my limits**. Enter the amount available for that company, the loss you could absorb and your longest holding period. The [personal adviser](desk/adviser.md) gives a practice decision and duration. Use **Why?** for the checks or **Test saved close** for a historical result when prices are stale.
+
 In **Planner → V6 → Compare companies**, choose **Sector model net** or **Rise chance** to inspect the [sector and volatility study](forecast/sector.md). The rise screen can restrict the list to the market’s highest fifth before filtering by sector. The estimated 20-session net return uses a next-open entry. A next-close rise can occur before entry. These experimental views leave the budget checks unchanged.
 
 In **Analysis**, choose **Next close** for the 65-input direction forecast or **20 days** for a 100-share after-cost estimate and its three largest peer-rank effects. **Expert view** shows the rolling 20-day channel, money flow, relative volume and return versus NEPSE. Inspect each session with the pointer or arrow keys. The [direction study](forecast/README.md) covers 700 earlier dates and a recent 100-date test. The [20-session study](forecast/v6model.md) shows smaller return errors and very few positive calls at the 50% threshold.

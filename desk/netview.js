@@ -30,6 +30,7 @@ function netPair(prob,estimate){
  return '<div class="netPair"><div><span>Chance of profit</span><strong>'+pct(prob)+'</strong></div><div><span>Est. net return</span><strong class="'+tone(estimate)+'">'+ret(estimate)+'</strong></div></div>';
 }
 function forecastCard(x){
+ window.showAdviser();
  $('foreDate').textContent=day(T.end);
  switchGroup('outlooks',outlook);
  $('simulateNow').hidden=outlook===20;

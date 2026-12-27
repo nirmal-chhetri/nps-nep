@@ -1,0 +1,401 @@
+date,symbol,side,reason
+2022-12-12,SADBL,sell,fill
+2022-12-12,SHPC,sell,fill
+2022-12-12,KSBBL,sell,fill
+2022-12-13,SADBL,sell,fill
+2022-12-13,SHPC,sell,fill
+2022-12-13,KSBBL,sell,fill
+2022-12-14,SADBL,sell,fill
+2022-12-14,SHPC,sell,fill
+2022-12-14,KSBBL,sell,fill
+2022-12-15,SADBL,sell,fill
+2022-12-15,SHPC,sell,fill
+2022-12-15,KSBBL,sell,fill
+2022-12-15,SBI,buy,"size, holdings or fill"
+2022-12-18,SADBL,sell,fill
+2022-12-18,SHPC,sell,fill
+2022-12-18,KSBBL,sell,fill
+2022-12-19,SADBL,sell,fill
+2022-12-19,SHPC,sell,fill
+2022-12-19,KSBBL,sell,fill
+2022-12-20,SADBL,sell,fill
+2022-12-20,SHPC,sell,fill
+2022-12-20,KSBBL,sell,fill
+2022-12-21,SADBL,sell,fill
+2022-12-21,SHPC,sell,fill
+2022-12-21,KSBBL,sell,fill
+2022-12-22,SADBL,sell,fill
+2022-12-22,SHPC,sell,fill
+2022-12-22,KSBBL,sell,fill
+2023-03-13,PRVU,sell,bonus lock
+2023-03-13,NGPL,sell,bonus lock
+2023-03-14,PRVU,sell,bonus lock
+2023-03-14,NGPL,sell,bonus lock
+2023-03-15,PRVU,sell,bonus lock
+2023-03-15,NGPL,sell,bonus lock
+2023-03-16,PRVU,sell,bonus lock
+2023-03-16,NGPL,sell,bonus lock
+2023-03-16,NMB,buy,"size, holdings or fill"
+2023-03-16,SHINE,buy,"size, holdings or fill"
+2023-03-16,NTC,buy,"size, holdings or fill"
+2023-03-19,PRVU,sell,bonus lock
+2023-03-19,NGPL,sell,bonus lock
+2023-03-20,PRVU,sell,bonus lock
+2023-03-20,NGPL,sell,bonus lock
+2023-03-22,PRVU,sell,bonus lock
+2023-03-22,NGPL,sell,bonus lock
+2023-03-23,PRVU,sell,bonus lock
+2023-03-23,NGPL,sell,bonus lock
+2023-03-26,PRVU,sell,bonus lock
+2023-03-26,NGPL,sell,bonus lock
+2023-03-27,NGPL,sell,bonus lock
+2023-03-28,NGPL,sell,bonus lock
+2023-03-29,NGPL,sell,bonus lock
+2023-03-30,NGPL,sell,bonus lock
+2023-04-02,NGPL,sell,bonus lock
+2023-04-03,NGPL,sell,bonus lock
+2023-04-04,NGPL,sell,bonus lock
+2023-04-05,NGPL,sell,bonus lock
+2023-04-06,NGPL,sell,bonus lock
+2023-04-09,NGPL,sell,bonus lock
+2023-04-10,NGPL,sell,bonus lock
+2023-04-11,NGPL,sell,bonus lock
+2023-04-12,NGPL,sell,bonus lock
+2023-04-13,NGPL,sell,bonus lock
+2023-04-16,NGPL,sell,bonus lock
+2023-04-17,NGPL,sell,bonus lock
+2023-04-18,NGPL,sell,bonus lock
+2023-04-19,NGPL,sell,bonus lock
+2023-04-20,NGPL,sell,bonus lock
+2023-04-23,NGPL,sell,bonus lock
+2023-04-24,NGPL,sell,bonus lock
+2023-04-25,NGPL,sell,bonus lock
+2023-04-26,NGPL,sell,bonus lock
+2023-04-27,NGPL,sell,bonus lock
+2023-04-30,NGPL,sell,bonus lock
+2023-05-02,NGPL,sell,bonus lock
+2023-05-03,NGPL,sell,bonus lock
+2023-05-04,NGPL,sell,bonus lock
+2023-05-07,NGPL,sell,bonus lock
+2023-05-08,NGPL,sell,bonus lock
+2023-05-09,NGPL,sell,bonus lock
+2023-05-10,NGPL,sell,bonus lock
+2023-05-11,NGPL,sell,bonus lock
+2023-05-14,NGPL,sell,bonus lock
+2023-05-15,NGPL,sell,bonus lock
+2023-05-16,NGPL,sell,bonus lock
+2023-05-17,NGPL,sell,bonus lock
+2023-05-18,NGPL,sell,bonus lock
+2023-05-21,NGPL,sell,bonus lock
+2023-05-22,NGPL,sell,bonus lock
+2023-06-15,NMB,buy,"size, holdings or fill"
+2023-09-11,HIDCL,sell,fill
+2023-09-11,BPCL,sell,fill
+2023-09-11,TRH,sell,fill
+2023-09-12,HIDCL,sell,fill
+2023-09-12,BPCL,sell,fill
+2023-09-12,TRH,sell,fill
+2023-09-13,HIDCL,sell,fill
+2023-09-13,BPCL,sell,fill
+2023-09-13,TRH,sell,fill
+2023-09-17,HIDCL,sell,fill
+2023-09-17,BPCL,sell,fill
+2023-09-17,TRH,sell,fill
+2023-09-17,GUFL,buy,"size, holdings or fill"
+2023-09-18,HIDCL,sell,fill
+2023-09-18,BPCL,sell,fill
+2023-09-18,TRH,sell,fill
+2023-09-19,HIDCL,sell,fill
+2023-09-19,BPCL,sell,fill
+2023-09-19,TRH,sell,fill
+2023-09-21,TRH,sell,fill
+2023-09-24,TRH,sell,fill
+2023-09-25,TRH,sell,fill
+2023-09-26,TRH,sell,fill
+2023-09-27,TRH,sell,fill
+2023-10-01,TRH,sell,fill
+2023-10-02,TRH,sell,fill
+2023-10-03,TRH,sell,fill
+2023-10-04,TRH,sell,fill
+2023-10-05,TRH,sell,fill
+2023-10-08,TRH,sell,fill
+2023-10-09,TRH,sell,fill
+2023-10-10,TRH,sell,fill
+2023-10-11,TRH,sell,fill
+2023-10-12,TRH,sell,fill
+2023-10-16,TRH,sell,fill
+2023-10-17,TRH,sell,fill
+2023-10-18,TRH,sell,fill
+2023-10-19,TRH,sell,fill
+2023-10-29,TRH,sell,fill
+2023-10-30,TRH,sell,fill
+2023-10-31,TRH,sell,fill
+2023-11-01,TRH,sell,fill
+2023-12-11,SHINE,sell,bonus lock
+2023-12-12,SHINE,sell,bonus lock
+2023-12-13,SHINE,sell,bonus lock
+2023-12-14,SHINE,sell,bonus lock
+2023-12-17,SHINE,sell,bonus lock
+2023-12-18,SHINE,sell,bonus lock
+2023-12-19,SHINE,sell,bonus lock
+2023-12-20,SHINE,sell,bonus lock
+2023-12-21,SHINE,sell,bonus lock
+2023-12-24,SHINE,sell,bonus lock
+2023-12-27,SHINE,sell,bonus lock
+2023-12-28,SHINE,sell,bonus lock
+2024-01-01,SHINE,sell,bonus lock
+2024-01-02,SHINE,sell,bonus lock
+2024-01-03,SHINE,sell,bonus lock
+2024-01-04,SHINE,sell,bonus lock
+2024-01-07,SHINE,sell,bonus lock
+2024-01-08,SHINE,sell,bonus lock
+2024-01-09,SHINE,sell,bonus lock
+2024-01-10,SHINE,sell,bonus lock
+2024-01-11,SHINE,sell,bonus lock
+2024-01-14,SHINE,sell,bonus lock
+2024-01-16,SHINE,sell,bonus lock
+2024-01-17,SHINE,sell,bonus lock
+2024-01-18,SHINE,sell,bonus lock
+2024-01-21,SHINE,sell,bonus lock
+2024-01-22,SHINE,sell,bonus lock
+2024-01-23,SHINE,sell,bonus lock
+2024-01-24,SHINE,sell,bonus lock
+2024-01-25,SHINE,sell,bonus lock
+2024-01-28,SHINE,sell,bonus lock
+2024-01-29,SHINE,sell,bonus lock
+2024-01-30,SHINE,sell,bonus lock
+2024-01-31,SHINE,sell,bonus lock
+2024-02-01,SHINE,sell,bonus lock
+2024-02-04,SHINE,sell,bonus lock
+2024-02-05,SHINE,sell,bonus lock
+2024-02-06,SHINE,sell,bonus lock
+2024-02-07,SHINE,sell,bonus lock
+2024-02-08,SHINE,sell,bonus lock
+2024-02-11,SHINE,sell,bonus lock
+2024-02-12,SHINE,sell,bonus lock
+2024-02-13,SHINE,sell,bonus lock
+2024-02-14,SHINE,sell,bonus lock
+2024-02-15,SHINE,sell,bonus lock
+2024-02-18,SHINE,sell,bonus lock
+2024-02-20,SHINE,sell,bonus lock
+2024-02-21,SHINE,sell,bonus lock
+2024-02-22,SHINE,sell,bonus lock
+2024-02-25,SHINE,sell,bonus lock
+2024-02-26,SHINE,sell,fill
+2024-03-12,LBBL,sell,bonus lock
+2024-03-13,LBBL,sell,bonus lock
+2024-03-14,LBBL,sell,bonus lock
+2024-03-17,LBBL,sell,bonus lock
+2024-03-17,PMHPL,buy,"size, holdings or fill"
+2024-03-17,NTC,buy,"size, holdings or fill"
+2024-03-17,HIDCL,buy,"size, holdings or fill"
+2024-03-18,LBBL,sell,bonus lock
+2024-03-19,LBBL,sell,bonus lock
+2024-03-20,LBBL,sell,bonus lock
+2024-03-21,LBBL,sell,bonus lock
+2024-03-25,LBBL,sell,bonus lock
+2024-03-26,LBBL,sell,bonus lock
+2024-03-27,LBBL,sell,bonus lock
+2024-03-28,LBBL,sell,bonus lock
+2024-03-31,LBBL,sell,bonus lock
+2024-04-01,LBBL,sell,fill
+2024-06-16,HEI,buy,"size, holdings or fill"
+2024-06-16,ALICL,buy,"size, holdings or fill"
+2024-06-16,SHLB,buy,"size, holdings or fill"
+2024-12-11,SAHAS,sell,bonus lock
+2024-12-11,IGI,sell,fill
+2024-12-11,NMLBBL,sell,fill
+2024-12-11,PRIN,sell,fill
+2024-12-11,SWBBL,sell,bonus lock
+2024-12-11,GBBL,sell,fill
+2024-12-11,KSBBL,sell,bonus lock
+2024-12-12,SAHAS,sell,bonus lock
+2024-12-12,NMLBBL,sell,fill
+2024-12-12,PRIN,sell,fill
+2024-12-12,SWBBL,sell,bonus lock
+2024-12-12,KSBBL,sell,bonus lock
+2024-12-16,SAHAS,sell,bonus lock
+2024-12-16,NMLBBL,sell,fill
+2024-12-16,PRIN,sell,fill
+2024-12-16,SWBBL,sell,bonus lock
+2024-12-16,KSBBL,sell,bonus lock
+2024-12-17,SAHAS,sell,bonus lock
+2024-12-17,NMLBBL,sell,fill
+2024-12-17,PRIN,sell,fill
+2024-12-17,SWBBL,sell,bonus lock
+2024-12-17,KSBBL,sell,bonus lock
+2024-12-17,NRM,buy,"size, holdings or fill"
+2024-12-17,GBLBS,buy,"size, holdings or fill"
+2024-12-17,ICFC,buy,"size, holdings or fill"
+2024-12-17,JBBL,buy,"size, holdings or fill"
+2024-12-17,RNLI,buy,"size, holdings or fill"
+2024-12-18,SAHAS,sell,bonus lock
+2024-12-18,NMLBBL,sell,fill
+2024-12-18,PRIN,sell,fill
+2024-12-18,SWBBL,sell,bonus lock
+2024-12-18,KSBBL,sell,bonus lock
+2024-12-19,SAHAS,sell,bonus lock
+2024-12-19,NMLBBL,sell,fill
+2024-12-19,PRIN,sell,fill
+2024-12-19,SWBBL,sell,bonus lock
+2024-12-19,KSBBL,sell,bonus lock
+2024-12-22,SAHAS,sell,bonus lock
+2024-12-22,NMLBBL,sell,fill
+2024-12-22,PRIN,sell,fill
+2024-12-22,SWBBL,sell,bonus lock
+2024-12-22,KSBBL,sell,bonus lock
+2024-12-23,SAHAS,sell,bonus lock
+2024-12-23,NMLBBL,sell,fill
+2024-12-23,PRIN,sell,fill
+2024-12-23,SWBBL,sell,bonus lock
+2024-12-23,KSBBL,sell,bonus lock
+2024-12-24,SAHAS,sell,bonus lock
+2024-12-24,NMLBBL,sell,fill
+2024-12-24,PRIN,sell,fill
+2024-12-24,SWBBL,sell,bonus lock
+2024-12-24,KSBBL,sell,bonus lock
+2024-12-26,SAHAS,sell,bonus lock
+2024-12-26,NMLBBL,sell,fill
+2024-12-26,PRIN,sell,fill
+2024-12-26,SWBBL,sell,bonus lock
+2024-12-26,KSBBL,sell,bonus lock
+2024-12-29,SAHAS,sell,bonus lock
+2024-12-29,PRIN,sell,fill
+2024-12-29,SWBBL,sell,bonus lock
+2024-12-29,KSBBL,sell,bonus lock
+2024-12-31,SAHAS,sell,bonus lock
+2024-12-31,PRIN,sell,fill
+2024-12-31,SWBBL,sell,bonus lock
+2024-12-31,KSBBL,sell,bonus lock
+2025-01-01,SAHAS,sell,bonus lock
+2025-01-01,PRIN,sell,fill
+2025-01-01,SWBBL,sell,bonus lock
+2025-01-01,KSBBL,sell,bonus lock
+2025-01-02,SAHAS,sell,bonus lock
+2025-01-02,PRIN,sell,fill
+2025-01-02,SWBBL,sell,bonus lock
+2025-01-02,KSBBL,sell,bonus lock
+2025-01-05,SAHAS,sell,bonus lock
+2025-01-05,SWBBL,sell,bonus lock
+2025-01-05,KSBBL,sell,bonus lock
+2025-01-06,SAHAS,sell,bonus lock
+2025-01-06,SWBBL,sell,bonus lock
+2025-01-06,KSBBL,sell,bonus lock
+2025-01-07,SWBBL,sell,bonus lock
+2025-01-07,KSBBL,sell,bonus lock
+2025-01-08,SWBBL,sell,bonus lock
+2025-01-08,KSBBL,sell,bonus lock
+2025-01-09,SWBBL,sell,bonus lock
+2025-01-09,KSBBL,sell,fill
+2025-01-12,SWBBL,sell,bonus lock
+2025-01-12,KSBBL,sell,fill
+2025-01-13,SWBBL,sell,bonus lock
+2025-01-13,KSBBL,sell,fill
+2025-01-15,SWBBL,sell,bonus lock
+2025-01-15,KSBBL,sell,fill
+2025-01-16,SWBBL,sell,bonus lock
+2025-01-16,KSBBL,sell,fill
+2025-01-19,SWBBL,sell,bonus lock
+2025-01-19,KSBBL,sell,fill
+2025-01-20,SWBBL,sell,bonus lock
+2025-01-21,SWBBL,sell,bonus lock
+2025-01-22,SWBBL,sell,bonus lock
+2025-01-23,SWBBL,sell,bonus lock
+2025-01-26,SWBBL,sell,bonus lock
+2025-01-27,SWBBL,sell,bonus lock
+2025-01-28,SWBBL,sell,bonus lock
+2025-02-02,SWBBL,sell,bonus lock
+2025-03-11,SBI,sell,bonus lock
+2025-03-12,SBI,sell,bonus lock
+2025-03-16,SBI,sell,bonus lock
+2025-03-17,SBI,sell,bonus lock
+2025-03-17,NMB,buy,"size, holdings or fill"
+2025-03-17,DDBL,buy,"size, holdings or fill"
+2025-03-17,ICFC,buy,"size, holdings or fill"
+2025-03-18,SBI,sell,bonus lock
+2025-03-19,SBI,sell,bonus lock
+2025-03-20,SBI,sell,bonus lock
+2025-03-23,SBI,sell,bonus lock
+2025-03-24,SBI,sell,bonus lock
+2025-03-25,SBI,sell,bonus lock
+2025-06-11,PROFL,sell,fill
+2025-06-11,GBLBS,sell,fill
+2025-06-12,GBLBS,sell,fill
+2025-06-15,GBLBS,sell,fill
+2025-06-16,GBLBS,sell,fill
+2025-06-16,NUBL,buy,"size, holdings or fill"
+2025-09-25,ICFC,buy,"size, holdings or fill"
+2025-12-11,MEN,sell,bonus lock
+2025-12-14,MEN,sell,bonus lock
+2025-12-15,MEN,sell,bonus lock
+2025-12-16,MEN,sell,bonus lock
+2025-12-16,SGIC,buy,"size, holdings or fill"
+2025-12-16,SJCL,buy,"size, holdings or fill"
+2025-12-17,MEN,sell,bonus lock
+2025-12-18,MEN,sell,bonus lock
+2025-12-21,MEN,sell,bonus lock
+2025-12-22,MEN,sell,bonus lock
+2025-12-23,MEN,sell,bonus lock
+2025-12-24,MEN,sell,bonus lock
+2025-12-28,MEN,sell,bonus lock
+2025-12-29,MEN,sell,bonus lock
+2025-12-31,MEN,sell,bonus lock
+2026-01-01,MEN,sell,bonus lock
+2026-01-04,MEN,sell,bonus lock
+2026-01-05,MEN,sell,bonus lock
+2026-01-06,MEN,sell,bonus lock
+2026-01-07,MEN,sell,bonus lock
+2026-01-08,MEN,sell,bonus lock
+2026-01-12,MEN,sell,bonus lock
+2026-01-13,MEN,sell,bonus lock
+2026-01-14,MEN,sell,bonus lock
+2026-01-18,MEN,sell,bonus lock
+2026-01-20,MEN,sell,bonus lock
+2026-01-21,MEN,sell,bonus lock
+2026-01-22,MEN,sell,bonus lock
+2026-01-25,MEN,sell,bonus lock
+2026-01-26,MEN,sell,bonus lock
+2026-01-27,MEN,sell,bonus lock
+2026-01-28,MEN,sell,bonus lock
+2026-01-29,MEN,sell,bonus lock
+2026-02-01,MEN,sell,bonus lock
+2026-02-02,MEN,sell,bonus lock
+2026-02-03,MEN,sell,bonus lock
+2026-02-04,MEN,sell,bonus lock
+2026-02-05,MEN,sell,bonus lock
+2026-02-08,MEN,sell,bonus lock
+2026-02-09,MEN,sell,bonus lock
+2026-02-10,MEN,sell,bonus lock
+2026-02-11,MEN,sell,bonus lock
+2026-02-12,MEN,sell,bonus lock
+2026-02-16,MEN,sell,bonus lock
+2026-02-17,MEN,sell,bonus lock
+2026-02-22,MEN,sell,bonus lock
+2026-02-23,MEN,sell,bonus lock
+2026-02-24,MEN,sell,bonus lock
+2026-02-25,MEN,sell,bonus lock
+2026-02-26,MEN,sell,bonus lock
+2026-03-01,MEN,sell,bonus lock
+2026-03-03,MEN,sell,bonus lock
+2026-03-09,MEN,sell,bonus lock
+2026-03-10,MEN,sell,bonus lock
+2026-03-11,MEN,sell,bonus lock
+2026-03-12,MEN,sell,bonus lock
+2026-03-15,MEN,sell,bonus lock
+2026-03-16,GFCL,buy,"size, holdings or fill"
+2026-03-16,GUFL,buy,"size, holdings or fill"
+2026-06-11,AVYAN,sell,fill
+2026-06-12,AVYAN,sell,fill
+2026-06-15,AVYAN,sell,fill
+2026-06-16,AVYAN,sell,fill
+2026-06-16,JBBL,buy,"size, holdings or fill"
+2026-06-16,NTC,buy,"size, holdings or fill"
+2026-06-16,SWBBL,buy,"size, holdings or fill"
+2026-06-17,AVYAN,sell,fill
+2026-06-18,AVYAN,sell,fill
+2026-06-19,AVYAN,sell,fill
+2026-06-22,AVYAN,sell,fill
+2026-06-23,AVYAN,sell,fill
+2026-09-11,EDBL,sell,fill
+2026-09-14,EDBL,sell,fill
+2026-12-11,JBBL,sell,fill

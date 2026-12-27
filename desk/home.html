@@ -41,6 +41,22 @@
 <article id="simLog" hidden></article>
 </section>
 <section id="analysis">
+<section id="advice" aria-label="Personal investment adviser">
+ <div class="adviceIntro">
+  <strong id="adviceTitle">Personal adviser</strong>
+  <span id="adviceDate"></span>
+ </div>
+ <dl aria-live="polite" aria-atomic="true">
+  <dt>Should I invest?</dt><dd id="adviceAnswer">No for now</dd>
+  <dt>For how long?</dt><dd id="adviceTerm">0 days</dd>
+ </dl>
+ <div class="adviceActions">
+  <button class="quiet" id="adviceReview" hidden>Test saved close</button>
+  <button class="sub" id="adviceEdit" aria-haspopup="dialog">Set my limits</button>
+  <button class="quiet" id="adviceWhy" aria-controls="adviceDetails" aria-expanded="false">Why?</button>
+ </div>
+ <div id="adviceDetails" hidden></div>
+</section>
 <div class="grid" id="analysisGrid">
 <article id="chartPane">
 <div class="row priceHead"><div><div id="price"></div><div class="muted" id="asof"></div></div>
@@ -97,6 +113,19 @@
 </section>
 <footer class="row"><span id="stamp"></span><div class="controls"><button class="quiet" id="sources">Sources &amp; timing</button><a href="research.html#profits">Profit study</a><a href="research-kit.zip" id="kit" download>Download kit ↓</a></div></footer>
 </main>
+<dialog id="adviceSettings" aria-labelledby="adviceHeading">
+ <div class="row"><h2 id="adviceHeading">My investment limits</h2><button data-close aria-label="Close" class="cross">×</button></div>
+ <p>Use the same limits for each new purchase you compare. Keep emergency savings, bills and money already committed out of this budget.</p>
+ <form id="adviceForm" autocomplete="off">
+  <label>Maximum for one stock (NPR)<input id="adviceCash" type="number" inputmode="decimal" min="0" max="100000000" step="0.01" required></label>
+  <label>Loss I can absorb in a stress scenario (NPR)<input id="adviceLoss" type="number" inputmode="decimal" min="0" max="100000000" step="0.01" required></label>
+  <label>Longest I can stay invested<select id="adviceMax" required>
+   <option value="">Choose a period</option><option value="3">3 trading sessions</option><option value="5">5 trading sessions</option><option value="10">10 trading sessions</option><option value="20">20 trading sessions</option><option value="60">60 trading sessions</option><option value="120">120 trading sessions</option><option value="240">240 trading sessions</option>
+  </select></label>
+  <p>Practice estimates only. Losses can exceed the stress test. Allow extra time for settlement. Your limits stay in this tab.</p>
+  <div class="row"><button id="adviceClear" type="button" class="quiet">Clear limits</button><button class="primary" type="submit">Apply limits</button></div>
+ </form>
+</dialog>
 <dialog id="choose"><div class="row"><h2>Choose a company</h2><button data-close aria-label="Close" class="cross">×</button></div>
 <input type="search" id="query" autocomplete="off" autofocus placeholder="Name or symbol" aria-label="Name or symbol">
 <div class="row"><select id="scope" aria-label="Sector"><option value="">All sectors</option></select><select id="sort" aria-label="Order companies by"><option value="name">Symbol A–Z</option><option value="net">5-day return ↓</option><option value="up">Up chance ↓</option><option value="down">Down chance ↓</option></select></div><div id="number" class="muted"></div><div id="companies"></div></dialog>

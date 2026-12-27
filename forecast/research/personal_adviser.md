@@ -2,7 +2,15 @@
 
 **Research memorandum · 23 December 2026 · Nepal · Personal use**
 
-**Recommendation.** Give the investor a household plan first, a portfolio decision second and individual stock recommendations third. Each recommendation should say what to do, how much, at what price, for which goal, why now, what could go wrong and what would change the decision. The adviser must be able to recommend paying down a loan, setting money aside, doing nothing or reducing an existing position even when a stock ranks first.
+**User preference for every stock decision.** End with exactly two lines. Keep the analysis available on request.
+
+> **Should I invest?** Yes or No
+>
+> **For how long?** Planned holding period
+
+Choose one answer. For Yes, give a specific duration supported by the analysis. For No, use “0 days” and never invent a future entry date. If essential evidence is missing, say “No for now.” A No applies to putting in new money. It does not instruct an existing owner to sell.
+
+**Research behind the answer.** Assess the household plan, the portfolio and then the individual stock. Document the amount, price, goal, timing, downside and what would change the decision. The adviser must be able to recommend paying down a loan, setting money aside, doing nothing or reducing an existing position even when a stock ranks first.
 
 The current Desk can support a watchlist and a discussion about risk. Its historical results do not justify autonomous orders, a guaranteed return or a list of stocks everyone should buy. This memorandum makes no personal recommendation about a named security. The household and valuation figures in the [worked example](#a-complete-decision-for-a-fictional-household) are invented to illustrate the decision process.
 
@@ -152,7 +160,7 @@ Assume a fictional mature bank with credible adjusted book value of NPR 250 per 
 
 At NPR 300 the market pays 1.2 times book. With the base growth and required return, that price implies sustained return on equity of 14.6%. The research question is whether 17% can hold up after realistic credit losses. If the analyst can justify only 14%, the base value falls to NPR 281.25. That alone reverses the case for buying at 300.
 
-### What the adviser would say
+### Supporting analysis available on request
 
 > **Conditional buy for the long-term account.** At NPR 300, consider up to 20 shares of this fictional bank. Budget NPR 6,000 for the shares and keep NPR 120 aside for the illustrative round-trip cost allowance. Do not use the tuition or emergency money. You would have NPR 23,880 of the free cash left after setting aside that allowance. A decline to the adverse value would cost about NPR 2,787 including the assumed friction. A failure could lose the entire purchase plus costs. If that would jeopardize your goal, pass.
 >
@@ -199,7 +207,7 @@ This review did not establish a specific exemption or licensing determination fo
 | Quarterly or on a material event | Revisit valuations, portfolio weights, recommendation errors, income security and goal feasibility. Use new contributions before incurring avoidable sale costs. |
 | Annually or on family change | Recheck tax records, retirement projections, insurance gaps, dependants, nominees and the entire policy |
 
-**A daily answer can be short.** Put the action and its reason first. Show pending obligations, the strongest argument against the idea and the next decision date. Keep facts, valuation assumptions, model outputs and personal constraints visibly separate. Do not imply continuous monitoring when a data feed or the service is offline.
+**Daily answer.** Use the two lines at the top of this memorandum. Keep pending obligations, the strongest argument against the idea and the next review date in the supporting analysis. Distinguish the holding period from the entry deadline. Do not imply continuous monitoring when a data feed or the service is offline.
 
 **Measure whether the adviser helps.** Track goal funding, months of accessible reserves, high-cost debt, shortfalls, concentration and drawdown. For investment outcomes, show the user's money-weighted return alongside a time-weighted strategy comparison. Reconcile deposits and withdrawals. Evaluate dividends, rights, taxes, transaction costs and cash drag. Compare each decision with holding the original portfolio, a suitable low-turnover alternative and the relevant deposit or debt alternative over matching dates. Record avoided purchases that later rose as well as losses avoided.
 

@@ -1,5 +1,7 @@
 # What can we predict on NEPSE?
 
+> **Archive note.** This report covers the earlier prediction audits. The [research summary](../../RESEARCH.md) and [final portfolio test](final/README.md) record the decision to end the project.
+
 **23 December 2026 · Historical research for NEPSE Desk**
 
 The strongest finding for the Desk is that the chart model **separates stronger and weaker shares at the next close**, but most of the difference emerges before the next open. The evidence for predicting the whole index is weaker. On the latest 255 index dates, XGBoost with chart indicators got 132 directions right. Simply repeating yesterday's direction got 135.

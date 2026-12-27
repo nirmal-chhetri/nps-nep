@@ -1,5 +1,7 @@
 # NEPSE Desk · How far can this go?
 
+> **Historical roadmap.** Development ended on 27 December 2026 after the [final evaluation](forecast/research/final/README.md). The proposals below are retained for context. There is no active development plan.
+
 **The practical ceiling is a NEPSE research and portfolio system that follows each decision from evidence to execution and review.** Its most useful output on some days will be a reason to keep cash. No study gives a defensible maximum accuracy, annual profit or account size. A model can call many small moves correctly and still lose on a few large moves. A figure that matters is what remains after costs, compared with simpler decisions at the same risk.
 
 ## What one day could look like
